@@ -46,6 +46,7 @@
   "status.LC": "Least Concern",
   "status.DD": "Data Deficient",
   "status.NE": "Not Evaluated",
+  "status.treasure": "National Treasure Fish",
   "reveal.title": "New pack!",
   "reveal.tap": "Tap to open",
   "reveal.next": "Next card",

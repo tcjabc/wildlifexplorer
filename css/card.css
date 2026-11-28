@@ -354,6 +354,29 @@
 .stage-status__step.is-on { opacity: 1; box-shadow: 0 0 0 var(--bw-mid) var(--c-ink); }
 .stage-status__heart { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-size: var(--emoji-sm); line-height: 1.2; }
 .stage-status .badge { font-size: var(--fs-md); }
+/* The Status seal (js/status-art.js): for a card the scale doesn't cover. One frame, the kind's
+   colour from data-status (app.css), thick outlines in ink. */
+.seal { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); }
+.stage-status .seal__art { width: var(--stage-seal); height: auto; max-height: calc(100cqh - var(--tap-xs) - var(--s-5) * 2); }
+.seal__art { display: block; overflow: visible; stroke: var(--c-ink); stroke-width: var(--seal-line); stroke-linejoin: round; stroke-linecap: round; }
+.seal__disc { fill: var(--b); }
+.seal__field { fill: var(--c-paper); }
+.seal__ring { fill: none; stroke-dasharray: 2 14; }
+[data-status="ex"] .seal__ring { stroke: var(--c-shine-soft); }
+[data-status="ne"] .seal__ring { stroke: var(--c-ink-faint); }
+.seal__under { fill: var(--c-ink); stroke-width: calc(var(--seal-line) * 2); }
+.seal__ribbon, .seal__jewel { fill: var(--c-bad); }
+.seal__jewel { stroke-width: calc(var(--seal-line) * 0.5); }
+.seal__fish { fill: var(--g-fish); stroke: none; }
+.seal__gill { fill: none; stroke-width: calc(var(--seal-line) * 0.6); }
+.seal__eye { fill: var(--c-ink); stroke: none; }
+.seal__crown, .seal__spark { fill: var(--c-accent); }
+.seal__handle { fill: var(--c-primary); stroke: none; }
+.seal__glass { fill: var(--c-art-sky); }
+.seal__mark { fill: none; stroke-width: calc(var(--seal-line) * 1.6); }
+.seal__dot { fill: var(--c-ink); stroke: none; }
+.seal__bone { fill: var(--c-paper); stroke: none; }
+.seal__words { background: var(--b); color: var(--b-ink); border: var(--bw-mid) solid var(--c-ink); padding: var(--s-1) var(--s-4); font-size: var(--fs-md); }
 
 /* The creature comparison on the whole stage: everything measured from the room it gets here. */
 .stage-cmp { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-2); background: var(--c-paper); --cmp-icon: var(--stage-cmp-icon); --compare-look-h: var(--stage-look-h); }

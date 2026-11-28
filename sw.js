@@ -57,6 +57,7 @@ const SHELL = [
   'js/card-open.js',
   'js/fact-back.js',
   'js/stage-views.js',
+  'js/status-art.js',
   'js/habitat.js',
   'js/food.js',
   'js/stage-pictures.js',

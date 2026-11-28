@@ -60,6 +60,7 @@ h1, h2, h3, p { margin: 0; }
 [data-status="lc"] { --b: var(--iucn-lc); --b-ink: var(--iucn-lc-ink); }
 [data-status="dd"] { --b: var(--iucn-dd); --b-ink: var(--iucn-dd-ink); }
 [data-status="ne"] { --b: var(--iucn-ne); --b-ink: var(--iucn-ne-ink); }
+[data-status="treasure"] { --b: var(--tier-gold); --b-ink: var(--tier-gold-ink); } /* the Status seal's national treasure (not a Red List step) */
 
 /* ---------- Bilingual text ---------- */
 .bi { display: inline-flex; flex-direction: column; gap: 0.05em; }
