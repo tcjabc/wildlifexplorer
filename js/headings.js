@@ -27,7 +27,7 @@ export const SPECIES_HEADINGS = [
   { id: 'behaviour', slot: 4, icon: '🐾', label: 'ff.behaviour', text: 'behaviour', views: ['profile', 'behaviour', 'placeholder'] },
   { id: 'size', slot: 5, icon: '📏', label: 'heading.size', views: ['compare', 'placeholder'] },
   { id: 'where', slot: 6, icon: '🌍', label: 'card.where', views: ['map', 'placeholder'] },
-  { id: 'status', slot: 7, icon: '❤️', label: 'heading.status', text: 'conservation', views: ['status', 'placeholder'] },
+  { id: 'status', slot: 7, icon: '❤️', label: 'heading.status', text: 'conservation', views: ['status', 'seal', 'placeholder'] },
   { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', text: 'didYouKnow', views: ['dyk', 'placeholder'] },
 ];
 
@@ -82,6 +82,8 @@ export const VIEW_HAS = {
   },
   map: c => hasMap(c) || Boolean(c.continents?.length || c.place),
   status: c => Boolean(c.status),
+  // No Red List rating: its Status seal (js/status-art.js), a hand-kept "statusSeal" on the card.
+  seal: c => !c.status && Boolean(c.statusSeal),
   related: (c, { related = 0 }) => related > 0,
 };
 

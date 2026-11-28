@@ -35,8 +35,6 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | Swinhoe's Pheasant | 💡 Did You Know | A photo of its chicks, two or three days old |
 | Mikado Pheasant | 💡 Did You Know | A photo of a Mikado pheasant in rain or fog |
 | Brown-spotted Pit Viper | 💡 Did You Know | A photo of a mother guarding her eggs |
-| Formosan Landlocked Salmon | ❤️ Status | A badge for Taiwan's protected status ("national treasure fish", 1984): it has no IUCN rating |
-| Atlas Moth | ❤️ Status | Not evaluated by the IUCN: a "not evaluated" badge, or a photo of where it lives being looked after |
 | Atlas Moth | 💡 Did You Know | A photo of the brown woolly fagara silk or cocoon, wild (the ones found were another Attacus or in a glasshouse) |
 | Migration (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | Migration (topic) | ⚙️ How it works | A diagram of how it works |
@@ -75,9 +73,6 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | How Animals Fly (topic) | 🌍 Where | A map of where it happens |
 | How Animals Fly (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
 | How Animals Fly (topic) | 💡 Did you know | A photo of its Did You Know fact |
-| Tyrannosaurus rex | ❤️ Status | Extinct: an "extinct" badge (the Red List scale only covers animals alive in recorded times) |
 | Tyrannosaurus rex | 💡 Did You Know | A new photo of Sue with no visitors in it, or a drawing of Sue beside a bus for its 12.3 m |
-| Tardigrade (Water Bear) | ❤️ Status | Not evaluated (thousands of kinds): a "not evaluated" badge |
 | Tardigrade (Water Bear) | 💡 Did You Know | An illustration of tardigrades on the FOTON-M3 capsule in space |
-| Taiwan Cherry | ❤️ Status | A plant: a "not evaluated" badge, or Taiwan's plant red list status if it has one |
 | Taiwan Cherry | 💡 Did You Know | A new photo of a bird hanging upside down to sip its nectar (the white-eye is already on its Food stage) |

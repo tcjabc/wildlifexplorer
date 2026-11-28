@@ -17,7 +17,7 @@
 // The Fact File on the back of a card, in the order it is shown.
 export const FACT_SECTIONS = ['habitat', 'breeding', 'behaviour', 'foodAndHunting', 'conservation'];
 
-export const KEY_ORDER = ['id', 'group', 'scientificName', 'name', 'facts', 'factHeadings', 'factFile', 'status', 'taiwan', 'continents', 'biomes',
+export const KEY_ORDER = ['id', 'group', 'scientificName', 'name', 'facts', 'factHeadings', 'factFile', 'status', 'statusSeal', 'taiwan', 'continents', 'biomes',
   'photo', 'illustration', 'labelTone', 'map', 'mapBounds', 'range', 'place', 'fossilSite', 'profile', 'stage', 'stats', 'compare', 'related', 'silhouette', 'stamp', 'call', 'narration',
   'taxonomy', 'wikidata', 'locked', '_draft', '_sources'];
 

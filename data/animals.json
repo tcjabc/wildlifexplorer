@@ -6821,6 +6821,7 @@
       ]
     },
     "status": null,
+    "statusSeal": "treasure",
     "taiwan": true,
     "continents": [
       "asia"
@@ -7090,6 +7091,7 @@
       ]
     },
     "status": null,
+    "statusSeal": "ne",
     "taiwan": true,
     "continents": [
       "asia"
@@ -7525,6 +7527,7 @@
       ]
     },
     "status": null,
+    "statusSeal": "ex",
     "taiwan": false,
     "continents": [
       "north-america"
@@ -7774,6 +7777,7 @@
       ]
     },
     "status": null,
+    "statusSeal": "ne",
     "taiwan": false,
     "continents": [
       "asia",
@@ -8007,6 +8011,7 @@
       ]
     },
     "status": null,
+    "statusSeal": "ne",
     "taiwan": true,
     "continents": [
       "asia"

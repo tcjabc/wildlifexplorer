@@ -11,6 +11,7 @@ import { h, mount, reducedMotion } from './dom.js';
 import { bi, label, tx } from './i18n.js';
 import { state, thumbOf } from './store.js';
 import { picture, statusBadge } from './components.js';
+import { statusSeal } from './status-art.js';
 import { callable, mapButton, relatedItem, relatedOf } from './cardparts.js';
 import { comparePanel, partner } from './compare.js';
 import { PARTNERS, modesFor, startWith, whoOf } from './compare-data.js';
@@ -309,6 +310,11 @@ function status(card) {
   };
 }
 
+// A card the scale doesn't cover (Taiwan's treasure, Not Evaluated, Extinct): its seal, big.
+function seal(card) {
+  return { el: h('div', { class: 'stage-status' }, statusSeal(card.statusSeal)) };
+}
+
 // The animals a topic card is about.
 function related(card) {
   return { el: h('div', { class: 'stage-related', 'data-scroll': '' }, h('ul', { class: 'related' }, relatedOf(card).map(relatedItem))) };
@@ -327,6 +333,7 @@ export const STAGE_VIEWS = {
   compare,
   map,
   status,
+  seal,
   related,
 };
 

@@ -306,14 +306,14 @@ both('a swipe sideways changes card, either way; with no card that way it spring
 
 both('a heading with nothing of its own is lit and shows its emoji; a swipe that starts on it still moves the card', async f => {
   await f.card('atlas-moth'); // the only invertebrate: no card either side, so it springs back
-  assert.equal(await f.page.evaluate(() => document.querySelector('.hbtn[data-heading="status"]').hasAttribute('aria-disabled')), false);
+  assert.equal(await f.page.evaluate(() => document.querySelector('.hbtn[data-heading="behaviour"]').hasAttribute('aria-disabled')), false);
   await f.forget();
-  await f.tap('.hbtn[data-heading="status"]');
-  assert.deepEqual(await f.lit(), ['status']);
+  await f.tap('.hbtn[data-heading="behaviour"]');
+  assert.deepEqual(await f.lit(), ['behaviour']);
   assert.deepEqual(await f.said(), [], 'silent, like every heading');
   assert.deepEqual(await f.page.evaluate(() => [document.querySelector('.stage').firstElementChild.className, document.querySelector('.stage .stage-emoji')?.textContent]),
-    ['stage-pic stage-placeholder', '❤️'], 'its own emoji, big on the paper');
-  const b = await f.box('.hbtn[data-heading="status"]');
+    ['stage-pic stage-placeholder', '🐾'], 'its own emoji, big on the paper');
+  const b = await f.box('.hbtn[data-heading="behaviour"]');
   const y = b.y + b.h / 2, x = b.x + b.w / 2;
   const before = (await f.box('.card3d--front')).x;
   await f.send('touchStart', [{ x, y, id: 1 }]);

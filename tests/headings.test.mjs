@@ -7,6 +7,7 @@ import {
   SPECIES_HEADINGS, TOPIC_HEADINGS, VIEW_HAS, backSections, hasCall, headingSet, headingsFor, isTopic, narrationFiles, textOf, viewFor,
 } from '../js/headings.js';
 import { KEY_ORDER } from '../scripts/lib/card-schema.mjs';
+import { SEAL_KINDS } from '../js/status-art.js';
 import { EVERYDAY, PARTNERS, compareImage, modesFor, sizeOf, sizeStat, startWith, whoOf } from '../js/compare-data.js';
 
 const cards = JSON.parse(await readFile(new URL('../data/animals.json', import.meta.url), 'utf8'));
@@ -96,8 +97,23 @@ test('on today\'s 30 species cards: what shows something of its own, and what th
   assert.equal(own('where').length, 30, 'a range map, or the continent');
   assert.equal(own('food').length, 30, 'the food carousel');
   assert.equal(without('babies').length, 9, 'the Babies gaps in docs/stage-gaps.md');
-  assert.deepEqual(without('status'), ['formosan-landlocked-salmon', 'atlas-moth', 'tyrannosaurus-rex', 'tardigrade-water-bear', 'taiwan-cherry'], 'no Red List status: its text, and the placeholder');
+  assert.deepEqual(without('status'), [], 'the Red List scale, or a Status seal');
   assert.deepEqual(without('size'), []);
+});
+
+test('the five cards off the Red List scale show their Status seal', () => {
+  const status = SPECIES_HEADINGS.find(x => x.id === 'status');
+  const seals = Object.fromEntries(species.filter(c => c.statusSeal).map(c => [c.id, c.statusSeal]));
+  assert.deepEqual(seals, {
+    'formosan-landlocked-salmon': 'treasure', 'atlas-moth': 'ne', 'tyrannosaurus-rex': 'ex', 'tardigrade-water-bear': 'ne', 'taiwan-cherry': 'ne',
+  });
+  for (const c of species) {
+    assert.ok(!(c.status && c.statusSeal), `${c.id}: a Red List rating or a seal, never both`);
+    if (c.statusSeal) assert.ok(SEAL_KINDS.includes(c.statusSeal), `${c.id}: ${c.statusSeal} is a seal`);
+    assert.equal(viewFor(c, status), c.status ? 'status' : 'seal', c.id);
+  }
+  assert.equal(viewFor({ group: 'mammals', status: 'VU', statusSeal: 'ne' }, status), 'status', 'a rating wins');
+  assert.equal(viewFor({ group: 'prehistoric' }, status), 'placeholder');
 });
 
 test('the back: the headings with something to read, in the grid order, none greyed out', () => {
