@@ -46,7 +46,6 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | Migration (topic) | 💡 Did you know | A photo of its Did You Know fact |
 | Central Mountain Range (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | Central Mountain Range (topic) | ⚙️ How it works | A diagram of how it works |
-| Central Mountain Range (topic) | 👀 Who to look for | The animals to look for, as cards (related) |
 | Central Mountain Range (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
 | Central Mountain Range (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | Central Mountain Range (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
@@ -60,14 +59,12 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | Kenting Coral Reefs (topic) | 💡 Did you know | A photo of its Did You Know fact |
 | Saving the Formosan Black Bear (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | Saving the Formosan Black Bear (topic) | ⚙️ How it works | A diagram of how it works |
-| Saving the Formosan Black Bear (topic) | 👀 Who to look for | The animals to look for, as cards (related) |
 | Saving the Formosan Black Bear (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
 | Saving the Formosan Black Bear (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | Saving the Formosan Black Bear (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
 | Saving the Formosan Black Bear (topic) | 💡 Did you know | A photo of its Did You Know fact |
 | How Animals Fly (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | How Animals Fly (topic) | ⚙️ How it works | A diagram of how it works |
-| How Animals Fly (topic) | 👀 Who to look for | The animals to look for, as cards (related) |
 | How Animals Fly (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
 | How Animals Fly (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | How Animals Fly (topic) | 🌍 Where | A map of where it happens |

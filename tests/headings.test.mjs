@@ -235,6 +235,21 @@ test('the topic cards have their facts under the headings the owner put them und
   }
 });
 
+test('Who to look for: the owner\'s picks on three topic cards; Kenting and Migration have none yet', () => {
+  const who = TOPIC_HEADINGS.find(x => x.id === 'who');
+  const related = id => cards.find(c => c.id === id).related ?? [];
+  assert.deepEqual(related('central-mountain-range'), ['formosan-black-bear', 'taiwan-serow', 'mikado-pheasant', 'formosan-sambar-deer', 'formosan-landlocked-salmon']);
+  assert.deepEqual(related('how-animals-fly'), ['formosan-flying-fox', 'taiwan-blue-magpie', 'taiwan-barbet', 'atlas-moth']);
+  assert.deepEqual(related('saving-the-formosan-black-bear'), ['formosan-black-bear', 'leopard-cat', 'eurasian-otter', 'chinese-pangolin', 'formosan-landlocked-salmon']);
+  for (const c of topics) {
+    for (const r of c.related ?? []) assert.ok(species.some(x => x.id === r), `${c.id}: ${r} is a species card`);
+    const n = (c.related ?? []).length;
+    assert.equal(viewFor(c, who, { related: n }), n ? 'related' : 'placeholder', c.id);
+  }
+  assert.deepEqual(related('kenting-coral-reefs'), []);
+  assert.deepEqual(related('migration'), []);
+});
+
 test('a topic card nobody has sorted yet still shows its facts', () => {
   const card = { group: 'behavior', facts: [{ en: 'a', zh: 'b' }, { en: 'c', zh: 'd' }, { en: 'e', zh: 'f' }] };
   assert.deepEqual(headingsFor(card).filter(x => x.text.length).map(x => x.id), ['what', 'wow', 'dyk']);

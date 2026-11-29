@@ -7326,6 +7326,13 @@
       "lng": 121.1,
       "site": "Central Mountain Range, Taiwan"
     },
+    "related": [
+      "formosan-black-bear",
+      "taiwan-serow",
+      "mikado-pheasant",
+      "formosan-sambar-deer",
+      "formosan-landlocked-salmon"
+    ],
     "_draft": [
       "facts",
       "tags"
@@ -7418,6 +7425,13 @@
     ],
     "photo": null,
     "illustration": null,
+    "related": [
+      "formosan-black-bear",
+      "leopard-cat",
+      "eurasian-otter",
+      "chinese-pangolin",
+      "formosan-landlocked-salmon"
+    ],
     "_draft": [
       "facts",
       "tags"
@@ -7461,6 +7475,12 @@
     "taiwan": false,
     "photo": null,
     "illustration": null,
+    "related": [
+      "formosan-flying-fox",
+      "taiwan-blue-magpie",
+      "taiwan-barbet",
+      "atlas-moth"
+    ],
     "_draft": [
       "facts"
     ]
