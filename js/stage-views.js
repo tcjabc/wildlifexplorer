@@ -12,6 +12,7 @@ import { bi, label, tx } from './i18n.js';
 import { state, thumbOf } from './store.js';
 import { picture, statusBadge } from './components.js';
 import { statusSeal } from './status-art.js';
+import { topicDrawing } from './topic-art.js';
 import { callable, mapButton, relatedItem, relatedOf } from './cardparts.js';
 import { comparePanel, partner } from './compare.js';
 import { PARTNERS, modesFor, startWith, whoOf } from './compare-data.js';
@@ -315,6 +316,24 @@ function seal(card) {
   return { el: h('div', { class: 'stage-status' }, statusSeal(card.statusSeal)) };
 }
 
+// A drawing for a topic card's heading (js/topic-art.js), drawn again whenever the stage changes
+// shape: a tall stage (a phone held upright) gets its tall composition.
+function drawing(card, ctx, heading) {
+  const el = h('div', { class: 'stage-drawing', role: 'img', 'aria-label': heading ? label(heading.label) : '' });
+  const entry = card.stage?.[heading?.id];
+  let shape = 0;
+  return {
+    el,
+    layout(w, height) {
+      const aspect = height / w;
+      if (Math.abs(aspect - shape) < 0.01) return;
+      shape = aspect;
+      el.dataset.aspect = aspect.toFixed(2);
+      mount(el, topicDrawing(card, entry, state.cards, { aspect }));
+    },
+  };
+}
+
 // The animals a topic card is about.
 function related(card) {
   return { el: h('div', { class: 'stage-related', 'data-scroll': '' }, h('ul', { class: 'related' }, relatedOf(card).map(relatedItem))) };
@@ -334,6 +353,7 @@ export const STAGE_VIEWS = {
   map,
   status,
   seal,
+  drawing,
   related,
 };
 
@@ -350,8 +370,8 @@ export function stageFor(card, ctx) {
     layout,
     show(next, heading) {
       const known = STAGE_VIEWS[next] ? next : 'gallery';
-      // A placeholder is the heading's own: one to the next shows the new emoji.
-      const name = known === 'placeholder' ? `placeholder:${heading?.id ?? ''}` : known;
+      // A placeholder or a drawing is the heading's own: one to the next shows the new one.
+      const name = known === 'placeholder' || known === 'drawing' ? `${known}:${heading?.id ?? ''}` : known;
       // A picture stays put from one heading to the next.
       if (name === id || (STAGE_VIEWS[known] === STAGE_VIEWS[id] && STAGE_VIEWS[known] === gallery)) { id = name; return; }
       view?.stop?.();

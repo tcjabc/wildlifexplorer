@@ -7366,6 +7366,17 @@
       "lng": 121.1,
       "site": "Central Mountain Range, Taiwan"
     },
+    "stage": {
+      "what": {
+        "drawing": "taiwan-spine"
+      },
+      "how": {
+        "drawing": "plates-push"
+      },
+      "wow": {
+        "drawing": "taiwan-rain"
+      }
+    },
     "related": [
       "formosan-black-bear",
       "taiwan-serow",
@@ -7515,6 +7526,14 @@
     ],
     "photo": null,
     "illustration": null,
+    "stage": {
+      "wow": {
+        "drawing": "balance",
+        "animal": "formosan-black-bear",
+        "partner": "adult",
+        "count": 3
+      }
+    },
     "related": [
       "formosan-black-bear",
       "leopard-cat",

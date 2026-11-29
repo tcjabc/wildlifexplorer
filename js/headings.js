@@ -14,6 +14,7 @@ import { modesFor } from './compare-data.js';
 import { habitatOf } from './habitat.js';
 import { foodOf } from './food.js';
 import { babiesOf, behaviourOf, dykOf } from './stage-pictures.js';
+import { DRAWING_NAMES } from './topic-art.js';
 
 const filled = p => p && (p.en || p.zh);
 const shown = (p, preview) => filled(p) && (!p.todo || preview);
@@ -32,14 +33,14 @@ export const SPECIES_HEADINGS = [
 ];
 
 export const TOPIC_HEADINGS = [
-  { id: 'what', slot: 1, icon: '❓', label: 'heading.what', views: ['placeholder'] },
-  { id: 'how', slot: 2, icon: '⚙️', label: 'heading.how', views: ['placeholder'] },
+  { id: 'what', slot: 1, icon: '❓', label: 'heading.what', views: ['drawing', 'placeholder'] },
+  { id: 'how', slot: 2, icon: '⚙️', label: 'heading.how', views: ['drawing', 'placeholder'] },
   { id: 'who', slot: 3, icon: '👀', label: 'heading.who', views: ['related', 'placeholder'] },
-  { id: 'when', slot: 4, icon: '🕒', label: 'heading.when', views: ['placeholder'] },
-  { id: 'wow', slot: 5, icon: '⭐', label: 'heading.wow', views: ['placeholder'] },
+  { id: 'when', slot: 4, icon: '🕒', label: 'heading.when', views: ['drawing', 'placeholder'] },
+  { id: 'wow', slot: 5, icon: '⭐', label: 'heading.wow', views: ['drawing', 'placeholder'] },
   { id: 'where', slot: 6, icon: '🌍', label: 'card.where', views: ['map', 'placeholder'] },
-  { id: 'help', slot: 7, icon: '❤️', label: 'heading.help', views: ['placeholder'] },
-  { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', views: ['placeholder'] },
+  { id: 'help', slot: 7, icon: '❤️', label: 'heading.help', views: ['drawing', 'placeholder'] },
+  { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', views: ['drawing', 'placeholder'] },
 ];
 
 export const TOPIC_GROUPS = new Set(['behavior', 'world-explorer', 'conservation', 'how-animals-work']);
@@ -62,7 +63,8 @@ export function narrationFiles(card, heading, mode = 'both') {
 
 export const hasMap = c => Boolean(c.map?.areas?.length || c.range || c.mapBounds);
 
-// Can this card show a view? ctx: { preview, lookalikes, related } (how many it has to show).
+// Can this card show a view? ctx: { preview, lookalikes, related } (how many it has to show); the
+// heading that asks, for a view that depends on it (a drawing).
 // `placeholder` always can: the heading's own emoji, big on the paper, until the card has something
 // of its own to show there (docs/stage-gaps.md). `gallery` and `photo` (the same) are the card's
 // pictures, when no heading is lit.
@@ -84,6 +86,8 @@ export const VIEW_HAS = {
   status: c => Boolean(c.status),
   // No Red List rating: its Status seal (js/status-art.js), a hand-kept "statusSeal" on the card.
   seal: c => !c.status && Boolean(c.statusSeal),
+  // A drawing a topic card names for this heading (js/topic-art.js): "stage": { "<heading>": { "drawing": … } }.
+  drawing: (c, ctx, heading) => DRAWING_NAMES.includes(c.stage?.[heading?.id]?.drawing),
   related: (c, { related = 0 }) => related > 0,
 };
 
@@ -110,7 +114,7 @@ export const backSections = (card, ctx = {}) => headingsFor(card, ctx)
 
 // Which view a heading shows on this card: the card's own choice if it can, else the first it can.
 export function viewFor(card, heading, ctx = {}) {
-  const can = id => Boolean(VIEW_HAS[id]?.(card, ctx));
+  const can = id => Boolean(VIEW_HAS[id]?.(card, ctx, heading));
   const own = card.stage?.[heading.id];
   return typeof own === 'string' && can(own) ? own : heading.views.find(can) ?? null;
 }

@@ -44,10 +44,7 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | Migration (topic) | 🌍 Where | A map of where it happens |
 | Migration (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
 | Migration (topic) | 💡 Did you know | A photo of its Did You Know fact |
-| Central Mountain Range (topic) | ❓ What is it? | A photo or illustration of what the topic is |
-| Central Mountain Range (topic) | ⚙️ How it works | A diagram of how it works |
 | Central Mountain Range (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
-| Central Mountain Range (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | Central Mountain Range (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
 | Central Mountain Range (topic) | 💡 Did you know | A photo of its Did You Know fact |
 | Kenting Coral Reefs (topic) | ❓ What is it? | A photo or illustration of what the topic is |
@@ -60,7 +57,6 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | Saving the Formosan Black Bear (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | Saving the Formosan Black Bear (topic) | ⚙️ How it works | A diagram of how it works |
 | Saving the Formosan Black Bear (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
-| Saving the Formosan Black Bear (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | Saving the Formosan Black Bear (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
 | Saving the Formosan Black Bear (topic) | 💡 Did you know | A photo of its Did You Know fact |
 | How Animals Fly (topic) | ❓ What is it? | A photo or illustration of what the topic is |

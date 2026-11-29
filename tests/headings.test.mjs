@@ -8,6 +8,7 @@ import {
 } from '../js/headings.js';
 import { KEY_ORDER } from '../scripts/lib/card-schema.mjs';
 import { SEAL_KINDS } from '../js/status-art.js';
+import { DRAWING_NAMES } from '../js/topic-art.js';
 import { EVERYDAY, PARTNERS, compareImage, modesFor, sizeOf, sizeStat, startWith, whoOf } from '../js/compare-data.js';
 
 const cards = JSON.parse(await readFile(new URL('../data/animals.json', import.meta.url), 'utf8'));
@@ -251,6 +252,21 @@ test('Who to look for: the owner\'s picks on three topic cards; Kenting and Migr
   }
   assert.deepEqual(related('kenting-coral-reefs'), []);
   assert.deepEqual(related('migration'), []);
+});
+
+test('the topic drawings: on the four headings the owner approved, every other topic heading as before', () => {
+  const drawn = topics.flatMap(c => headingsFor(c, { related: (c.related ?? []).length }).filter(x => x.view === 'drawing').map(x => `${c.id}/${x.id}`));
+  assert.deepEqual(drawn.sort(), [
+    'central-mountain-range/how', 'central-mountain-range/what', 'central-mountain-range/wow', 'saving-the-formosan-black-bear/wow',
+  ]);
+  for (const c of topics) for (const [id, entry] of Object.entries(c.stage ?? {})) {
+    assert.ok(DRAWING_NAMES.includes(entry.drawing), `${c.id}/${id}: ${entry.drawing} is a drawing`);
+  }
+  const bear = cards.find(c => c.id === 'saving-the-formosan-black-bear').stage.wow;
+  assert.ok(species.some(c => c.id === bear.animal), "the balance's animal is a card");
+  const what = TOPIC_HEADINGS.find(x => x.id === 'what');
+  assert.equal(viewFor({ group: 'behavior', stage: { what: { drawing: 'no-such' } } }, what), 'placeholder', 'an unknown drawing: the placeholder');
+  assert.equal(viewFor({ group: 'behavior', stage: { how: { drawing: 'plates-push' } } }, what), 'placeholder', "another heading's drawing: not this one");
 });
 
 test('a topic card nobody has sorted yet still shows its facts', () => {
