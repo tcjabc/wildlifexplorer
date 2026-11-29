@@ -10,7 +10,7 @@ import { opensGlobe } from './card-return.js';
 import { hasCall, hasMap } from './headings.js';
 import { habitatOf } from './habitat.js';
 import { foodPhotos } from './food.js';
-import { babiesOf, behaviourOf, dykOf } from './stage-pictures.js';
+import { babiesOf, behaviourOf, dykOf, topicPictures } from './stage-pictures.js';
 import { nameBi } from './zhuyin.js';
 import { glossBi } from './glossary.js';
 import { lengthText, weightText, imperial } from './units.js';
@@ -238,6 +238,7 @@ export function cardCredits(card, { only = null, key: onlyKey = 'credits.food' }
   const rows = [
     ['photo', 'card.photo'], ['illustration', 'card.illustration'], ['habitat', 'credits.habitat'], ['babies', 'credits.babies'], ['behaviour', 'credits.behaviour'], ['dyk', 'credits.dyk'], ['silhouette', 'credits.silhouette'], ['call', 'credits.call'], ['compare', 'credits.silhouette'],
   ].map(([k, key]) => [key, pictureOf(k)]).concat(foodPhotos(card).map(img => ['credits.food', img]))
+    .concat(topicPictures(card).map(([id, img]) => [`credits.${id}`, img]))
     .filter(([, img]) => img?.file).map(([key, img]) => creditLine(key, img));
   if (only) return h('ul', { class: 'card-credits' }, creditLine(onlyKey, only));
   return h('ul', { class: 'card-credits' }, rows,

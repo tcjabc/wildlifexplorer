@@ -13,7 +13,7 @@
 import { modesFor } from './compare-data.js';
 import { habitatOf } from './habitat.js';
 import { foodOf } from './food.js';
-import { babiesOf, behaviourOf, dykOf } from './stage-pictures.js';
+import { babiesOf, behaviourOf, dykOf, stagePicture } from './stage-pictures.js';
 import { DRAWING_NAMES } from './topic-art.js';
 
 const filled = p => p && (p.en || p.zh);
@@ -33,14 +33,14 @@ export const SPECIES_HEADINGS = [
 ];
 
 export const TOPIC_HEADINGS = [
-  { id: 'what', slot: 1, icon: '❓', label: 'heading.what', views: ['drawing', 'placeholder'] },
-  { id: 'how', slot: 2, icon: '⚙️', label: 'heading.how', views: ['drawing', 'placeholder'] },
-  { id: 'who', slot: 3, icon: '👀', label: 'heading.who', views: ['related', 'placeholder'] },
-  { id: 'when', slot: 4, icon: '🕒', label: 'heading.when', views: ['drawing', 'placeholder'] },
-  { id: 'wow', slot: 5, icon: '⭐', label: 'heading.wow', views: ['drawing', 'placeholder'] },
+  { id: 'what', slot: 1, icon: '❓', label: 'heading.what', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'how', slot: 2, icon: '⚙️', label: 'heading.how', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'who', slot: 3, icon: '👀', label: 'heading.who', views: ['related', 'picture', 'placeholder'] },
+  { id: 'when', slot: 4, icon: '🕒', label: 'heading.when', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'wow', slot: 5, icon: '⭐', label: 'heading.wow', views: ['drawing', 'picture', 'placeholder'] },
   { id: 'where', slot: 6, icon: '🌍', label: 'card.where', views: ['map', 'placeholder'] },
-  { id: 'help', slot: 7, icon: '❤️', label: 'heading.help', views: ['drawing', 'placeholder'] },
-  { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', views: ['drawing', 'placeholder'] },
+  { id: 'help', slot: 7, icon: '❤️', label: 'heading.help', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', views: ['drawing', 'picture', 'placeholder'] },
 ];
 
 export const TOPIC_GROUPS = new Set(['behavior', 'world-explorer', 'conservation', 'how-animals-work']);
@@ -88,6 +88,8 @@ export const VIEW_HAS = {
   seal: c => !c.status && Boolean(c.statusSeal),
   // A drawing a topic card names for this heading (js/topic-art.js): "stage": { "<heading>": { "drawing": … } }.
   drawing: (c, ctx, heading) => DRAWING_NAMES.includes(c.stage?.[heading?.id]?.drawing),
+  // A photo a topic card has for this heading (js/stage-pictures.js): "stage": { "<heading>": { image, … } }.
+  picture: (c, ctx, heading) => Boolean(stagePicture(c.stage?.[heading?.id])),
   related: (c, { related = 0 }) => related > 0,
 };
 

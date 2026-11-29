@@ -334,6 +334,13 @@ card's credit sheet and the Credits page, and load only when their stage opens.
   nothing to tap. A card with the Profile magnifier shows that first.
 - `"dyk": { image, credit }` (`js/stage-pictures.js`): one new photo of its Did You Know fact (never a
   photo the card already shows), nothing to tap.
+- A topic card's headings (`what`, `how`, `who`, `when`, `wow`, `help`, `dyk`): `{ image, credit, alt,
+  focus, place }` (`js/stage-pictures.js`, the `picture` view), one photo, nothing to tap, credited by
+  its 📷 under the heading's name. `alt` is its own `{ en, zh }`; `focus` `{ x, y }` (0–1) is the
+  picture's CSS `object-position`, so what matters stays in view in every stage crop (phone and tablet,
+  both ways round); `place` records where it was taken (nothing shows it yet). Who to look for shows
+  its related cards first, where it has some. A very wide picture (a panorama) is kept tall enough for
+  the tallest stage rather than 1200 px wide: Central Mountain Range's Did You Know is 1975 × 760.
 
 **An animal's call**: `"call": { "file": "audio/calls/formosan-black-bear.m4a", "author": …, "license": …,
 "licenseUrl": …, "sourceUrl": … }` plays when the gallery on the stage is tapped. No card has one

@@ -8,7 +8,7 @@
 //   A view whose picture takes taps of its own (anywhere, not only on its buttons) marks its element
 //   data-taps: on one page a tap on the stage otherwise goes back to the card's photo.
 import { h, mount, reducedMotion } from './dom.js';
-import { bi, label, tx } from './i18n.js';
+import { bi, label, plain, tx } from './i18n.js';
 import { state, thumbOf } from './store.js';
 import { picture, statusBadge } from './components.js';
 import { statusSeal } from './status-art.js';
@@ -20,7 +20,7 @@ import { lookalikePanel, lookalikesOf } from './lookalikes.js';
 import { hasMap } from './headings.js';
 import { coverBox, findOnBox, habitatOf, isFound } from './habitat.js';
 import { foodOf } from './food.js';
-import { babiesOf, behaviourOf, dykOf } from './stage-pictures.js';
+import { babiesOf, behaviourOf, dykOf, stagePicture } from './stage-pictures.js';
 import { haptic } from './gesture.js';
 import { magnifier, featureOf } from './magnifier.js';
 import { placeMap, worldMap } from './worldmap.js';
@@ -57,12 +57,15 @@ function gallery(card, { onCredit, onCall }) {
 
 // One stage picture (js/stage-pictures.js) filling the stage, with the credit button in its corner.
 // alt: the heading's label key; cls: the view's own class.
+// alt: a label key, unless the picture has alt text of its own. Its focus, if it has one, stays in
+// view however the stage crops it.
 function stagePhoto(pic, alt, cls, onCredit) {
   const img = h('img', {
-    class: 'pic', src: pic.file, alt: label(alt), decoding: 'async',
+    class: 'pic', src: pic.file, alt: pic.alt ? plain(pic.alt) : label(alt), decoding: 'async',
     srcset: `${thumbOf(pic.file)} 480w, ${pic.file} 1200w`, sizes: '(min-width: 700px) 600px, 100vw',
     'data-fallback': thumbOf(pic.file),
   });
+  if (pic.focus) img.style.setProperty('object-position', `${+(pic.focus.x * 100).toFixed(1)}% ${+(pic.focus.y * 100).toFixed(1)}%`);
   const credit = h('button', { class: 'cover__credit', type: 'button', 'aria-label': label('card.credit'), onclick: onCredit }, '📷');
   return { frame: h('div', { class: ['stage-pic', cls] }, img, credit), img };
 }
@@ -316,6 +319,12 @@ function seal(card) {
   return { el: h('div', { class: 'stage-status' }, statusSeal(card.statusSeal)) };
 }
 
+// A topic card's photo for its heading: one photo, nothing to do but look. 📷 credits it.
+function topicPicture(card, { onCredit }, heading) {
+  const pic = stagePicture(card.stage?.[heading?.id]);
+  return { el: stagePhoto(pic, heading.label, 'stage-picture', () => onCredit?.(heading.id, pic)).frame };
+}
+
 // A drawing for a topic card's heading (js/topic-art.js), drawn again whenever the stage changes
 // shape: a tall stage (a phone held upright) gets its tall composition.
 function drawing(card, ctx, heading) {
@@ -354,6 +363,7 @@ export const STAGE_VIEWS = {
   status,
   seal,
   drawing,
+  picture: topicPicture,
   related,
 };
 
@@ -370,8 +380,8 @@ export function stageFor(card, ctx) {
     layout,
     show(next, heading) {
       const known = STAGE_VIEWS[next] ? next : 'gallery';
-      // A placeholder or a drawing is the heading's own: one to the next shows the new one.
-      const name = known === 'placeholder' || known === 'drawing' ? `${known}:${heading?.id ?? ''}` : known;
+      // A placeholder, a drawing or a topic photo is the heading's own: one to the next shows the new one.
+      const name = ['placeholder', 'drawing', 'picture'].includes(known) ? `${known}:${heading?.id ?? ''}` : known;
       // A picture stays put from one heading to the next.
       if (name === id || (STAGE_VIEWS[known] === STAGE_VIEWS[id] && STAGE_VIEWS[known] === gallery)) { id = name; return; }
       view?.stop?.();
