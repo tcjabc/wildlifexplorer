@@ -7298,6 +7298,98 @@
     "taiwan": false,
     "photo": null,
     "illustration": null,
+    "stage": {
+      "who": {
+        "image": "img/migration-who-7a4470.webp",
+        "credit": {
+          "author": "邱文強",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:101777%E5%8F%B0%E5%8D%97%E9%BB%91%E9%9D%A2%E7%90%B5%E9%B7%BA.jpg"
+        },
+        "alt": {
+          "en": "Black-faced spoonbills in shallow water in Tainan",
+          "zh": "在臺南淺水裡的黑面琵鷺"
+        },
+        "focus": {
+          "x": 0.45,
+          "y": 0.55
+        },
+        "place": "Taiwan (Tainan)"
+      },
+      "wow": {
+        "image": "img/migration-wow-226677.webp",
+        "credit": {
+          "author": "Charles J. Sharp",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctic_tern_(Sterna_paradisaea)_in_flight_Myrar_2.jpg"
+        },
+        "alt": {
+          "en": "An Arctic tern flying in a blue sky",
+          "zh": "一隻在藍天飛翔的北極燕鷗"
+        },
+        "focus": {
+          "x": 0.5,
+          "y": 0.45
+        },
+        "place": "Iceland"
+      },
+      "dyk": {
+        "image": "img/migration-dyk-c4734c.webp",
+        "credit": {
+          "author": "Kirkamon",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:KIRKAMON-BAR_TAILED_GODWIT.jpg"
+        },
+        "alt": {
+          "en": "A bar-tailed godwit flying with its wings raised",
+          "zh": "一隻舉起翅膀飛行的斑尾鷸"
+        },
+        "focus": {
+          "x": 0.2,
+          "y": 0.5
+        },
+        "place": "Australia (Brisbane)"
+      },
+      "what": {
+        "image": "img/migration-what-51641a.webp",
+        "credit": {
+          "author": "Nuzree",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birds-216827_640.jpg"
+        },
+        "alt": {
+          "en": "A flock of birds flying in a V shape",
+          "zh": "排成V字形飛行的一群鳥"
+        },
+        "focus": {
+          "x": 0.5,
+          "y": 0.55
+        },
+        "place": "not given"
+      },
+      "help": {
+        "image": "img/migration-help-ca810b.webp",
+        "credit": {
+          "author": "Su-Jean Tsai",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tainan_City_Sicao_Major_Wildlife_Habitat.Tsai_Su_Jean-01.jpg"
+        },
+        "alt": {
+          "en": "Birds resting on the water of a protected wetland in Tainan",
+          "zh": "在臺南受保護的濕地水面上休息的鳥"
+        },
+        "focus": {
+          "x": 0.45,
+          "y": 0.6
+        },
+        "place": "Taiwan (Sicao, Tainan)"
+      }
+    },
     "_draft": [
       "facts"
     ]
@@ -7375,6 +7467,60 @@
       },
       "wow": {
         "drawing": "taiwan-rain"
+      },
+      "when": {
+        "image": "img/central-mountain-range-when-b3303e.webp",
+        "credit": {
+          "author": "Dragons70c",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E5%B1%B1%E4%B8%BB%E5%B3%B0_01.jpg"
+        },
+        "alt": {
+          "en": "Yushan's main peak covered in snow in winter",
+          "zh": "冬天被白雪覆蓋的玉山主峰"
+        },
+        "focus": {
+          "x": 0.65,
+          "y": 0.4
+        },
+        "place": "Taiwan (Yushan)"
+      },
+      "help": {
+        "image": "img/central-mountain-range-help-9dfed5.webp",
+        "credit": {
+          "author": "Balon Greyjoy",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190417_Taroko_Gorge-14.jpg"
+        },
+        "alt": {
+          "en": "Forest on the steep cliffs of Taroko Gorge",
+          "zh": "太魯閣峽谷陡峭山壁上的森林"
+        },
+        "focus": {
+          "x": 0.5,
+          "y": 0.55
+        },
+        "place": "Taiwan (Taroko)"
+      },
+      "dyk": {
+        "image": "img/central-mountain-range-dyk-390d84.webp",
+        "credit": {
+          "author": "CHONG HSI CHE",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_North_Peak.jpg"
+        },
+        "alt": {
+          "en": "Ridge after ridge of high mountains, seen from Hehuan North Peak",
+          "zh": "從合歡北峰看出去，一層又一層的高山"
+        },
+        "focus": {
+          "x": 0.5,
+          "y": 0.45
+        },
+        "place": "Taiwan (Hehuan North Peak)"
       }
     },
     "related": [
@@ -7456,6 +7602,44 @@
       "lat": 21.95,
       "lng": 120.78,
       "site": "Kenting, Pingtung, Taiwan"
+    },
+    "stage": {
+      "what": {
+        "image": "img/kenting-coral-reefs-what-8ec524.webp",
+        "credit": {
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coral_(Goniopora_lobata),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_64.jpg"
+        },
+        "alt": {
+          "en": "Close-up of coral polyps with their tentacles out",
+          "zh": "伸出觸手的珊瑚蟲特寫"
+        },
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "place": "Oman"
+      },
+      "who": {
+        "image": "img/kenting-coral-reefs-who-97ea3d.webp",
+        "credit": {
+          "author": "Brocken Inaglory",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_and_reef_fishes.jpg"
+        },
+        "alt": {
+          "en": "A green sea turtle on a coral reef with many fish",
+          "zh": "一隻在珊瑚礁上的綠蠵龜，旁邊有很多魚"
+        },
+        "focus": {
+          "x": 0.55,
+          "y": 0.5
+        },
+        "place": "Hawaii"
+      }
     },
     "_draft": [
       "facts",
@@ -7609,6 +7793,62 @@
     "taiwan": false,
     "photo": null,
     "illustration": null,
+    "stage": {
+      "wow": {
+        "image": "img/how-animals-fly-wow-e33bca.webp",
+        "credit": {
+          "author": "Andy Morffew",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rufous-tailed_Hummingbird_(54567044907).jpg"
+        },
+        "alt": {
+          "en": "A hummingbird hovering in front of yellow flowers",
+          "zh": "一隻在黃色花朵前停在空中的蜂鳥"
+        },
+        "focus": {
+          "x": 0.55,
+          "y": 0.55
+        },
+        "place": "Ecuador"
+      },
+      "dyk": {
+        "image": "img/how-animals-fly-dyk-506641.webp",
+        "credit": {
+          "author": "Charles J. Sharp",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polynesian_flying_fox_(Pteropus_tonganus)_in_flight_Taveuni_2.jpg"
+        },
+        "alt": {
+          "en": "A flying fox, a big bat, flying with its wings spread",
+          "zh": "一隻展開翅膀飛行的狐蝠，牠是一種大蝙蝠"
+        },
+        "focus": {
+          "x": 0.4,
+          "y": 0.5
+        },
+        "place": "Fiji"
+      },
+      "help": {
+        "image": "img/how-animals-fly-help-2230d8.webp",
+        "credit": {
+          "author": "lumoplank",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maolin_-_Maolin4448.jpg"
+        },
+        "alt": {
+          "en": "A butterfly drinking from white wild flowers",
+          "zh": "一隻在白色野花上吸花蜜的蝴蝶"
+        },
+        "focus": {
+          "x": 0.4,
+          "y": 0.45
+        },
+        "place": "Taiwan (Maolin, Kaohsiung)"
+      }
+    },
     "related": [
       "formosan-flying-fox",
       "taiwan-blue-magpie",

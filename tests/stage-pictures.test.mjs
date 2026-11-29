@@ -86,3 +86,21 @@ test('11 species cards have a Did You Know photo, new to the card; the rest show
     assert.ok(!others.includes(pic.sourceUrl), `${c.id}: not a photo the card already shows`);
   }
 });
+
+test('the topic cards\' photos: our own WebP and thumbnail, an allowed licence and its credit, alt text in both languages, a focus and a place', async () => {
+  const { topicPictures } = await import('../js/stage-pictures.js');
+  const topics = cards.filter(isTopic);
+  const all = topics.flatMap(c => [...topicPictures(c), ...(c.stage?.dyk?.image ? [['dyk', stagePicture(c.stage.dyk)]] : [])].map(([id, pic]) => [c, id, pic]));
+  assert.equal(all.length, 13);
+  for (const [c, id, pic] of all) {
+    const key = `${c.id}/${id}`, entry = c.stage[id];
+    assert.match(pic.file, new RegExp(`^img/${c.id}-${id}-[0-9a-f]{6}\.webp$`), key);
+    assert.ok(existsSync(at(pic.file)) && existsSync(at(thumbPath(pic.file))), `${key}: file and thumbnail`);
+    assert.ok(isAllowedLicenseName(pic.license) && /^CC/.test(pic.license), `${key}: licence ${pic.license}`);
+    for (const k of ['author', 'license', 'licenseUrl', 'sourceUrl']) assert.ok(pic[k], `${key}: no ${k}`);
+    assert.ok(pic.alt?.en && pic.alt?.zh, `${key}: alt text in both languages`);
+    assert.ok(pic.focus, `${key}: a focus`);
+    assert.equal(typeof entry.place, 'string', `${key}: where it was taken`);
+  }
+  assert.equal(stagePicture({ image: 'img/a.webp', focus: { x: 2, y: 0.5 } }).focus, undefined, 'a focus outside the picture is ignored');
+});

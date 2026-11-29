@@ -239,7 +239,7 @@ test('the topic cards have their facts under the headings the owner put them und
   }
 });
 
-test('Who to look for: the owner\'s picks on three topic cards; Kenting and Migration have none yet', () => {
+test('Who to look for: the owner\'s picks on three topic cards; Kenting and Migration have none yet, so their photo', () => {
   const who = TOPIC_HEADINGS.find(x => x.id === 'who');
   const related = id => cards.find(c => c.id === id).related ?? [];
   assert.deepEqual(related('central-mountain-range'), ['formosan-black-bear', 'taiwan-serow', 'mikado-pheasant', 'formosan-sambar-deer', 'formosan-landlocked-salmon']);
@@ -248,7 +248,7 @@ test('Who to look for: the owner\'s picks on three topic cards; Kenting and Migr
   for (const c of topics) {
     for (const r of c.related ?? []) assert.ok(species.some(x => x.id === r), `${c.id}: ${r} is a species card`);
     const n = (c.related ?? []).length;
-    assert.equal(viewFor(c, who, { related: n }), n ? 'related' : 'placeholder', c.id);
+    assert.equal(viewFor(c, who, { related: n }), n ? 'related' : c.stage?.who ? 'picture' : 'placeholder', c.id);
   }
   assert.deepEqual(related('kenting-coral-reefs'), []);
   assert.deepEqual(related('migration'), []);
@@ -260,13 +260,27 @@ test('the topic drawings: on the four headings the owner approved, every other t
     'central-mountain-range/how', 'central-mountain-range/what', 'central-mountain-range/wow', 'saving-the-formosan-black-bear/wow',
   ]);
   for (const c of topics) for (const [id, entry] of Object.entries(c.stage ?? {})) {
-    assert.ok(DRAWING_NAMES.includes(entry.drawing), `${c.id}/${id}: ${entry.drawing} is a drawing`);
+    if (entry.drawing) assert.ok(DRAWING_NAMES.includes(entry.drawing), `${c.id}/${id}: ${entry.drawing} is a drawing`);
   }
   const bear = cards.find(c => c.id === 'saving-the-formosan-black-bear').stage.wow;
   assert.ok(species.some(c => c.id === bear.animal), "the balance's animal is a card");
   const what = TOPIC_HEADINGS.find(x => x.id === 'what');
   assert.equal(viewFor({ group: 'behavior', stage: { what: { drawing: 'no-such' } } }, what), 'placeholder', 'an unknown drawing: the placeholder');
   assert.equal(viewFor({ group: 'behavior', stage: { how: { drawing: 'plates-push' } } }, what), 'placeholder', "another heading's drawing: not this one");
+});
+
+test('the topic photos: on the 13 slots the owner picked; the bear\'s Did You Know keeps its placeholder', () => {
+  const shown = topics.flatMap(c => headingsFor(c, { related: (c.related ?? []).length }).filter(x => x.view === 'picture').map(x => `${c.id}/${x.id}`));
+  assert.deepEqual(shown.sort(), [
+    'central-mountain-range/dyk', 'central-mountain-range/help', 'central-mountain-range/when',
+    'how-animals-fly/dyk', 'how-animals-fly/help', 'how-animals-fly/wow',
+    'kenting-coral-reefs/what', 'kenting-coral-reefs/who',
+    'migration/dyk', 'migration/help', 'migration/wow', 'migration/what', 'migration/who',
+  ].sort());
+  const bear = cards.find(c => c.id === 'saving-the-formosan-black-bear');
+  assert.equal(headingsFor(bear, { related: 5 }).find(x => x.id === 'dyk').view, 'placeholder');
+  const what = TOPIC_HEADINGS.find(x => x.id === 'what');
+  assert.equal(viewFor({ group: 'behavior', stage: { what: { image: 'img/x.jpg' } } }, what), 'placeholder', 'only a WebP of ours');
 });
 
 test('a topic card nobody has sorted yet still shows its facts', () => {

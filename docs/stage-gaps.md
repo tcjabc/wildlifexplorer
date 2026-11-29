@@ -36,20 +36,10 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | Mikado Pheasant | 💡 Did You Know | A photo of a Mikado pheasant in rain or fog |
 | Brown-spotted Pit Viper | 💡 Did You Know | A photo of a mother guarding her eggs |
 | Atlas Moth | 💡 Did You Know | A photo of the brown woolly fagara silk or cocoon, wild (the ones found were another Attacus or in a glasshouse) |
-| Migration (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | Migration (topic) | ⚙️ How it works | A diagram of how it works |
-| Migration (topic) | 👀 Who to look for | The animals to look for, as cards (related) |
 | Migration (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
-| Migration (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | Migration (topic) | 🌍 Where | A map of where it happens |
-| Migration (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
-| Migration (topic) | 💡 Did you know | A photo of its Did You Know fact |
-| Central Mountain Range (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
-| Central Mountain Range (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
-| Central Mountain Range (topic) | 💡 Did you know | A photo of its Did You Know fact |
-| Kenting Coral Reefs (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | Kenting Coral Reefs (topic) | ⚙️ How it works | A diagram of how it works |
-| Kenting Coral Reefs (topic) | 👀 Who to look for | The animals to look for, as cards (related) |
 | Kenting Coral Reefs (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
 | Kenting Coral Reefs (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | Kenting Coral Reefs (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
@@ -62,10 +52,7 @@ Not published: `docs/` isn't in the site's allow-list (`scripts/build-site.mjs`)
 | How Animals Fly (topic) | ❓ What is it? | A photo or illustration of what the topic is |
 | How Animals Fly (topic) | ⚙️ How it works | A diagram of how it works |
 | How Animals Fly (topic) | 🕒 When | A photo or drawing of when it happens (season, time of day) |
-| How Animals Fly (topic) | ⭐ Wow! | A photo of its most amazing fact |
 | How Animals Fly (topic) | 🌍 Where | A map of where it happens |
-| How Animals Fly (topic) | ❤️ How we help | A photo or illustration of people helping (no snares or harm) |
-| How Animals Fly (topic) | 💡 Did you know | A photo of its Did You Know fact |
 | Tyrannosaurus rex | 💡 Did You Know | A new photo of Sue with no visitors in it, or a drawing of Sue beside a bus for its 12.3 m |
 | Tardigrade (Water Bear) | 💡 Did You Know | An illustration of tardigrades on the FOTON-M3 capsule in space |
 | Taiwan Cherry | 💡 Did You Know | A new photo of a bird hanging upside down to sip its nectar (the white-eye is already on its Food stage) |
