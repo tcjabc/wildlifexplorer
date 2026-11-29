@@ -254,16 +254,23 @@ test('Who to look for: the owner\'s picks on three topic cards; Kenting and Migr
   assert.deepEqual(related('migration'), []);
 });
 
-test('the topic drawings: on the four headings the owner approved, every other topic heading as before', () => {
+test('the topic drawings: on the eight headings the owner approved, every other topic heading as before', () => {
   const drawn = topics.flatMap(c => headingsFor(c, { related: (c.related ?? []).length }).filter(x => x.view === 'drawing').map(x => `${c.id}/${x.id}`));
   assert.deepEqual(drawn.sort(), [
-    'central-mountain-range/how', 'central-mountain-range/what', 'central-mountain-range/wow', 'saving-the-formosan-black-bear/wow',
+    'central-mountain-range/how', 'central-mountain-range/what', 'central-mountain-range/wow',
+    'how-animals-fly/when', 'kenting-coral-reefs/wow', 'migration/when',
+    'saving-the-formosan-black-bear/what', 'saving-the-formosan-black-bear/wow',
   ]);
   for (const c of topics) for (const [id, entry] of Object.entries(c.stage ?? {})) {
     if (entry.drawing) assert.ok(DRAWING_NAMES.includes(entry.drawing), `${c.id}/${id}: ${entry.drawing} is a drawing`);
   }
-  const bear = cards.find(c => c.id === 'saving-the-formosan-black-bear').stage.wow;
-  assert.ok(species.some(c => c.id === bear.animal), "the balance's animal is a card");
+  const bear = cards.find(c => c.id === 'saving-the-formosan-black-bear').stage;
+  assert.ok(species.some(c => c.id === bear.wow.animal), "the balance's animal is a card");
+  // The count bars: then and now as single numbers, one block for every `per` bears, whole blocks.
+  const bars = bear.what;
+  assert.ok(species.some(c => c.id === bars.animal), "the count bars' animal is a card");
+  assert.deepEqual([bars.then, bars.now, bars.per], [400, 1200, 100], 'a few hundred then (4 blocks), about 1,200 now (12)');
+  assert.ok(Number.isInteger(bars.then / bars.per) && Number.isInteger(bars.now / bars.per), 'whole blocks');
   const what = TOPIC_HEADINGS.find(x => x.id === 'what');
   assert.equal(viewFor({ group: 'behavior', stage: { what: { drawing: 'no-such' } } }, what), 'placeholder', 'an unknown drawing: the placeholder');
   assert.equal(viewFor({ group: 'behavior', stage: { how: { drawing: 'plates-push' } } }, what), 'placeholder', "another heading's drawing: not this one");

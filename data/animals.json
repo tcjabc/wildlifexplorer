@@ -7388,6 +7388,9 @@
           "y": 0.6
         },
         "place": "Taiwan (Sicao, Tainan)"
+      },
+      "when": {
+        "drawing": "seasons"
       }
     },
     "_draft": [
@@ -7639,6 +7642,11 @@
           "y": 0.5
         },
         "place": "Hawaii"
+      },
+      "wow": {
+        "drawing": "reef-share",
+        "floor": 0.7,
+        "animals": 1
       }
     },
     "_draft": [
@@ -7716,6 +7724,13 @@
         "animal": "formosan-black-bear",
         "partner": "adult",
         "count": 3
+      },
+      "what": {
+        "drawing": "count-bars",
+        "animal": "formosan-black-bear",
+        "then": 400,
+        "now": 1200,
+        "per": 100
       }
     },
     "related": [
@@ -7847,6 +7862,9 @@
           "y": 0.45
         },
         "place": "Taiwan (Maolin, Kaohsiung)"
+      },
+      "when": {
+        "drawing": "day-night"
       }
     },
     "related": [
