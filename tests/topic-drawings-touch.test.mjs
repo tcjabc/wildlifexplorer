@@ -2,7 +2,9 @@
 // on the G Pad both ways round they are the compositions the owner approved; on a phone held
 // upright (a stage taller than 1.2 : 1) the balance and the plates slice switch to their tall ones;
 // in every case the bear, the grown-ups, the arrows and the peaks are whole on the stage; and the
-// stage draws its picture again when it changes shape.
+// stage draws its picture again when it changes shape. The topic photos: the 13 slots the owner
+// picked show their photo, loaded, with its own alt text and focus, credited by its 📷; the bear's Did
+// You Know keeps its placeholder.
 //
 // Skipped when the browser isn't installed: npx playwright install chromium
 // Run: npm run test:browser -- tests/topic-drawings-touch.test.mjs
@@ -180,7 +182,7 @@ test('the stage draws its picture again when it changes shape, and each heading 
     await f.page.setViewportSize(PORTRAIT);
     await f.page.waitForFunction(was => document.querySelector('.stage .stage-drawing')?.dataset.aspect !== was, after.dataAspect, { timeout: 4000 });
     assert.deepEqual((await f.drawing()).viewBox, before.viewBox, 'and back as it was');
-    // One card, three drawings: each heading shows its own; a heading without one, its placeholder.
+    // One card, three drawings: each heading shows its own; a heading with a photo, its photo.
     await f.card('central-mountain-range');
     const shown = [];
     for (const heading of ['what', 'wow', 'how']) {
@@ -189,9 +191,54 @@ test('the stage draws its picture again when it changes shape, and each heading 
     }
     assert.deepEqual(shown, ['twmap tart', 'twmap tart', 'tart tart--slice']);
     await f.tap('.hbtn[data-heading="when"]');
-    assert.match((await f.drawing()).view, /stage-placeholder/, 'When has no drawing yet');
+    assert.match((await f.drawing()).view, /stage-picture/, 'When: its photo');
     await f.tap('.hbtn[data-heading="wow"]');
     assert.equal((await f.drawing()).flows.length, 6, 'the rain map again, drawn for Wow');
     assert.deepEqual(f.errors, []);
   } finally { await f.browser.close(); }
 });
+
+const PHOTOS = [
+  ['how-animals-fly', 'wow'], ['how-animals-fly', 'dyk'], ['how-animals-fly', 'help'],
+  ['migration', 'who'], ['migration', 'wow'], ['migration', 'dyk'], ['migration', 'what'], ['migration', 'help'],
+  ['kenting-coral-reefs', 'what'], ['kenting-coral-reefs', 'who'],
+  ['central-mountain-range', 'when'], ['central-mountain-range', 'help'], ['central-mountain-range', 'dyk'],
+];
+
+for (const [where, viewport] of [['phone portrait', PHONE], ['G Pad portrait', PORTRAIT], ['G Pad landscape', LANDSCAPE]]) {
+  test(`the 13 topic photos show, loaded, with their alt text and focus; the bear's Did You Know keeps 💡 (${where})`, { skip }, async () => {
+    const f = await open(viewport);
+    try {
+      const cards = await f.page.evaluate(() => fetch('/data/animals.json').then(r => r.json()));
+      for (const [id, heading] of PHOTOS) {
+        const entry = cards.find(c => c.id === id).stage[heading];
+        await f.card(id);
+        await f.tap(`.hbtn[data-heading="${heading}"]`);
+        const got = await f.page.evaluate(async () => {
+          const img = document.querySelector('.stage .stage-picture img.pic');
+          if (img && !img.complete) await new Promise(r => { img.onload = img.onerror = r; });
+          return img && { view: document.querySelector('.stage').firstElementChild.className, src: img.getAttribute('src'), alt: img.alt, w: img.naturalWidth, pos: img.style.objectPosition, fit: getComputedStyle(img).objectFit };
+        });
+        const key = `${id}/${heading}`;
+        assert.ok(got, `${key}: a photo on the stage`);
+        assert.match(got.view, /stage-picture/, key);
+        assert.equal(got.src, entry.image, key);
+        assert.ok(got.w > 0, `${key}: loaded`);
+        assert.equal(got.alt, entry.alt.en, `${key}: its own alt text (an English profile)`);
+        assert.equal(got.pos, `${+(entry.focus.x * 100).toFixed(1)}% ${+(entry.focus.y * 100).toFixed(1)}%`, `${key}: its focus`);
+        assert.equal(got.fit, 'cover', `${key}: fills the stage`);
+      }
+      // The 📷 credits the photo showing, under its heading's name.
+      await f.page.click('.stage .stage-picture .cover__credit');
+      const sheet = await f.page.evaluate(() => document.querySelector('dialog[open] .card-credits')?.textContent ?? '');
+      assert.match(sheet, /Did You Know photo/);
+      assert.match(sheet, /CHONG HSI CHE/);
+      assert.match(sheet, /CC BY-SA 4\.0/);
+      await f.page.keyboard.press('Escape');
+      await f.card('saving-the-formosan-black-bear');
+      await f.tap('.hbtn[data-heading="dyk"]');
+      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '💡', 'the bear\'s Did You Know: still its placeholder');
+      assert.deepEqual(f.errors, []);
+    } finally { await f.browser.close(); }
+  });
+}

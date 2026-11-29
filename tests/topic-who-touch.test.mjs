@@ -1,7 +1,7 @@
 // Who to look for on the topic cards, in the real app in Chromium at the baseline tablet's size,
 // both ways round: on the three cards with the owner's picks the 👀 stage lists those cards, in the
-// owner's order, each a link to its card; Kenting and Migration have no picks yet, so the stage shows the
-// placeholder and the back has their line to read.
+// owner's order, each a link to its card; Kenting and Migration have no picks yet, so the stage shows
+// their photo and the back has their line to read.
 //
 // Skipped when the browser isn't installed: npx playwright install chromium
 // Run: npm run test:browser -- tests/topic-who-touch.test.mjs
@@ -111,7 +111,7 @@ const PICKS = [
 const TEXT_ONLY = [['kenting-coral-reefs', /sea turtles/], ['migration', /black-faced spoonbills/]];
 
 for (const [where, viewport] of LAYOUTS) {
-  test(`Who to look for: the picked cards on three topic cards, the placeholder on two (${where})`, { skip }, async () => {
+  test(`Who to look for: the picked cards on three topic cards, a photo on two (${where})`, { skip }, async () => {
     const f = await open(viewport);
     try {
       for (const [id, ids, names, line] of PICKS) {
@@ -128,8 +128,8 @@ for (const [where, viewport] of LAYOUTS) {
         await f.card(id);
         await f.tap('.hbtn[data-heading="who"]');
         const got = await f.who();
-        assert.match(got.view, /stage-placeholder/, `${id}: no picks yet`);
-        assert.equal(got.emoji, '👀', id);
+        assert.match(got.view, /stage-picture/, `${id}: no picks yet, so its photo`);
+        assert.equal(got.emoji, null, id);
         assert.deepEqual(got.ids, [], id);
         assert.match(got.back ?? '', line, `${id}: its line on the back`);
       }
