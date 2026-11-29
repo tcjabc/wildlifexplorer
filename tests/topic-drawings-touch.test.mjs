@@ -4,7 +4,9 @@
 // in every case the bear, the grown-ups, the arrows and the peaks are whole on the stage; and the
 // stage draws its picture again when it changes shape. The topic photos: the 13 slots the owner
 // picked show their photo, loaded, with its own alt text and focus, credited by its 📷; the bear's Did
-// You Know keeps its placeholder.
+// You Know keeps its placeholder. The four drawn in v85 (the bear's count bars, Kenting's reef share,
+// Migration's seasons, How Animals Fly's day and night): each takes the stage's shape, every part
+// whole on it, at phone portrait and the G Pad both ways, and drawn again when the stage changes shape.
 //
 // Skipped when the browser isn't installed: npx playwright install chromium
 // Run: npm run test:browser -- tests/topic-drawings-touch.test.mjs
@@ -115,6 +117,78 @@ const PICS = [
 ];
 const allWhole = (list, what, id) => assert.ok(list.every(Boolean), `${id}: every ${what} whole on the stage (${list})`);
 
+// The four new drawings: their class, and the parts that must all be whole on the stage, how many.
+const NEW = [
+  ['saving-the-formosan-black-bear', 'what', 'tart tart--bars', { '.tart__bar': 2, '.tart__figure': 2 }],
+  ['kenting-coral-reefs', 'wow', 'tart tart--share', { '.tart__cell': 101, '.tart__fish': 4, '.tart__fish--reef': 1 }],
+  ['migration', 'when', 'tart tart--seasons', { '.tart__arrow': 2, '.tart__arrowhead': 2, '.tart__bird': 4, '.tart__leaf': 3 }],
+  ['how-animals-fly', 'when', 'tart tart--daynight', { '.tart__sun': 1, '.tart__bird--day': 1, '.tart__moon': 1, '.tart__bat': 1, '.tart__moth': 2, '.tart__star': 5 }],
+];
+
+// Where a part sits on the screen, and whether it is whole on the stage.
+const parts = (f, sels) => f.page.evaluate(list => {
+  const s = document.querySelector('.stage').getBoundingClientRect();
+  return Object.fromEntries(list.map(sel => [sel, [...document.querySelectorAll(`.stage .stage-drawing ${sel}`)].map(el => {
+    const r = el.getBoundingClientRect();
+    return {
+      x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height, top: r.top, bottom: r.bottom,
+      // A straight up-and-down arrow has no width, only height.
+      whole: (r.width > 0 || r.height > 0) && r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1,
+    };
+  })]));
+}, sels);
+
+const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a.toFixed(3)}, expected ${b.toFixed(3)}`);
+
+async function checkNew(f, where) {
+  for (const [id, heading, cls, want] of NEW) {
+    await f.card(id);
+    await f.tap(`.hbtn[data-heading="${heading}"]`);
+    const d = await f.drawing(), key = `${id}/${heading} (${where})`;
+    assert.equal(d.view, 'stage-drawing', key);
+    assert.equal(d.cls, cls, key);
+    // The frame takes the stage's shape: 200 wide, as tall as the stage allows.
+    assert.equal(d.viewBox[2], 200, key);
+    near(d.viewBox[3], 200 * Math.min(1.45, Math.max(0.62, d.aspect)), 1.5, `${key}: frame height`);
+    const got = await parts(f, [...Object.keys(want), '.tart__arrowhead--autumn', '.tart__arrowhead--spring', '.tart__cell--reef']);
+    for (const [sel, n] of Object.entries(want)) {
+      assert.equal(got[sel].length, n, `${key}: ${n} x ${sel}`);
+      assert.ok(got[sel].every(x => x.whole), `${key}: every ${sel} whole on the stage`);
+    }
+    const stacked = d.aspect > 0.95;
+    if (heading === 'what') {
+      // Two bars the same width, standing on one ground; then is 4 blocks, now 12; the bear on each.
+      const [then, now] = got['.tart__bar'], [a, b] = got['.tart__figure'];
+      near(then.w, now.w, 0.5, `${key}: the same width`);
+      near(then.bottom, now.bottom, 0.5, `${key}: on one ground`);
+      near(then.h / now.h, 400 / 1200, 0.01, `${key}: heights in proportion`);
+      assert.ok(a.bottom <= then.top + 1 && b.bottom <= now.top + 1, `${key}: the bear on top of each bar`);
+      assert.deepEqual(d.loaded, ['img/silhouettes/formosan-black-bear-1b3f8e.svg', 'img/silhouettes/formosan-black-bear-1b3f8e.svg']);
+    } else if (id === 'kenting-coral-reefs') {
+      // The reefs: 0.7 of one square of the hundred; one fish in four in the reef's colour.
+      const [reef] = got['.tart__cell--reef'], cell = got['.tart__cell'][0];
+      near(reef.w / cell.w, 0.7, 0.02, `${key}: the reefs' part of one square`);
+      const fish = got['.tart__fish'], grid = got['.tart__cell'];
+      const below = Math.min(...fish.map(x => x.top)) >= Math.max(...grid.map(x => x.bottom)) - 1;
+      const beside = Math.min(...fish.map(x => x.x)) > Math.max(...grid.map(x => x.x));
+      assert.ok(stacked ? below : beside, `${key}: the fish ${stacked ? 'under' : 'beside'} the floor`);
+    } else if (id === 'migration') {
+      // Autumn's arrow points down (south), spring's up (north).
+      const [autumn] = got['.tart__arrowhead--autumn'], [spring] = got['.tart__arrowhead--spring'];
+      const arrows = got['.tart__arrow'], mid = (arrows[0].top + arrows[0].bottom) / 2;
+      assert.ok(autumn.y > mid && spring.y < mid, `${key}: autumn down, spring up`);
+      assert.ok(autumn.x < spring.x, `${key}: autumn on the left`);
+    } else {
+      // The sun and the bird on the day side; the moon, the bat and the moth on the night side.
+      const [sun] = got['.tart__sun'], [bird] = got['.tart__bird--day'], [moon] = got['.tart__moon'], [bat] = got['.tart__bat'];
+      const axis = stacked ? 'y' : 'x';
+      for (const night of [moon, bat, ...got['.tart__moth']]) {
+        for (const day of [sun, bird]) assert.ok(day[axis] < night[axis], `${key}: day ${stacked ? 'above' : 'left of'} night`);
+      }
+    }
+  }
+}
+
 async function check(f, where, tall) {
   const got = {};
   for (const [id, heading, cls] of PICS) {
@@ -147,6 +221,7 @@ for (const [where, viewport] of [['G Pad portrait', PORTRAIT], ['G Pad landscape
       const { bear, slice } = await check(f, where, false);
       assert.deepEqual(slice.viewBox, [0, 0, 200, 120], 'the slice as approved');
       assert.deepEqual(bear.viewBox, [-327, 40, 654, 300], 'the balance as approved');
+      await checkNew(f, where);
       assert.deepEqual(f.errors, []);
     } finally { await f.browser.close(); }
   });
@@ -159,6 +234,7 @@ test('phone held upright: the balance and the slice switch to their tall composi
     assert.ok(slice.viewBox[3] > 120 * 1.5, `the slice stands taller: ${slice.viewBox}`);
     assert.ok(bear.viewBox[2] < 654 * 0.8, `the balance is narrower, so its figures are bigger: ${bear.viewBox}`);
     assert.ok(bear.viewBox[3] > 300, `and taller, filling the stage: ${bear.viewBox}`);
+    await checkNew(f, 'phone portrait');
     assert.deepEqual(f.errors, []);
   } finally { await f.browser.close(); }
 });
@@ -194,6 +270,35 @@ test('the stage draws its picture again when it changes shape, and each heading 
     assert.match((await f.drawing()).view, /stage-picture/, 'When: its photo');
     await f.tap('.hbtn[data-heading="wow"]');
     assert.equal((await f.drawing()).flows.length, 6, 'the rain map again, drawn for Wow');
+    assert.deepEqual(f.errors, []);
+  } finally { await f.browser.close(); }
+});
+
+test('the four new drawings are drawn again when the stage changes shape, every part still whole', { skip }, async () => {
+  const f = await open(PORTRAIT);
+  try {
+    for (const [id, heading, cls, want] of NEW) {
+      await f.page.setViewportSize(PORTRAIT);
+      await f.card(id);
+      await f.tap(`.hbtn[data-heading="${heading}"]`);
+      const before = await f.drawing(), key = `${id}/${heading}`;
+      assert.equal(before.cls, cls, key);
+      await f.page.setViewportSize(PHONE);
+      await f.page.waitForFunction(was => {
+        const d = document.querySelector('.stage .stage-drawing');
+        return d && d.dataset.aspect !== was;
+      }, before.dataAspect, { timeout: 4000 });
+      const after = await f.drawing();
+      assert.ok(after.viewBox[3] > before.viewBox[3] + 20, `${key}: the frame stands taller on the phone: ${before.viewBox} -> ${after.viewBox}`);
+      const got = await parts(f, Object.keys(want));
+      for (const [sel, n] of Object.entries(want)) {
+        assert.equal(got[sel].length, n, `${key}: still ${n} x ${sel}`);
+        assert.ok(got[sel].every(x => x.whole), `${key}: every ${sel} still whole`);
+      }
+      await f.page.setViewportSize(PORTRAIT);
+      await f.page.waitForFunction(was => document.querySelector('.stage .stage-drawing')?.dataset.aspect !== was, after.dataAspect, { timeout: 4000 });
+      assert.deepEqual((await f.drawing()).viewBox, before.viewBox, `${key}: and back as it was`);
+    }
     assert.deepEqual(f.errors, []);
   } finally { await f.browser.close(); }
 });
