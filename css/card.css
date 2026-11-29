@@ -377,6 +377,28 @@
 .seal__dot { fill: var(--c-ink); stroke: none; }
 .seal__bone { fill: var(--c-paper); stroke: none; }
 .seal__words { background: var(--b); color: var(--b-ink); border: var(--bw-mid) solid var(--c-ink); padding: var(--s-1) var(--s-4); font-size: var(--fs-md); }
+/* Topic drawings (js/topic-art.js, js/taiwan-art.js) on the stage. Sea, sky and ground run on past
+   each drawing's frame (overflow visible), so it fills a stage of any shape; the stage clips it. */
+.stage-drawing { position: absolute; inset: 0; background: var(--c-paper); }
+.stage-drawing .tart { display: block; width: 100%; height: 100%; overflow: visible; }
+.stage-drawing .tart--balance { box-sizing: border-box; padding: var(--s-4); }
+.twmap__sea { fill: var(--c-map-sea); }
+.twmap__land { fill: var(--c-relief-low); stroke: var(--c-plate-arrow-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.tart__ridge { fill: none; stroke: var(--c-relief-high); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tart__peak { fill: var(--c-relief-high); stroke: var(--c-plate-arrow-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.tart__snow { fill: var(--c-surface); stroke: var(--c-plate-arrow-edge); stroke-width: 0.8; stroke-linejoin: round; }
+.tart__land { fill: var(--c-relief-low); stroke: var(--c-plate-arrow-edge); stroke-width: 1; stroke-linejoin: round; }
+.tart__flow { fill: none; stroke: var(--c-rain-lots); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tart__cloud { fill: var(--c-surface); stroke: var(--c-ink-faint); stroke-width: 1.2; stroke-linejoin: round; }
+.tart__drop { fill: var(--c-rain-some); }
+.tart__fold { fill: none; stroke: var(--c-plate-arrow-edge); stroke-width: 1; stroke-linecap: round; opacity: 0.45; }
+.tart__push { fill: none; stroke: var(--c-plate-arrow-edge); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.tart__post, .tart__beam { fill: none; stroke: var(--c-ink-soft); stroke-linecap: round; }
+.tart__post { stroke-width: 16; }
+.tart__beam { stroke-width: 10; }
+.tart__base { fill: var(--c-ink-soft); }
+.tart__string { fill: none; stroke: var(--c-ink-faint); stroke-width: 4; }
+.tart__pan { fill: var(--g, var(--c-ink-soft)); }
 
 /* The creature comparison on the whole stage: everything measured from the room it gets here. */
 .stage-cmp { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-2); background: var(--c-paper); --cmp-icon: var(--stage-cmp-icon); --compare-look-h: var(--stage-look-h); }

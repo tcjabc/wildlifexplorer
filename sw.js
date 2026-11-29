@@ -58,6 +58,8 @@ const SHELL = [
   'js/fact-back.js',
   'js/stage-views.js',
   'js/status-art.js',
+  'js/taiwan-art.js',
+  'js/topic-art.js',
   'js/habitat.js',
   'js/food.js',
   'js/stage-pictures.js',
