@@ -7267,12 +7267,32 @@
       {
         "en": "Every winter, black-faced spoonbills fly to Taiwan to escape the cold further north.",
         "zh": "每年冬天，黑面琵鷺會飛到臺灣，躲開北方的寒冷。"
+      },
+      {
+        "en": "Many birds find their way using the sun, the stars and the Earth's magnetic field.",
+        "zh": "很多鳥會靠太陽、星星和地球的磁場來找路。"
+      },
+      {
+        "en": "Many birds fly south in autumn and come back north in spring.",
+        "zh": "很多鳥在秋天往南飛，春天再飛回北方。"
+      },
+      {
+        "en": "Taiwan protects wetlands, like the one at Cigu near Tainan, where migrating birds can rest and eat.",
+        "zh": "臺灣保護像七股這樣的濕地，讓候鳥可以在那裡休息和找東西吃。"
+      },
+      {
+        "en": "A bar-tailed godwit once flew more than 12,000 kilometres in 11 days without stopping.",
+        "zh": "有一隻斑尾鷸曾經11天不停歇地飛了超過12,000公里。"
       }
     ],
     "factHeadings": [
       "what",
       "wow",
-      "who"
+      "who",
+      "how",
+      "when",
+      "help",
+      "dyk"
     ],
     "status": null,
     "taiwan": false,
@@ -7303,12 +7323,32 @@
       {
         "en": "Rain that falls on the west side flows to the Taiwan Strait, and rain on the east side flows to the Pacific Ocean.",
         "zh": "下在山西邊的雨會流向臺灣海峽，下在東邊的雨會流向太平洋。"
+      },
+      {
+        "en": "Look for black bears, serows and Mikado pheasants, which all live high up in these mountains.",
+        "zh": "找找看住在這些高山上的黑熊、長鬃山羊和帝雉。"
+      },
+      {
+        "en": "Yushan, Taiwan's tallest mountain, is often covered in snow in winter.",
+        "zh": "玉山是臺灣最高的山，冬天常常被白雪覆蓋。"
+      },
+      {
+        "en": "National parks like Yushan and Taroko protect the forests and animals of these mountains.",
+        "zh": "玉山和太魯閣等國家公園，保護了這些山裡的森林和動物。"
+      },
+      {
+        "en": "Taiwan has more than 260 mountains over 3,000 metres tall, and many are in this range.",
+        "zh": "臺灣有超過260座高過3,000公尺的山，很多都在中央山脈裡。"
       }
     ],
     "factHeadings": [
       "what",
       "how",
-      "wow"
+      "wow",
+      "who",
+      "when",
+      "help",
+      "dyk"
     ],
     "status": null,
     "taiwan": true,
@@ -7359,12 +7399,37 @@
       {
         "en": "On a few spring nights after the full moon, many corals release their eggs at the same time, like an underwater snowstorm.",
         "zh": "春天滿月後的幾個晚上，很多珊瑚會同時排卵，看起來就像海底在下雪。"
+      },
+      {
+        "en": "Each tiny coral animal builds a hard stony skeleton, and together they make a reef.",
+        "zh": "每隻小小的珊瑚蟲會長出堅硬的石頭骨架，許多珊瑚蟲聚在一起就形成珊瑚礁。"
+      },
+      {
+        "en": "Look for bright fish and sea turtles swimming around the reef.",
+        "zh": "找找看在珊瑚礁附近游來游去的彩色小魚和海龜。"
+      },
+      {
+        "en": "Coral reefs cover less than 1% of the sea floor, but about a quarter of sea animals live there.",
+        "zh": "珊瑚礁只占海底不到1%，卻有大約四分之一的海洋生物住在那裡。"
+      },
+      {
+        "en": "Divers in Kenting take away fishing nets and rubbish that can hurt corals.",
+        "zh": "墾丁的潛水員會撈起可能傷害珊瑚的漁網和垃圾。"
+      },
+      {
+        "en": "Corals get their bright colours from tiny algae living inside them.",
+        "zh": "珊瑚的美麗顏色，來自住在牠們身體裡的微小藻類。"
       }
     ],
     "factHeadings": [
       "what",
       "where",
-      "when"
+      "when",
+      "how",
+      "who",
+      "wow",
+      "help",
+      "dyk"
     ],
     "status": null,
     "taiwan": true,
@@ -7407,12 +7472,37 @@
       {
         "en": "Since 1989, a law in Taiwan has protected the bears, so no one is allowed to hunt them.",
         "zh": "從 1989 年開始，臺灣的法律就保護臺灣黑熊，任何人都不可以獵捕牠們。"
+      },
+      {
+        "en": "Bears eat nuts and fruit, then drop the seeds as they walk, which helps new trees grow.",
+        "zh": "熊吃堅果和水果，走路時會把種子掉在地上，幫助新的樹長出來。"
+      },
+      {
+        "en": "Look for other Taiwan animals that need our help, like the leopard cat and the otter.",
+        "zh": "找找看其他需要我們幫忙的臺灣動物，像石虎和水獺。"
+      },
+      {
+        "en": "A mother bear gives birth in a warm [[den]] in winter, usually between December and February.",
+        "zh": "熊媽媽通常在冬天的12月到2月，在溫暖的[[den|洞穴]]裡生下寶寶。"
+      },
+      {
+        "en": "A big Formosan black bear can weigh up to 200 kilograms, about as much as 3 grown-ups.",
+        "zh": "一隻大的臺灣黑熊可以重達200公斤，差不多是3個大人那麼重。"
+      },
+      {
+        "en": "The white V on its chest is why it is also called the moon bear.",
+        "zh": "牠胸前的白色V字，讓牠也被叫做「月熊」。"
       }
     ],
     "factHeadings": [
       "what",
       "help",
-      "help"
+      "help",
+      "how",
+      "who",
+      "when",
+      "wow",
+      "dyk"
     ],
     "status": null,
     "taiwan": true,
@@ -7464,12 +7554,37 @@
       {
         "en": "Hummingbirds can hover in one spot and even fly backwards.",
         "zh": "蜂鳥可以停在空中不動，甚至還能倒著飛。"
+      },
+      {
+        "en": "Birds, bats and insects fly by flapping wings that push against the air.",
+        "zh": "鳥、蝙蝠和昆蟲拍動翅膀，推著空氣往前飛。"
+      },
+      {
+        "en": "Look for a bat, a bird and a moth: they all fly, but their wings are very different.",
+        "zh": "找找看蝙蝠、鳥和蛾，牠們都會飛，但翅膀很不一樣。"
+      },
+      {
+        "en": "Bats and many moths fly at night, while most birds fly in the day.",
+        "zh": "蝙蝠和許多蛾在夜晚飛行，而大部分的鳥在白天飛行。"
+      },
+      {
+        "en": "Leave a few wild flowers in the garden, so insects have food and a place to rest.",
+        "zh": "在花園裡留幾朵野花，讓昆蟲有食物吃，也有地方休息。"
+      },
+      {
+        "en": "Bats are the only mammals that can truly fly.",
+        "zh": "蝙蝠是唯一真正會飛的哺乳動物。"
       }
     ],
     "factHeadings": [
       "how",
       "how",
-      "wow"
+      "wow",
+      "what",
+      "who",
+      "when",
+      "help",
+      "dyk"
     ],
     "status": null,
     "taiwan": false,

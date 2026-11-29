@@ -224,11 +224,14 @@ test('a heading\'s narration: only recordings in audio/narration/, in the langua
 
 test('the topic cards have their facts under the headings the owner put them under', () => {
   const lit = id => headingsFor(cards.find(c => c.id === id)).filter(x => x.text.length).map(x => x.id);
-  assert.deepEqual(lit('migration'), ['what', 'who', 'wow']);
-  assert.deepEqual(lit('central-mountain-range'), ['what', 'how', 'wow']);
-  assert.deepEqual(lit('kenting-coral-reefs'), ['what', 'when', 'where']);
-  assert.deepEqual(lit('saving-the-formosan-black-bear'), ['what', 'help']);
-  assert.deepEqual(lit('how-animals-fly'), ['how', 'wow']);
+  const all = ['what', 'how', 'who', 'when', 'wow', 'help', 'dyk'];
+  assert.deepEqual(lit('migration'), all, 'Where stays a placeholder');
+  assert.deepEqual(lit('central-mountain-range'), all, 'Where: its map, no text');
+  assert.deepEqual(lit('kenting-coral-reefs'), ['what', 'how', 'who', 'when', 'wow', 'where', 'help', 'dyk']);
+  assert.deepEqual(lit('saving-the-formosan-black-bear'), all, 'Where: its map, no text');
+  assert.deepEqual(lit('how-animals-fly'), all, 'Where stays a placeholder');
+  // The cover shows the first three facts: the card's own, from before the headings.
+  assert.match(cards.find(c => c.id === 'kenting-coral-reefs').facts[2].en, /full moon/);
   for (const c of topics) {
     assert.equal(c.factHeadings.length, c.facts.length, c.id);
     for (const id of c.factHeadings) assert.ok(TOPIC_HEADINGS.some(x => x.id === id), `${c.id}: ${id}`);

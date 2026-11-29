@@ -200,14 +200,15 @@ run('portrait, topic cards: a heading with text turns over to it; one with none 
   assert.deepEqual(await f.section(), { id: 'when', inView: true });
   await f.page.click('.viewer__bar .viewer__flip');
   await f.faces('front');
-  // How: a placeholder, nothing to read.
-  await f.heading('how');
-  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '⚙️');
-  await f.heading('how');
+  // Migration's Where: a placeholder, nothing to read.
+  await f.card('migration');
+  await f.heading('where');
+  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '🌍');
+  await f.heading('where');
   await f.faces('back');
   assert.equal(await f.section(), null, 'no section to mark');
   assert.equal(await f.scrollTop(), 0, 'the top of the back');
-  assert.deepEqual(await f.lit(), ['how']);
+  assert.deepEqual(await f.lit(), ['where']);
 });
 
 run('portrait: a heading with nothing to read turns over to the top of the back, from wherever it was', async f => {

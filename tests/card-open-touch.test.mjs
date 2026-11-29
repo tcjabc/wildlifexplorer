@@ -544,18 +544,19 @@ both('topic cards: their own set, in the same grid, with their facts on the back
   assert.deepEqual(grid.map(g => g[0]), ['what', 'how', 'who', 'when', 'wow', 'where', 'help', 'dyk']);
   assert.ok(grid.every(g => g[1]), 'every tile lit');
   const ids = await f.page.evaluate(() => [...document.querySelectorAll('.ff__section')].map(x => x.dataset.heading));
-  assert.deepEqual(ids, ['what', 'when', 'where']);
+  assert.deepEqual(ids, ['what', 'how', 'who', 'when', 'wow', 'where', 'help', 'dyk'], 'a line under every heading');
   assert.match(await f.back(), /full moon/);
   await f.tap('.hbtn[data-heading="where"]');
   await f.wait(300);
   assert.equal(await f.page.evaluate(() => document.querySelectorAll('.stage .map__spot').length), 1, 'a pin on the place');
-  // A heading with no fact and no view of its own: its emoji on the stage; the back has no section
-  // for it, so nothing is marked and it doesn't scroll.
+  // A heading with no fact and no view of its own (Migration's Where: no map, no text): its emoji on
+  // the stage; the back has no section for it, so nothing is marked and it doesn't scroll.
+  await f.card('migration');
   const top = await f.page.evaluate(() => document.querySelector('.ff__body').scrollTop);
-  await f.tap('.hbtn[data-heading="how"]');
+  await f.tap('.hbtn[data-heading="where"]');
   await f.wait(400);
-  assert.deepEqual(await f.lit(), ['how']);
-  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '⚙️');
+  assert.deepEqual(await f.lit(), ['where']);
+  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '🌍');
   assert.equal(await f.section(), null, 'no section to mark');
   assert.equal(await f.page.evaluate(() => document.querySelector('.ff__body').scrollTop), top, 'the back stays where it was');
 });
