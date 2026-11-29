@@ -399,6 +399,38 @@
 .tart__base { fill: var(--c-ink-soft); }
 .tart__string { fill: none; stroke: var(--c-ink-faint); stroke-width: 4; }
 .tart__pan { fill: var(--g, var(--c-ink-soft)); }
+.tart__bar { fill: var(--g, var(--c-primary)); stroke: var(--c-ink); stroke-width: 1.2; }
+.tart__bar--then { fill-opacity: 0.4; }
+.tart__tick { fill: none; stroke: var(--c-paper); stroke-width: 1.6; stroke-linecap: round; }
+.tart__ground { fill: none; stroke: var(--c-ink-soft); stroke-width: 3; stroke-linecap: round; }
+.tart__cell { fill: var(--c-relief-dry); }
+.tart__cell--reef { fill: var(--c-reef); stroke: var(--c-ink); stroke-width: 1.2; }
+.tart__fish .tart__fishbody { fill: var(--c-depth-2); stroke: var(--c-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tart__fish--reef .tart__fishbody { fill: var(--c-reef); }
+.tart__fisheye { fill: var(--c-ink); }
+.tart__arrow { fill: none; stroke-width: 8; stroke-linecap: round; }
+.tart__arrow--autumn { stroke: var(--g-how-animals-work); }
+.tart__arrow--spring { stroke: var(--c-good); }
+.tart__arrowhead { stroke: var(--c-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tart__arrowhead--autumn, .tart__leaf--autumn { fill: var(--g-how-animals-work); }
+.tart__arrowhead--spring, .tart__leaf--spring, .tart__bud { fill: var(--c-good); }
+.tart__leaf, .tart__bud { stroke: var(--c-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tart__vein, .tart__twig { fill: none; stroke: var(--c-ink); stroke-width: 1.4; stroke-linecap: round; }
+.tart__twig { stroke: var(--g-prehistoric); stroke-width: 3; }
+.tart__swirl { fill: none; stroke: var(--c-ink-faint); stroke-width: 1.4; stroke-linecap: round; }
+.tart__bird { fill: none; stroke: var(--c-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tart__day { fill: var(--c-art-sky); }
+.tart__night { fill: var(--c-night); }
+.tart__divide { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+.tart__sun { fill: var(--c-city-lights); stroke: var(--c-accent-deep); stroke-width: 1.2; }
+.tart__ray { fill: none; stroke: var(--c-accent-deep); stroke-width: 2.2; stroke-linecap: round; }
+.tart__moon { fill: var(--c-paper); }
+.tart__crater { fill: var(--c-paper-line); }
+.tart__star { fill: var(--c-city-lights); }
+.tart__bat { fill: var(--c-ink); }
+.tart__moth { fill: var(--c-relief-dry); stroke: var(--c-ink); stroke-width: 0.8; stroke-linejoin: round; }
+.tart__mothbody { fill: none; stroke: var(--c-ink); stroke-width: 2.2; stroke-linecap: round; }
+.tart__feeler { fill: none; stroke: var(--c-relief-dry); stroke-width: 0.9; stroke-linecap: round; }
 
 /* The creature comparison on the whole stage: everything measured from the room it gets here. */
 .stage-cmp { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-2); background: var(--c-paper); --cmp-icon: var(--stage-cmp-icon); --compare-look-h: var(--stage-look-h); }
