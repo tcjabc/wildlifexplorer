@@ -117,6 +117,25 @@ test('the five cards off the Red List scale show their Status seal', () => {
   assert.equal(viewFor({ group: 'prehistoric' }, status), 'placeholder');
 });
 
+// What is wrong with a species card's Status text: an empty or half-written pair, or nothing a child reads.
+function statusGaps(c) {
+  const status = SPECIES_HEADINGS.find(x => x.id === 'status');
+  const pairs = c.factFile?.conservation ?? [];
+  const gaps = pairs.map((p, i) => (p.en?.trim() && p.zh?.trim() ? null : `conservation[${i}] is not written in both languages`)).filter(Boolean);
+  if (!textOf(c, status).length) gaps.push('no Status text a child reads');
+  if (!backSections(c).some(x => x.id === 'status')) gaps.push('no Status section on the back');
+  return gaps;
+}
+
+test('every species card has its Status text, in English and Chinese, on the stage and the back', () => {
+  for (const c of species) assert.deepEqual(statusGaps(c), [], c.id);
+  const moth = cards.find(c => c.id === 'atlas-moth');
+  const empty = { ...moth, factFile: { ...moth.factFile, conservation: [{ en: '', zh: '' }] } };
+  assert.deepEqual(statusGaps(empty), ['conservation[0] is not written in both languages', 'no Status text a child reads', 'no Status section on the back']);
+  const half = { ...moth, factFile: { ...moth.factFile, conservation: [...moth.factFile.conservation, { en: 'More.', zh: '' }] } };
+  assert.deepEqual(statusGaps(half), ['conservation[1] is not written in both languages'], 'a half-written pair fails too');
+});
+
 test('the back: the headings with something to read, in the grid order, none greyed out', () => {
   const ids = c => backSections(c).map(x => x.id);
   const card = cards.find(c => c.id === 'red-and-white-giant-flying-squirrel');

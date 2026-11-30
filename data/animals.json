@@ -6280,8 +6280,7 @@
       "foodAndHunting": [
         {
           "en": "It mostly eats fruit, and also catches insects, especially when it has chicks to feed.",
-          "zh": "牠主要吃果實，也會抓昆蟲，特別是要餵雛鳥的時候。",
-          "todo": "Diet source is weak (Wikipedia mirror: fruit and insects); the Wilson study only notes animal food available while nesting."
+          "zh": "牠主要吃果實，也會抓昆蟲，特別是要餵雛鳥的時候。"
         }
       ],
       "conservation": [
@@ -6446,7 +6445,7 @@
       "family": {
         "sci": "Megalaimidae",
         "en": "Megalaimidae",
-        "zh": ""
+        "zh": "擬啄木科"
       },
       "genus": {
         "sci": "Psilopogon",
@@ -6493,6 +6492,12 @@
         "for": [
           "stats.lengthCm"
         ]
+      },
+      {
+        "title": "National Museum of Natural Science (NMNS), Taiwan: Taiwan barbet (adults eat wild and cultivated fruit, and some insects)"
+      },
+      {
+        "title": "Koh et al. (2012), breeding biology of the Taiwan barbet on Yangmingshan, Journal of National Park 22(2) (nestlings fed 61.3% insects, 36.4% fruit)"
       }
     ]
   },
@@ -7079,8 +7084,8 @@
       ],
       "conservation": [
         {
-          "en": "",
-          "zh": ""
+          "en": "The [[red-list|Red List]] has not checked this moth yet, so it has no rating.",
+          "zh": "[[red-list|紅色名錄]]還沒有評估過這種蛾，所以牠還沒有等級。"
         }
       ],
       "didYouKnow": [
@@ -7203,7 +7208,7 @@
       "order": {
         "sci": "Lepidoptera",
         "en": "",
-        "zh": ""
+        "zh": "鱗翅目"
       },
       "family": {
         "sci": "Saturniidae",
@@ -8177,8 +8182,8 @@
       ],
       "conservation": [
         {
-          "en": "",
-          "zh": ""
+          "en": "The [[red-list|Red List]] has not checked water bears yet. There are more than 1,000 kinds, and they live almost everywhere, from moss to the sea.",
+          "zh": "[[red-list|紅色名錄]]還沒有評估過水熊蟲。牠們有一千多種，幾乎到處都有，從苔蘚到海裡都找得到。"
         }
       ],
       "didYouKnow": [
