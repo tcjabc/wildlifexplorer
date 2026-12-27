@@ -6,7 +6,7 @@
       "id": "s1-w01",
       "series": 1,
       "week": 1,
-      "frozen": false,
+      "frozen": true,
       "cards": [
         {
           "group": "mammals",
@@ -26,7 +26,7 @@
       "id": "s1-w02",
       "series": 1,
       "week": 2,
-      "frozen": false,
+      "frozen": true,
       "cards": [
         {
           "group": "mammals",
@@ -46,7 +46,7 @@
       "id": "s1-w03",
       "series": 1,
       "week": 3,
-      "frozen": false,
+      "frozen": true,
       "cards": [
         {
           "group": "birds",
@@ -66,7 +66,7 @@
       "id": "s1-w04",
       "series": 1,
       "week": 4,
-      "frozen": false,
+      "frozen": true,
       "cards": [
         {
           "group": "mammals",
@@ -86,7 +86,7 @@
       "id": "s1-w05",
       "series": 1,
       "week": 5,
-      "frozen": false,
+      "frozen": true,
       "cards": [
         {
           "group": "behavior",
@@ -106,7 +106,7 @@
       "id": "s1-w06",
       "series": 1,
       "week": 6,
-      "frozen": false,
+      "frozen": true,
       "cards": [
         {
           "group": "mammals",
@@ -1654,7 +1654,7 @@
         },
         {
           "group": "fish",
-          "id": null
+          "id": "mariana-snailfish"
         },
         {
           "group": "invertebrates",
@@ -2134,7 +2134,7 @@
         },
         {
           "group": "invertebrates",
-          "id": null
+          "id": "dumbo-octopus"
         },
         {
           "group": "prehistoric",

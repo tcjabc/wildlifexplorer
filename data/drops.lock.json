@@ -1,4 +1,89 @@
 {
   "note": "Frozen drops: written by the build as soon as a drop is ready (all its cards built, facts written and not a draft), and never changed by it again. Delete an entry only if no one can have received that drop yet.",
-  "drops": {}
+  "drops": {
+    "s1-w01": [
+      {
+        "group": "mammals",
+        "id": "formosan-black-bear"
+      },
+      {
+        "group": "birds",
+        "id": "taiwan-blue-magpie"
+      },
+      {
+        "group": "world-explorer",
+        "id": "central-mountain-range"
+      }
+    ],
+    "s1-w02": [
+      {
+        "group": "mammals",
+        "id": "formosan-rock-macaque"
+      },
+      {
+        "group": "reptiles",
+        "id": "brown-spotted-pit-viper"
+      },
+      {
+        "group": "plants",
+        "id": "taiwan-cherry"
+      }
+    ],
+    "s1-w03": [
+      {
+        "group": "birds",
+        "id": "swinhoe-s-pheasant"
+      },
+      {
+        "group": "fish",
+        "id": "formosan-landlocked-salmon"
+      },
+      {
+        "group": "invertebrates",
+        "id": "atlas-moth"
+      }
+    ],
+    "s1-w04": [
+      {
+        "group": "mammals",
+        "id": "chinese-pangolin"
+      },
+      {
+        "group": "prehistoric",
+        "id": "tyrannosaurus-rex"
+      },
+      {
+        "group": "microscopic",
+        "id": "tardigrade-water-bear"
+      }
+    ],
+    "s1-w05": [
+      {
+        "group": "behavior",
+        "id": "migration"
+      },
+      {
+        "group": "how-animals-work",
+        "id": "how-animals-fly"
+      },
+      {
+        "group": "conservation",
+        "id": "saving-the-formosan-black-bear"
+      }
+    ],
+    "s1-w06": [
+      {
+        "group": "mammals",
+        "id": "taiwan-serow"
+      },
+      {
+        "group": "birds",
+        "id": "mikado-pheasant"
+      },
+      {
+        "group": "world-explorer",
+        "id": "kenting-coral-reefs"
+      }
+    ]
+  }
 }

@@ -1,40 +1,40 @@
 # Build report
 
-Generated 2026-11-04 13:59 UTC. Re-written on every build.
+Generated 2026-12-27 05:13 UTC. Re-written on every build.
 
 ## Summary
 
-- Rows in card-list.csv: 218
+- Rows in card-list.csv: 220
 - Cards in animals.json: 35 (30 species, 5 topic)
 - Processed this run: 20 (offline: Wikidata, name and image checks were skipped, so they are not listed below; run without --offline for them)
-- Rows not built yet: 183 (run with `--all` or a bigger `--limit`)
+- Rows not built yet: 185 (run with `--all` or a bigger `--limit`)
 - Cards without a photo: 5
 - Cards with facts still to write: 15
-- Cards with Fact File sections still to write: 3
-- Cards that open (profile or statistics): 25
+- Cards with Fact File sections still to write: 0
+- Cards that open (profile or statistics): 30
 
 ## Drops
 
 A drop arrives only when all its cards are built and their facts are written (not a draft). Drops arrive in order, so the first one that isn't ready holds back the rest.
 
-- Planned: 116 drops; frozen in data/drops.lock.json: 0
-- Ready to arrive in order: 0 (s1-w01 is the first that waits)
-- Ready on their own (all three cards complete): 0
-- Series 1: 29 of 29 drops have all their cards in the CSV, 0 ready
+- Planned: 116 drops; frozen in data/drops.lock.json: 6 (6 frozen by this build)
+- Ready to arrive in order: 6 (s1-w07 is the first that waits)
+- Ready on their own (all three cards complete): 6
+- Series 1: 29 of 29 drops have all their cards in the CSV, 6 ready
 - Series 2: 24 of 29 drops have all their cards in the CSV, 0 ready
-- Series 3: 4 of 29 drops have all their cards in the CSV, 0 ready
+- Series 3: 5 of 29 drops have all their cards in the CSV, 0 ready
 - Series 4: 0 of 29 drops have all their cards in the CSV, 0 ready
 
 ### Series 1, week by week
 
 | Week | Cards | Ready |
 |---|---|---|
-| 1 (`s1-w01`) | 🐘 Formosan Black Bear · 🦜 Taiwan Blue Magpie · 🧭 Central Mountain Range | no: Formosan Black Bear, Taiwan Blue Magpie, Central Mountain Range |
-| 2 (`s1-w02`) | 🐘 Formosan Rock Macaque · 🐢 Brown-spotted Pit Viper · 🌿 Taiwan Cherry | no: Formosan Rock Macaque, Brown-spotted Pit Viper, Taiwan Cherry |
-| 3 (`s1-w03`) | 🦜 Swinhoe's Pheasant · 🐠 Formosan Landlocked Salmon · 🦋 Atlas Moth | no: Swinhoe's Pheasant, Formosan Landlocked Salmon, Atlas Moth |
-| 4 (`s1-w04`) | 🐘 Chinese Pangolin · 🦖 Tyrannosaurus rex · 🦠 Tardigrade (Water Bear) | no: Chinese Pangolin, Tyrannosaurus rex, Tardigrade (Water Bear) |
-| 5 (`s1-w05`) | 🐾 Migration · 🦴 How Animals Fly · 🌱 Saving the Formosan Black Bear | no: Migration, How Animals Fly, Saving the Formosan Black Bear |
-| 6 (`s1-w06`) | 🐘 Taiwan Serow · 🦜 Mikado Pheasant · 🧭 Kenting Coral Reefs | no: Taiwan Serow, Mikado Pheasant, Kenting Coral Reefs |
+| 1 (`s1-w01`) | 🐘 Formosan Black Bear · 🦜 Taiwan Blue Magpie · 🧭 Central Mountain Range | yes |
+| 2 (`s1-w02`) | 🐘 Formosan Rock Macaque · 🐢 Brown-spotted Pit Viper · 🌿 Taiwan Cherry | yes |
+| 3 (`s1-w03`) | 🦜 Swinhoe's Pheasant · 🐠 Formosan Landlocked Salmon · 🦋 Atlas Moth | yes |
+| 4 (`s1-w04`) | 🐘 Chinese Pangolin · 🦖 Tyrannosaurus rex · 🦠 Tardigrade (Water Bear) | yes |
+| 5 (`s1-w05`) | 🐾 Migration · 🦴 How Animals Fly · 🌱 Saving the Formosan Black Bear | yes |
+| 6 (`s1-w06`) | 🐘 Taiwan Serow · 🦜 Mikado Pheasant · 🧭 Kenting Coral Reefs | yes |
 | 7 (`s1-w07`) | 🐘 Formosan Sambar Deer · 🦜 Taiwan Barbet · 🌿 Formosan Red Cypress | no: Formosan Sambar Deer, Taiwan Barbet, Formosan Red Cypress |
 | 8 (`s1-w08`) | 🐘 Formosan Muntjac · 🐢 Chinese Cobra · 🐠 Whale Shark | no: Formosan Muntjac, Chinese Cobra, Whale Shark |
 | 9 (`s1-w09`) | 🦜 Black-faced Spoonbill · 🦋 Golden Birdwing · 🦖 Triceratops | no: Black-faced Spoonbill, Golden Birdwing, Triceratops |
@@ -42,7 +42,7 @@ A drop arrives only when all its cards are built and their facts are written (no
 | 11 (`s1-w11`) | 🦜 Crested Serpent Eagle · 🦴 Venomous vs Poisonous · 🌱 Leopard Cats and Roadkill | no: Crested Serpent Eagle, Venomous vs Poisonous, Leopard Cats and Roadkill |
 | 12 (`s1-w12`) | 🐘 Leopard Cat · 🧭 Orchid Island (Lanyu) · 🌿 Camphor Tree | no: Leopard Cat, Orchid Island (Lanyu), Camphor Tree |
 | 13 (`s1-w13`) | 🐘 Masked Palm Civet · 🦜 Malayan Night Heron · 🐢 Swinhoe's Japalure | no: Masked Palm Civet, Malayan Night Heron, Swinhoe's Japalure |
-| 14 (`s1-w14`) | 🐘 Red and White Giant Flying Squirrel · 🐠 Ocean Sunfish · 🦋 Purple Crow Butterfly | no: Red and White Giant Flying Squirrel, Ocean Sunfish, Purple Crow Butterfly |
+| 14 (`s1-w14`) | 🐘 Taiwan Giant Flying Squirrel · 🐠 Ocean Sunfish · 🦋 Purple Crow Butterfly | no: Taiwan Giant Flying Squirrel, Ocean Sunfish, Purple Crow Butterfly |
 | 15 (`s1-w15`) | 🦜 Collared Scops Owl · 🦖 Stegosaurus · 🦠 Paramecium | no: Collared Scops Owl, Stegosaurus, Paramecium |
 | 16 (`s1-w16`) | 🐘 Eurasian Otter · 🐾 Camouflage · 🦴 Carnivores, Herbivores and Omnivores | no: Eurasian Otter, Camouflage, Carnivores, Herbivores and Omnivores |
 | 17 (`s1-w17`) | 🐘 Bengal Tiger · 🦜 Fairy Pitta · 🌱 The Black-faced Spoonbill Comeback | no: Bengal Tiger, Fairy Pitta, The Black-faced Spoonbill Comeback |
@@ -61,24 +61,6 @@ A drop arrives only when all its cards are built and their facts are written (no
 
 ### Series 1 cards that still need content
 
-- 🐘 Formosan Black Bear (`formosan-black-bear`, s1-w01): facts are a draft to check; tags are a draft to check
-- 🦜 Taiwan Blue Magpie (`taiwan-blue-magpie`, s1-w01): facts are a draft to check; tags are a draft to check
-- 🧭 Central Mountain Range (`central-mountain-range`, s1-w01): facts are a draft to check; tags are a draft to check
-- 🐘 Formosan Rock Macaque (`formosan-rock-macaque`, s1-w02): facts are a draft to check; tags are a draft to check
-- 🐢 Brown-spotted Pit Viper (`brown-spotted-pit-viper`, s1-w02): facts are a draft to check; tags are a draft to check
-- 🌿 Taiwan Cherry (`taiwan-cherry`, s1-w02): facts are a draft to check; tags are a draft to check
-- 🦜 Swinhoe's Pheasant (`swinhoe-s-pheasant`, s1-w03): facts are a draft to check; tags are a draft to check
-- 🐠 Formosan Landlocked Salmon (`formosan-landlocked-salmon`, s1-w03): facts are a draft to check; tags are a draft to check
-- 🦋 Atlas Moth (`atlas-moth`, s1-w03): facts are a draft to check; tags are a draft to check
-- 🐘 Chinese Pangolin (`chinese-pangolin`, s1-w04): facts are a draft to check; tags are a draft to check
-- 🦖 Tyrannosaurus rex (`tyrannosaurus-rex`, s1-w04): facts are a draft to check; tags are a draft to check
-- 🦠 Tardigrade (Water Bear) (`tardigrade-water-bear`, s1-w04): facts are a draft to check; tags are a draft to check
-- 🐾 Migration (`migration`, s1-w05): facts are a draft to check
-- 🦴 How Animals Fly (`how-animals-fly`, s1-w05): facts are a draft to check
-- 🌱 Saving the Formosan Black Bear (`saving-the-formosan-black-bear`, s1-w05): facts are a draft to check; tags are a draft to check
-- 🐘 Taiwan Serow (`taiwan-serow`, s1-w06): facts are a draft to check; tags are a draft to check
-- 🦜 Mikado Pheasant (`mikado-pheasant`, s1-w06): facts are a draft to check; tags are a draft to check
-- 🧭 Kenting Coral Reefs (`kenting-coral-reefs`, s1-w06): facts are a draft to check; tags are a draft to check
 - 🐘 Formosan Sambar Deer (`formosan-sambar-deer`, s1-w07): facts are a draft to check; tags are a draft to check
 - 🦜 Taiwan Barbet (`taiwan-barbet`, s1-w07): facts are a draft to check; tags are a draft to check
 - 🌿 Formosan Red Cypress (`formosan-red-cypress`, s1-w07): not built yet
@@ -100,7 +82,7 @@ A drop arrives only when all its cards are built and their facts are written (no
 - 🐘 Masked Palm Civet (`masked-palm-civet`, s1-w13): facts (0 of 3 written in both languages); tags are a draft to check
 - 🦜 Malayan Night Heron (`malayan-night-heron`, s1-w13): not built yet
 - 🐢 Swinhoe's Japalure (`swinhoe-s-japalure`, s1-w13): not built yet
-- 🐘 Red and White Giant Flying Squirrel (`red-and-white-giant-flying-squirrel`, s1-w14): facts (0 of 3 written in both languages); tags are a draft to check
+- 🐘 Taiwan Giant Flying Squirrel (`red-and-white-giant-flying-squirrel`, s1-w14): facts (0 of 3 written in both languages); tags are a draft to check
 - 🐠 Ocean Sunfish (`ocean-sunfish`, s1-w14): not built yet
 - 🦋 Purple Crow Butterfly (`purple-crow-butterfly`, s1-w14): not built yet
 - 🦜 Collared Scops Owl (`collared-scops-owl`, s1-w15): not built yet
@@ -179,7 +161,7 @@ Cards count towards a region badge once collected. Tiers and counts are in data/
 | ❄️ Polar | 1 | 2 | 5 | 10 |
 
 - Species cards without tags (they can't arrive yet): none
-- Cards whose tags are a draft to check: 33 (`formosan-black-bear`, `formosan-rock-macaque`, `chinese-pangolin`, `taiwan-serow`, `formosan-sambar-deer`, `formosan-muntjac`, `formosan-flying-fox`, `leopard-cat`, `masked-palm-civet`, `red-and-white-giant-flying-squirrel`, `eurasian-otter`, `bengal-tiger`, `lion`, `cheetah`, `african-elephant`, `giraffe`, `plains-zebra`, `hippopotamus`, `black-rhinoceros`, `western-lowland-gorilla`, `taiwan-blue-magpie`, `swinhoe-s-pheasant`, `mikado-pheasant`, `taiwan-barbet`, `brown-spotted-pit-viper`, `formosan-landlocked-salmon`, `atlas-moth`, `central-mountain-range`, `kenting-coral-reefs`, `saving-the-formosan-black-bear`, `tyrannosaurus-rex`, `tardigrade-water-bear`, `taiwan-cherry`)
+- Cards whose tags are a draft to check: 17 (`formosan-sambar-deer`, `formosan-muntjac`, `formosan-flying-fox`, `leopard-cat`, `masked-palm-civet`, `red-and-white-giant-flying-squirrel`, `eurasian-otter`, `bengal-tiger`, `lion`, `cheetah`, `african-elephant`, `giraffe`, `plains-zebra`, `hippopotamus`, `black-rhinoceros`, `western-lowland-gorilla`, `taiwan-barbet`)
 - Topic cards with no tags (they don't count towards region badges): `migration`, `how-animals-fly`
 
 ## Secret badges
@@ -213,7 +195,7 @@ For the "Animal" comparison. Defined in data/lookalikes.json; a group shows on a
 ### Night flyers · 夜晚的飛行家 (`night-flyers`) (draft)
 
 - ✓ Formosan Flying Fox (size is a draft)
-- ✓ Red and White Giant Flying Squirrel (size is a draft)
+- ✓ Taiwan Giant Flying Squirrel (size is a draft)
 
 ### Armoured diggers · 披著盔甲的挖洞高手 (`armoured-diggers`) (draft)
 
@@ -222,7 +204,7 @@ For the "Animal" comparison. Defined in data/lookalikes.json; a group shows on a
 
 ### Wild cat or house cat? · 石虎還是家貓？ (`wild-cat-or-house-cat`) (draft)
 
-- ✓ Leopard Cat: needs silhouette (a "?" outline is drawn instead) (size is a draft)
+- ✓ Leopard Cat (size is a draft)
 - ◆ House cat · 家貓 (standalone)
 
 ### Taiwan’s hoofed mountain animals · 臺灣山上的有蹄動物 (`taiwan-hoofed`) (draft)
@@ -256,29 +238,21 @@ For the "Animal" comparison. Defined in data/lookalikes.json; a group shows on a
 - Amur Leopard (`amur-leopard`, spotted-big-cats): not built yet
 - Asian Elephant (`asian-elephant`, elephants): not built yet
 - Nine-banded Armadillo (`nine-banded-armadillo`, armoured-diggers): not built yet
-- Leopard Cat (`leopard-cat`, wild-cat-or-house-cat): silhouette (a "?" outline is drawn instead)
 - Chimpanzee (`chimpanzee`, great-apes): not built yet
 - Mock Viper (standalone, venomous-or-harmless): silhouette
 - Golden Birdwing (`golden-birdwing`, moth-or-butterfly): not built yet
 
 ## Needs silhouette
 
-9 species have no silhouette. In the Animal comparison they are drawn as a "?" outline at the right size.
+1 species have no silhouette. In the Animal comparison they are drawn as a "?" outline at the right size.
 
 ### In a lookalike group
 
-- Leopard Cat (`leopard-cat`): wild-cat-or-house-cat
 - Mock Viper (standalone): venomous-or-harmless
 
 ### Other species cards (no "You" length comparison)
 
-- Masked Palm Civet (`masked-palm-civet`)
-- Eurasian Otter (`eurasian-otter`)
-- Bengal Tiger (`bengal-tiger`)
-- Lion (`lion`)
-- Giraffe (`giraffe`)
-- Plains Zebra (`plains-zebra`)
-- Hippopotamus (`hippopotamus`)
+None.
 
 ## Needs your attention
 
@@ -312,7 +286,7 @@ These have no scientific name, so the build only creates the slots. Add facts, a
 - s1-w06: Kenting Coral Reefs · 墾丁珊瑚礁 (`kenting-coral-reefs`): topic card, no photo either
 - s1-w07: Taiwan Barbet · 五色鳥 (`taiwan-barbet`): none found
 - s1-w08: Formosan Muntjac · 山羌 (`formosan-muntjac`): none found
-- s1-w14: Red and White Giant Flying Squirrel · 大赤鼯鼠 (`red-and-white-giant-flying-squirrel`): none found
+- s1-w14: Taiwan Giant Flying Squirrel · 白面鼯鼠 (`red-and-white-giant-flying-squirrel`): none found
 - s1-w18: Lion · 獅子 (`lion`): none found
 - s1-w20: Cheetah · 獵豹 (`cheetah`): none found
 - s1-w26: Hippopotamus · 河馬 (`hippopotamus`): none found
@@ -323,15 +297,15 @@ Empty slots in `factFile` (habitat, breeding, behaviour, food, conservation, did
 
 - Formosan Black Bear · 臺灣黑熊 (`formosan-black-bear`): development (gestation or incubation), number of young
 - Formosan Sambar Deer · 水鹿 (`formosan-sambar-deer`): number of young
-- Red and White Giant Flying Squirrel · 大赤鼯鼠 (`red-and-white-giant-flying-squirrel`): development (gestation or incubation), number of young
-- Eurasian Otter · 歐亞水獺 (`eurasian-otter`): breeding, development (gestation or incubation), number of young
+- Taiwan Giant Flying Squirrel · 白面鼯鼠 (`red-and-white-giant-flying-squirrel`): development (gestation or incubation), number of young
+- Eurasian Otter · 歐亞水獺 (`eurasian-otter`): development (gestation or incubation), number of young
 - Swinhoe's Pheasant · 藍腹鷴 (`swinhoe-s-pheasant`): number of young
 - Mikado Pheasant · 帝雉 (`mikado-pheasant`): number of young
 - Brown-spotted Pit Viper · 龜殼花 (`brown-spotted-pit-viper`): number of young
 - Formosan Landlocked Salmon · 櫻花鉤吻鮭 (`formosan-landlocked-salmon`): development (gestation or incubation), number of young
-- Atlas Moth · 皇蛾 (`atlas-moth`): conservation, development (gestation or incubation), number of young
+- Atlas Moth · 皇蛾 (`atlas-moth`): development (gestation or incubation), number of young
 - Tyrannosaurus rex · 暴龍 (`tyrannosaurus-rex`): development (gestation or incubation), number of young
-- Tardigrade (Water Bear) · 水熊蟲 (`tardigrade-water-bear`): conservation, development (gestation or incubation), number of young
+- Tardigrade (Water Bear) · 水熊蟲 (`tardigrade-water-bear`): development (gestation or incubation), number of young
 
 Cards with no related species yet: 30 of 30 species cards.
 
@@ -347,11 +321,7 @@ Busy corners: none.
 
 Only shown in grown-up preview until checked. Delete the `todo` key once a fact is confirmed (or fix the text).
 
-- Formosan Black Bear (`formosan-black-bear`, factFile.breeding): Litter size and birth month not confirmed for wild Formosan black bears. Tried: Kaohsiung Zoo animal page, FANCA, Yushan NP, captive breeding studies on lawdata.com.tw (no=345322 gives a captive breeding season of about Feb–Aug).
 - Formosan Sambar Deer (`formosan-sambar-deer`, stats.development): Species-level figure (Wikipedia: sambar deer); not confirmed for the Formosan subspecies.
-- Red and White Giant Flying Squirrel (`red-and-white-giant-flying-squirrel`, factFile.breeding): Only one secondary source ("reproductive rate likely low, less than two young per litter"); no Taiwan-specific data found.
-- Taiwan Blue Magpie (`taiwan-blue-magpie`, factFile.didYouKnow): Spring as the breeding season: sources give "breeding season" without months; not confirmed in this pass.
-- Taiwan Barbet (`taiwan-barbet`, factFile.foodAndHunting): Diet source is weak (Wikipedia mirror: fruit and insects); the Wilson study only notes animal food available while nesting.
 
 ## Glossary
 
@@ -359,23 +329,23 @@ Only shown in grown-up preview until checked. Delete the `todo` key once a fact 
 - Missing: none
 - Not used on any card: `carnivora`, `incubation`
 
-Cards with a sources list (`_sources`): 30 of 30 species cards.
+Cards with a sources list (`_sources`): 34 of 30 species cards.
 
 ## Draft text to check
 
 Written by Claude as a starting point. Check or rewrite it, then remove the field name from `_draft`.
 
-- Formosan Black Bear · 臺灣黑熊 (`formosan-black-bear`): facts, factFile.habitat, profile, stats, compare, factFile.breeding, tags, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Formosan Rock Macaque · 臺灣獼猴 (`formosan-rock-macaque`): facts, factFile.habitat, profile, stats, compare, factFile.breeding, tags, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Chinese Pangolin · 穿山甲 (`chinese-pangolin`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Taiwan Serow · 臺灣長鬃山羊 (`taiwan-serow`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Formosan Black Bear · 臺灣黑熊 (`formosan-black-bear`): factFile.habitat, profile, stats, compare, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Formosan Rock Macaque · 臺灣獼猴 (`formosan-rock-macaque`): factFile.habitat, profile, stats, compare, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Chinese Pangolin · 穿山甲 (`chinese-pangolin`): stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Taiwan Serow · 臺灣長鬃山羊 (`taiwan-serow`): stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Formosan Sambar Deer · 水鹿 (`formosan-sambar-deer`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Formosan Muntjac · 山羌 (`formosan-muntjac`): tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Formosan Flying Fox · 臺灣狐蝠 (`formosan-flying-fox`): tags, stats, compare, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Leopard Cat · 石虎 (`leopard-cat`): tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Masked Palm Civet · 白鼻心 (`masked-palm-civet`): tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
-- Red and White Giant Flying Squirrel · 大赤鼯鼠 (`red-and-white-giant-flying-squirrel`): tags, stats, compare, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Eurasian Otter · 歐亞水獺 (`eurasian-otter`): tags, factFile.habitat, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Taiwan Giant Flying Squirrel · 白面鼯鼠 (`red-and-white-giant-flying-squirrel`): tags, stats, compare, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Eurasian Otter · 歐亞水獺 (`eurasian-otter`): tags, factFile.habitat, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
 - Bengal Tiger · 孟加拉虎 (`bengal-tiger`): tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
 - Lion · 獅子 (`lion`): tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
 - Cheetah · 獵豹 (`cheetah`): tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
@@ -385,18 +355,13 @@ Written by Claude as a starting point. Check or rewrite it, then remove the fiel
 - Hippopotamus · 河馬 (`hippopotamus`): tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
 - Black Rhinoceros · 黑犀牛 (`black-rhinoceros`): tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Western Lowland Gorilla · 西部低地大猩猩 (`western-lowland-gorilla`): tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Taiwan Blue Magpie · 臺灣藍鵲 (`taiwan-blue-magpie`): facts, tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
-- Swinhoe's Pheasant · 藍腹鷴 (`swinhoe-s-pheasant`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Mikado Pheasant · 帝雉 (`mikado-pheasant`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Taiwan Blue Magpie · 臺灣藍鵲 (`taiwan-blue-magpie`): factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
+- Swinhoe's Pheasant · 藍腹鷴 (`swinhoe-s-pheasant`): stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Mikado Pheasant · 帝雉 (`mikado-pheasant`): stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
 - Taiwan Barbet · 五色鳥 (`taiwan-barbet`): facts, tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
-- Brown-spotted Pit Viper · 龜殼花 (`brown-spotted-pit-viper`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Formosan Landlocked Salmon · 櫻花鉤吻鮭 (`formosan-landlocked-salmon`): facts, tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Atlas Moth · 皇蛾 (`atlas-moth`): facts, tags, stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.didYouKnow
-- Migration · 遷徙 (`migration`): facts
-- Central Mountain Range · 中央山脈 (`central-mountain-range`): facts, tags
-- Kenting Coral Reefs · 墾丁珊瑚礁 (`kenting-coral-reefs`): facts, tags
-- Saving the Formosan Black Bear · 守護臺灣黑熊 (`saving-the-formosan-black-bear`): facts, tags
-- How Animals Fly · 動物怎麼飛 (`how-animals-fly`): facts
-- Tyrannosaurus rex · 暴龍 (`tyrannosaurus-rex`): facts, tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
-- Tardigrade (Water Bear) · 水熊蟲 (`tardigrade-water-bear`): facts, tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.didYouKnow
-- Taiwan Cherry · 山櫻花 (`taiwan-cherry`): facts, tags, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Brown-spotted Pit Viper · 龜殼花 (`brown-spotted-pit-viper`): stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow
+- Formosan Landlocked Salmon · 櫻花鉤吻鮭 (`formosan-landlocked-salmon`): factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
+- Atlas Moth · 皇蛾 (`atlas-moth`): stats, factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.didYouKnow
+- Tyrannosaurus rex · 暴龍 (`tyrannosaurus-rex`): factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
+- Tardigrade (Water Bear) · 水熊蟲 (`tardigrade-water-bear`): factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.didYouKnow, stats
+- Taiwan Cherry · 山櫻花 (`taiwan-cherry`): factFile.habitat, factFile.breeding, factFile.behaviour, factFile.foodAndHunting, factFile.conservation, factFile.didYouKnow, stats
