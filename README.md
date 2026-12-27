@@ -711,6 +711,10 @@ one drop a week on the profile's pack day and time (Parents area), with one week
 series (kept free for a "Series complete" celebration later). The order is the same for everyone;
 only the dates differ.
 
+**Launch day** (`LAUNCH` in `js/schedule.js`, 6 February 2027): no pack arrives before it. An
+explorer made earlier gets their next pack that day, then one a week, with no pile-up. Explorers
+in *Preview* ignore it. To move it, change the date and release.
+
 - Each drop is granted **once per profile**: the pack's id is profile + drop id, and it is written
   with an add that fails if it already exists, so reloads, two tabs or a repeated check can't
   grant or open it again.

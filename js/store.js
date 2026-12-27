@@ -2,7 +2,7 @@
 // An explorer ("profile") is one person or a whole family; packs, binder, badges and quiz
 // scores all belong to the profile that is using the app.
 import * as db from './db.js';
-import { dueAt } from './schedule.js';
+import { dueAt, LAUNCH } from './schedule.js';
 import { isReady } from './ready.js';
 import { cleanTools } from './notes-tools.js';
 import { allBadges, isEarned } from './badges.js';
@@ -351,7 +351,8 @@ export async function resetProfile(id) {
 // In parent preview a built card is enough, so grown-ups can try packs before then.
 const dropReady = drop => drop.cards.every(c => c.id && state.byId.has(c.id) &&
   (state.profile?.parent.preview || isReady(state.byId.get(c.id))));
-const scheduleOf = p => ({ startAt: p.timeline.startAt, parent: p.parent, seriesDrops: state.seriesDrops });
+// Preview ignores the launch day too, so packs can be tried before it.
+const scheduleOf = p => ({ startAt: p.timeline.startAt, parent: p.parent, seriesDrops: state.seriesDrops, launch: p.parent.preview ? null : LAUNCH });
 
 // Grant every drop that is due, in order, exactly once. A drop whose cards aren't ready
 // yet waits (and holds back the ones after it); once it is ready it arrives with its
