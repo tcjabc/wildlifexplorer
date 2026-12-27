@@ -39,13 +39,12 @@
           "zh": "和其他熊一樣，臺灣黑熊有[[delayed-implantation|延遲著床]]的現象：交配後，受精卵會先等一段時間才開始發育，讓小熊在對媽媽最合適的時候出生。"
         },
         {
-          "en": "Mothers give birth to one or two tiny cubs in a sheltered [[den]] in winter. At first the cubs' eyes are closed.",
-          "zh": "媽媽會在冬天，在隱蔽的[[den|巢穴]]裡生下1到2隻很小的小熊，剛出生的小熊眼睛還沒張開。",
-          "todo": "Litter size and birth month not confirmed for wild Formosan black bears. Tried: Kaohsiung Zoo animal page, FANCA, Yushan NP, captive breeding studies on lawdata.com.tw (no=345322 gives a captive breeding season of about Feb–Aug)."
+          "en": "Mothers give birth to one to three tiny cubs, most often one or two, in a sheltered [[den]] in winter, usually between December and February. At first the cubs' eyes are closed.",
+          "zh": "媽媽會在冬天，通常是12月到2月之間，在隱蔽的[[den|巢穴]]裡生下1到3隻很小的小熊，最常見的是1到2隻。剛出生的小熊眼睛還沒張開。"
         },
         {
-          "en": "The cubs stay with their mother for about two years while she shows them where to find food. Then the young bears leave to live on their own.",
-          "zh": "小熊會跟著媽媽生活大約兩年，媽媽會帶牠們認識去哪裡找食物。之後，年輕的熊就會離開，獨立生活。"
+          "en": "The cubs stay with their mother for about one to two years while she shows them where to find food. Then the young bears leave to live on their own.",
+          "zh": "小熊會跟著媽媽生活大約一到兩年，媽媽會帶牠們認識去哪裡找食物。之後，年輕的熊就會離開，獨立生活。"
         }
       ],
       "behaviour": [
@@ -66,16 +65,16 @@
       ],
       "conservation": [
         {
-          "en": "Around the world, Asiatic black bears are listed as [[vulnerable|Vulnerable]] on the [[red-list|IUCN Red List]]. In Taiwan, the Formosan black bear is so rare that the law protects it as an [[endangered]] species, the highest level of protection.",
-          "zh": "在全世界，亞洲黑熊在[[red-list|國際自然保護聯盟（IUCN）紅色名錄]]上被列為[[vulnerable|易危]]。在臺灣，臺灣黑熊非常稀少，法律把牠列為最高等級的[[endangered|瀕臨絕種]]保育類野生動物。"
+          "en": "Around the world, Asiatic black bears are listed as [[vulnerable|Vulnerable]] on the [[red-list|IUCN Red List]]. In Taiwan, the law gives the Formosan black bear its highest level of protection, as an [[endangered]] species.",
+          "zh": "在全世界，亞洲黑熊在[[red-list|國際自然保護聯盟（IUCN）紅色名錄]]上被列為[[vulnerable|易危]]。在臺灣，法律把臺灣黑熊列為最高保護等級的[[endangered|瀕臨絕種]]保育類野生動物。"
         },
         {
           "en": "In 2026, Taiwan's Forestry and Nature Conservation Agency made a first estimate of about 1,200 bears, more than earlier guesses, and wildlife cameras now photograph bears more often than a few years ago.",
           "zh": "2026年，林業及自然保育署初步估計臺灣大約有1,200隻黑熊，比以前估計的多；野生動物自動相機拍到黑熊的機會也比幾年前高。"
         },
         {
-          "en": "A big danger is metal snares and traps that people set for other animals, such as wild pigs. A bear caught in one can lose a paw, or even die. Since 2021 Taiwan has banned [[leghold-trap|leg-hold traps]], with a few exceptions, and villages such as Zhuoxi in Hualien now have bear patrols.",
-          "zh": "一大威脅是人們為了抓山豬等其他動物而設下的金屬套索和陷阱，熊被困住可能會斷掌，甚至死亡。臺灣從2021年起全面禁用[[leghold-trap|獸鋏]]（只有少數例外），花蓮卓溪等地也成立了黑熊巡守隊。"
+          "en": "A big danger is metal snares and traps that people set for other animals, such as wild pigs. A bear caught in one can lose a paw, or even die. In 2025 Taiwan banned [[leghold-trap|leg-hold traps]] completely, and villages such as Zhuoxi in Hualien now have bear patrols.",
+          "zh": "一大威脅是人們為了抓山豬等其他動物而設下的金屬套索和陷阱，熊被困住可能會斷掌，甚至死亡。臺灣在2025年修法，全面禁用[[leghold-trap|獸鋏]]，花蓮卓溪等地也成立了黑熊巡守隊。"
         }
       ],
       "didYouKnow": [
@@ -339,6 +338,18 @@
       {
         "title": "The News Lens: leg-hold traps banned in 2021 with exceptions; Zhuoxi bear patrol; improved traps",
         "url": "https://www.thenewslens.com/article/138015"
+      },
+      {
+        "title": "CNA: law passed Jan 2025 bans leg-hold traps completely",
+        "url": "https://www.cna.com.tw/news/aipl/202501210251.aspx"
+      },
+      {
+        "title": "Storm Media: black bear cubs stay one to two years",
+        "url": "https://www.storm.mg/lifestyle/11193210"
+      },
+      {
+        "title": "Yushan National Park: black bear (1-3 cubs, Dec-Feb)",
+        "url": "https://www.ysnp.gov.tw/StaticPage/BSE01"
       }
     ]
   },
@@ -353,8 +364,8 @@
     },
     "facts": [
       {
-        "en": "It is the only monkey that lives wild in Taiwan — and it lives nowhere else.",
-        "zh": "牠是臺灣唯一的野生猴子，而且只住在臺灣。"
+        "en": "It is the only monkey that lives wild in Taiwan, and Taiwan is its only natural home.",
+        "zh": "牠是臺灣唯一的野生猴子，臺灣也是牠唯一的原生地。"
       },
       {
         "en": "It lives in family groups called troops.",
@@ -368,8 +379,8 @@
     "factFile": {
       "habitat": [
         {
-          "en": "The Formosan rock macaque is [[endemic]] to Taiwan: it lives nowhere else in the wild. It lives in forests from low hills up into the mountains.",
-          "zh": "臺灣獼猴是臺灣的[[endemic|特有種]]，野外只住在臺灣。牠們住在從低海拔丘陵到山區的森林裡。"
+          "en": "The Formosan rock macaque is [[endemic]] to Taiwan: this is its only natural home. People took some to Japan, and some live wild there now. In Taiwan it lives in forests from low hills up into the mountains.",
+          "zh": "臺灣獼猴是臺灣的[[endemic|特有種]]，臺灣是牠唯一的原生地。有些被人帶到日本，現在也在那裡的野外生活。在臺灣，牠們住在從低海拔丘陵到山區的森林裡。"
         }
       ],
       "breeding": [
@@ -693,6 +704,10 @@
         "for": [
           "stats.lengthCm"
         ]
+      },
+      {
+        "title": "NIES Japan: Macaca cyclopis introduced in Japan",
+        "url": "https://www.nies.go.jp/biodiversity/invasive/DB/detail/10030e.html"
       }
     ]
   },
@@ -723,14 +738,14 @@
     "factFile": {
       "habitat": [
         {
-          "en": "Chinese pangolins live in forests and hills, where they dig [[burrow|burrows]] in the soil. Taiwan still has stable wild populations: in Taitung, scientists counted about 12.8 pangolins per 100 hectares.",
-          "zh": "穿山甲住在森林和丘陵，會在土裡挖[[burrow|洞穴]]。臺灣仍然有穩定的野生族群：在臺東，科學家估計每100公頃大約有12.8隻穿山甲。"
+          "en": "Chinese pangolins live in forests and hills, where they dig [[burrow|burrows]] in the soil. Taiwan still has stable wild populations: in one part of Taitung, scientists estimated about 12.8 pangolins per 100 hectares.",
+          "zh": "穿山甲住在森林和丘陵，會在土裡挖[[burrow|洞穴]]。臺灣仍然有穩定的野生族群：在臺東的一個地區，科學家估計每100公頃大約有12.8隻穿山甲。"
         }
       ],
       "breeding": [
         {
-          "en": "A mother pangolin usually has just one baby at a time. A study of wild pangolins in Taiwan found a [[gestation]] of about 150 days, shorter than many people had thought.",
-          "zh": "穿山甲媽媽通常一次只生1隻寶寶。一項在臺灣野外進行的研究發現，牠的[[gestation|懷孕期]]大約150天，比很多人以前以為的還短。"
+          "en": "A mother pangolin usually has just one baby at a time. A study of wild pangolins in Taiwan estimated a [[gestation]] of about 150 days. Pangolins kept by people have had longer ones, so scientists are still working it out.",
+          "zh": "穿山甲媽媽通常一次只生1隻寶寶。一項在臺灣野外進行的研究估計，牠的[[gestation|懷孕期]]大約150天。人工飼養的穿山甲有更長的紀錄，所以科學家還在研究。"
         }
       ],
       "behaviour": [
@@ -753,7 +768,7 @@
       ],
       "didYouKnow": [
         {
-          "en": "Scientists in Taiwan were the first to measure how long a wild pangolin is pregnant, using evidence from the mothers' bodies: about 150 days.",
+          "en": "Scientists in Taiwan were the first to estimate how long a wild pangolin is pregnant, using evidence from the mothers' bodies: about 150 days.",
           "zh": "臺灣的科學家第一次根據野外母穿山甲的身體證據，估算出牠們懷孕的時間：大約150天。"
         }
       ]
@@ -839,7 +854,9 @@
         "kind": "gestation",
         "days": {
           "min": 150
-        }
+        },
+        "en": "about 150 days (one wild study)",
+        "zh": "大約150天（一項野外研究）"
       },
       "youngCount": {
         "min": 1
@@ -947,6 +964,18 @@
         "for": [
           "stats.weightKg"
         ]
+      },
+      {
+        "title": "Sun et al. 2021, Scientific Reports: gestation estimate, about 150 days",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8438059/"
+      },
+      {
+        "title": "Scientific Reports 2023: captive gestation records, 166 to over 372 days",
+        "url": "https://www.nature.com/articles/s41598-023-43237-0.pdf"
+      },
+      {
+        "title": "Pangolin Specialist Group action plan 2019: 12.8 per 100 ha in Taitung",
+        "url": "https://pangolinsg.org/wp-content/uploads/sites/35/2020/01/Chinese_Pangolin_SAP_Dec2019.pdf"
       }
     ]
   },
@@ -5496,9 +5525,8 @@
       ],
       "didYouKnow": [
         {
-          "en": "If a blue magpie swoops at you in spring, it is guarding its chicks. Walk away calmly and give the nest some space.",
-          "zh": "如果春天有臺灣藍鵲朝你俯衝，那是牠在保護寶寶。請冷靜地走開，讓鳥巢保有一點空間。",
-          "todo": "Spring as the breeding season: sources give \"breeding season\" without months; not confirmed in this pass."
+          "en": "If a blue magpie swoops at you in spring or summer, it is guarding its chicks. Walk away calmly and give the nest some space.",
+          "zh": "如果春天或夏天有臺灣藍鵲朝你俯衝，那是牠在保護寶寶。請冷靜地走開，讓鳥巢保有一點空間。"
         },
         {
           "en": "Its tail is longer than the rest of its body, so it looks like it is trailing ribbons when it flies.",
@@ -5732,8 +5760,8 @@
     "factFile": {
       "habitat": [
         {
-          "en": "Swinhoe's pheasant is [[endemic]] to the mountains of central Taiwan. It lives in old [[broadleaf-forest|broadleaf forests]] up to about 2,300 metres.",
-          "zh": "藍腹鷴是臺灣中部山區的[[endemic|特有種]]，住在海拔大約2,300公尺以下的原始[[broadleaf-forest|闊葉林]]。"
+          "en": "Swinhoe's pheasant is [[endemic]] to Taiwan. It lives on the floor of [[broadleaf-forest|broadleaf forests]] and mixed forests in the mountains, from about 300 to 2,300 metres.",
+          "zh": "藍腹鷴是臺灣的[[endemic|特有種]]，住在海拔大約300到2,300公尺的山區，在[[broadleaf-forest|闊葉林]]和針闊葉混合林的地面活動。"
         }
       ],
       "breeding": [
@@ -5760,8 +5788,8 @@
       ],
       "conservation": [
         {
-          "en": "Swinhoe's pheasant is [[near-threatened|Near Threatened]] on the [[red-list|IUCN Red List]], and Taiwan's law protects it as \"rare and valuable\". There may be over 10,000 birds, but logging cut down forests where some lived, and a few groups disappeared in the 1960s and 1970s.",
-          "zh": "藍腹鷴在[[red-list|國際自然保護聯盟（IUCN）紅色名錄]]上被列為[[near-threatened|近危]]，臺灣法律則把牠列為「珍貴稀有」的[[protected-species|保育類野生動物]]。牠的數量可能超過10,000隻，但伐木破壞了一些牠們居住的森林，1960和1970年代還有一些族群消失了。"
+          "en": "Swinhoe's pheasant is [[near-threatened|Near Threatened]] on the [[red-list|IUCN Red List]], and Taiwan's law protects it as \"rare and valuable\". It hides so well that it is hard to count: estimates run from a few thousand adults to over 10,000 birds. Logging cut down forests where some lived, and a few groups disappeared in the 1960s and 1970s.",
+          "zh": "藍腹鷴在[[red-list|國際自然保護聯盟（IUCN）紅色名錄]]上被列為[[near-threatened|近危]]，臺灣法律則把牠列為「珍貴稀有」的[[protected-species|保育類野生動物]]。牠很會躲藏，數量很難算清楚：有人估計只有幾千隻成鳥，也有人估計超過10,000隻。伐木破壞了一些牠們居住的森林，1960和1970年代還有一些族群消失了。"
         }
       ],
       "didYouKnow": [
@@ -5964,6 +5992,10 @@
         "for": [
           "stats.weightKg"
         ]
+      },
+      {
+        "title": "Swift and Tit: Swinhoe's pheasant (300-2,300 m; population estimates)",
+        "url": "https://swiftandtit.com/birds/swinhoes-pheasant/"
       }
     ]
   },
@@ -5994,8 +6026,8 @@
     "factFile": {
       "habitat": [
         {
-          "en": "The Mikado pheasant is [[endemic]] to Taiwan. It lives high in the mountains of central and southern Taiwan, at about 2,000 to 3,200 metres, in the shrubs and bamboo under [[conifer-forest|conifer forests]] and on grassy slopes. Most live in Yushan National Park.",
-          "zh": "帝雉是臺灣的[[endemic|特有種]]，住在臺灣中部和南部的高山，大約海拔2,000到3,200公尺，在[[conifer-forest|針葉林]]下的灌叢、箭竹和草坡間生活。大部分住在玉山國家公園。"
+          "en": "The Mikado pheasant is [[endemic]] to Taiwan. It lives high in the mountains, at about 1,800 to 3,800 metres, in the shrubs and bamboo under [[conifer-forest|conifer forests]] and on grassy slopes. Yushan National Park alone has more than 10,000.",
+          "zh": "帝雉是臺灣的[[endemic|特有種]]，住在大約海拔1,800到3,800公尺的高山，在[[conifer-forest|針葉林]]下的灌叢、箭竹和草坡間生活。光是玉山國家公園就有超過10,000隻。"
         }
       ],
       "breeding": [
@@ -6228,6 +6260,10 @@
         "for": [
           "stats.weightKg"
         ]
+      },
+      {
+        "title": "Yushan National Park: Mikado pheasant (1,800-3,800 m, over 10,000 in the park)",
+        "url": "https://www.ysnp.gov.tw/Announcement/C001000?ID=88e525f7-71fd-4ae5-93d4-390547b7169f&PageType=1"
       }
     ]
   },
@@ -6661,6 +6697,10 @@
       }
     },
     "stats": {
+      "length": {
+        "en": "about 85 cm, up to 150 cm",
+        "zh": "約85公分，最長可達150公分"
+      },
       "lengthCm": {
         "min": 60,
         "max": 110
@@ -6753,6 +6793,10 @@
       {
         "title": "FANCA: amended terrestrial protected wildlife list, effective 2019-01-09 (龜殼花 removed)",
         "url": "https://www.forest.gov.tw/news/0063328"
+      },
+      {
+        "title": "TaiEOL: Protobothrops mucrosquamatus (up to 150 cm)",
+        "url": "https://taieol.tw/pages/72514"
       }
     ]
   },
@@ -6783,8 +6827,8 @@
     "factFile": {
       "habitat": [
         {
-          "en": "The Formosan landlocked salmon lives only in the upper streams of the Dajia River in Shei-Pa National Park, such as Qijiawan Creek. It is the most southern salmon in the world.",
-          "zh": "櫻花鉤吻鮭只住在雪霸國家公園裡大甲溪上游的溪流，例如七家灣溪。牠是全世界分布最南邊的鮭鱒魚。"
+          "en": "The Formosan landlocked salmon lives only in cold mountain streams that flow into the upper Dajia River, such as Qijiawan Creek in Shei-Pa National Park and Hehuan Creek in Taroko National Park. It is one of the most southern members of the salmon family in the world.",
+          "zh": "櫻花鉤吻鮭只住在大甲溪上游冰涼的山區溪流裡，例如雪霸國家公園的七家灣溪和太魯閣國家公園的合歡溪。牠是全世界分布最南邊的鮭鱒魚之一。"
         },
         {
           "en": "It needs cold water. The forests along the streams keep the water below 17°C all year, and in winter it is only about 10°C.",
@@ -7028,6 +7072,10 @@
         "for": [
           "stats.lengthCm"
         ]
+      },
+      {
+        "title": "PTS: salmon 16,020; more than half in Hehuan Creek",
+        "url": "https://news.pts.org.tw/article/790716"
       }
     ]
   },
@@ -7284,7 +7332,7 @@
       },
       {
         "en": "Taiwan protects wetlands, like the one at Cigu near Tainan, where migrating birds can rest and eat.",
-        "zh": "臺灣保護像七股這樣的濕地，讓候鳥可以在那裡休息和找東西吃。"
+        "zh": "臺灣保護像臺南七股這樣的濕地，讓候鳥可以在那裡休息和找東西吃。"
       },
       {
         "en": "A bar-tailed godwit once flew more than 12,000 kilometres in 11 days without stopping.",
@@ -7430,8 +7478,8 @@
         "zh": "找找看住在這些高山上的黑熊、長鬃山羊和帝雉。"
       },
       {
-        "en": "Yushan, Taiwan's tallest mountain, is often covered in snow in winter.",
-        "zh": "玉山是臺灣最高的山，冬天常常被白雪覆蓋。"
+        "en": "Yushan, Taiwan's tallest mountain, stands right beside this range and is often covered in snow in winter.",
+        "zh": "玉山是臺灣最高的山，就在中央山脈旁邊，冬天常常被白雪覆蓋。"
       },
       {
         "en": "National parks like Yushan and Taroko protect the forests and animals of these mountains.",
@@ -7542,6 +7590,12 @@
     "_draft": [
       "facts",
       "tags"
+    ],
+    "_sources": [
+      {
+        "title": "Wikipedia: Yushan Range",
+        "url": "https://en.wikipedia.org/wiki/Yushan_Range"
+      }
     ]
   },
   {
@@ -7575,16 +7629,16 @@
         "zh": "找找看在珊瑚礁附近游來游去的彩色小魚和海龜。"
       },
       {
-        "en": "Coral reefs cover less than 1% of the sea floor, but about a quarter of sea animals live there.",
-        "zh": "珊瑚礁只占海底不到1%，卻有大約四分之一的海洋生物住在那裡。"
+        "en": "Coral reefs cover less than 1% of the sea floor, but about a quarter of all kinds of sea life are found there.",
+        "zh": "珊瑚礁只占海底不到1%，卻有大約四分之一的海洋生物種類住在那裡。"
       },
       {
         "en": "Divers in Kenting take away fishing nets and rubbish that can hurt corals.",
         "zh": "墾丁的潛水員會撈起可能傷害珊瑚的漁網和垃圾。"
       },
       {
-        "en": "Corals get their bright colours from tiny algae living inside them.",
-        "zh": "珊瑚的美麗顏色，來自住在牠們身體裡的微小藻類。"
+        "en": "Corals get much of their colour from tiny algae living inside them, and many make bright colours of their own.",
+        "zh": "珊瑚的顏色有很多來自住在牠們身體裡的微小藻類，許多珊瑚自己也會製造鮮豔的顏色。"
       }
     ],
     "factHeadings": [
@@ -7658,6 +7712,16 @@
     "_draft": [
       "facts",
       "tags"
+    ],
+    "_sources": [
+      {
+        "title": "NOAA Fisheries: reefs and a quarter of ocean species",
+        "url": "https://fisheries.noaa.gov/national/habitat-conservation/shallow-coral-reef-habitat"
+      },
+      {
+        "title": "WHOI: why corals are colourful",
+        "url": "https://www.whoi.edu/know-your-ocean/did-you-know/why-are-corals-so-colorful"
+      }
     ]
   },
   {
@@ -7672,7 +7736,7 @@
     "facts": [
       {
         "en": "Scientists now think there are about 1,200 Formosan black bears in the wild. About ten years ago, they thought there were only a few hundred.",
-        "zh": "科學家估計，野外的臺灣黑熊現在約 1,200 隻，約十年前只有數百隻。"
+        "zh": "科學家現在估計，野外大約有1,200隻臺灣黑熊。大約十年前，他們以為只有幾百隻。"
       },
       {
         "en": "Rangers and volunteers walk through the forests to find and take away traps left by people, so bears can roam safely.",
@@ -7692,7 +7756,7 @@
       },
       {
         "en": "A mother bear gives birth in a warm [[den]] in winter, usually between December and February.",
-        "zh": "熊媽媽通常在冬天的12月到2月，在溫暖的[[den|洞穴]]裡生下寶寶。"
+        "zh": "熊媽媽通常在冬天的12月到2月，在溫暖的[[den|巢穴]]裡生下寶寶。"
       },
       {
         "en": "A big Formosan black bear can weigh up to 200 kilograms, about as much as 3 grown-ups.",
@@ -7768,8 +7832,8 @@
     },
     "facts": [
       {
-        "en": "Many birds have hollow bones filled with air, which keeps them light enough to fly.",
-        "zh": "很多鳥的骨頭是中空的，裡面充滿空氣，讓牠們夠輕，才飛得起來。"
+        "en": "Many birds have hollow bones filled with air. They are thin but stiff and strong, which helps birds fly.",
+        "zh": "很多鳥有中空、充滿空氣的骨頭，薄薄的卻又硬又堅固，能幫助牠們飛行。"
       },
       {
         "en": "A bat’s wing is thin skin stretched between its very long finger bones.",
@@ -7881,6 +7945,12 @@
     ],
     "_draft": [
       "facts"
+    ],
+    "_sources": [
+      {
+        "title": "Phys.org on Dumont 2010: bird bones are dense and stiff",
+        "url": "https://phys.org/news/2010-03-bird-bones-hollow-heavy-biologist.html"
+      }
     ]
   },
   {
@@ -7898,8 +7968,8 @@
         "zh": "牠生活在大約六千六百萬年前，那時候世界上還沒有人類。"
       },
       {
-        "en": "Its biggest teeth, roots and all, were about as long as a banana.",
-        "zh": "牠最大的牙齒連牙根算進去，差不多跟一根香蕉一樣長。"
+        "en": "Its biggest teeth, roots and all, were about 30 centimetres long, as long as a school ruler.",
+        "zh": "牠最大的牙齒連牙根算進去大約30公分，跟一把30公分的尺一樣長。"
       },
       {
         "en": "Its arms were short, with just two fingers on each hand.",
@@ -7915,8 +7985,8 @@
       ],
       "breeding": [
         {
-          "en": "Like other dinosaurs, T. rex hatched from eggs. Growth rings in its bones show that it had a huge teenage growth spurt: between about 14 and 18 years old, it put on around 2 kilograms a day!",
-          "zh": "和其他恐龍一樣，暴龍是從蛋裡孵出來的。骨頭裡的生長輪顯示，牠在青少年時期會突然快速長大：大約在14到18歲之間，每天要增加約2公斤！"
+          "en": "Like other dinosaurs, T. rex hatched from eggs. Then it had a lot of growing to do! A 2026 study of growth rings in the bones of 17 skeletons suggests it took about 40 years to reach full size, much longer than scientists used to think.",
+          "zh": "和其他恐龍一樣，暴龍是從蛋裡孵出來的，之後還要長大很多很多！2026年，一項研究檢查了17具骨骼裡的生長輪，認為暴龍大約要40年才會長到最大，比科學家以前以為的久得多。"
         }
       ],
       "behaviour": [
@@ -8130,6 +8200,14 @@
         "for": [
           "stats.weightKg"
         ]
+      },
+      {
+        "title": "Australian Museum: T. rex (teeth 30 cm with the root)",
+        "url": "https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/"
+      },
+      {
+        "title": "Woodward, Myhrvold & Horner 2026 (PeerJ 14: e20469), via ScienceDaily: about 40 years to full size",
+        "url": "https://www.sciencedaily.com/releases/2026/03/260304184226.htm"
       }
     ]
   },
@@ -8159,14 +8237,14 @@
     "factFile": {
       "habitat": [
         {
-          "en": "Tardigrades live almost anywhere there is a little moisture: in mosses, lichens, leaf litter and the mud of rivers. Scientists have described more than 1,100 species.",
-          "zh": "水熊蟲幾乎住在任何有一點點水分的地方：苔蘚、地衣、落葉堆和河底的泥巴裡都有。科學家已經描述了超過1,100種水熊蟲。"
+          "en": "Tardigrades live almost anywhere there is a little moisture: in mosses, lichens, leaf litter and the mud of rivers. Scientists have described about 1,500 species.",
+          "zh": "水熊蟲幾乎住在任何有一點點水分的地方：苔蘚、地衣、落葉堆和河底的泥巴裡都有。科學家已經描述了大約1,500種水熊蟲。"
         }
       ],
       "breeding": [
         {
-          "en": "Most tardigrades lay their eggs inside the old skin they have just shed. The babies hatch within 14 days, already with all the body cells they will have as adults.",
-          "zh": "大多數水熊蟲會把蛋產在剛脫下來的舊皮裡。寶寶在14天內就會孵出來，一出生就已經有長大後全部的身體細胞了。"
+          "en": "Many tardigrades lay their eggs inside the old skin they have just shed. The babies often hatch within about two weeks, but some kinds take much longer.",
+          "zh": "很多水熊蟲會把蛋產在剛脫下來的舊皮裡。寶寶常常在兩週左右孵出來，但有些種類要久得多。"
         }
       ],
       "behaviour": [
@@ -8183,8 +8261,8 @@
       ],
       "conservation": [
         {
-          "en": "The [[red-list|Red List]] has not checked water bears yet. There are more than 1,000 kinds, and they live almost everywhere, from moss to the sea.",
-          "zh": "[[red-list|紅色名錄]]還沒有評估過水熊蟲。牠們有一千多種，幾乎到處都有，從苔蘚到海裡都找得到。"
+          "en": "The [[red-list|Red List]] has not checked water bears yet. There are about 1,500 known kinds, and they live almost everywhere, from moss to the sea.",
+          "zh": "[[red-list|紅色名錄]]還沒有評估過水熊蟲。目前已知大約有1,500種，幾乎到處都有，從苔蘚到海裡都找得到。"
         }
       ],
       "didYouKnow": [
@@ -8364,6 +8442,18 @@
         "for": [
           "stats.lengthCm"
         ]
+      },
+      {
+        "title": "Actual checklist of Tardigrada: 1,508 species",
+        "url": "https://iris.unimore.it/handle/11380/1178608"
+      },
+      {
+        "title": "Animal Diversity Web: Tardigrada (14 to 90 days to hatch)",
+        "url": "https://animaldiversity.org/accounts/Tardigrada/"
+      },
+      {
+        "title": "Biology Open 2024: tardigrades are not eutelic",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213"
       }
     ]
   },
@@ -8399,19 +8489,19 @@
       ],
       "breeding": [
         {
-          "en": "Its bell-shaped, deep pink flowers open from about January to February, hanging down from the branches. In summer it grows small fruits that look like tiny cherries.",
-          "zh": "山櫻花大約在1月到2月開花，粉紅到桃紅色、像鐘一樣的花朵從樹枝上垂下來。夏天時，會結出像迷你櫻桃一樣的小果實。"
+          "en": "Its bell-shaped, deep pink flowers open from about January to March, hanging down from the branches. By late spring or early summer it grows small fruits that look like tiny cherries.",
+          "zh": "山櫻花大約在1月到3月開花，粉紅到桃紅色、像鐘一樣的花朵從樹枝上垂下來。到了春末夏初，會結出像迷你櫻桃一樣的小果實。"
         }
       ],
       "behaviour": [
         {
-          "en": "It is the first cherry to flower in Taiwan each year. At Alishan, it starts the cherry blossom season around Lunar New Year. Warmer or colder weather makes it flower earlier or later.",
-          "zh": "山櫻花是臺灣每年最早開花的櫻花。在阿里山，牠在農曆新年前後最先開花，揭開櫻花季的序幕。天氣比較暖或比較冷，都會讓它提早或延後開花。"
+          "en": "It is one of the first cherries to flower in Taiwan each winter. Along the road up to Alishan, some trees start to flower as early as late November. Warmer or colder weather makes it flower earlier or later.",
+          "zh": "山櫻花是臺灣每年冬天最早開花的櫻花之一。在阿里山公路沿線，有些樹11月下旬就開始開花。天氣比較暖或比較冷，都會讓它提早或延後開花。"
         }
       ],
       "foodAndHunting": [
         {
-          "en": "Like all green plants, the cherry tree makes its own food from sunlight, water and air by [[photosynthesis]]. It also feeds others: its sweet [[nectar]] attracts birds such as white-eyes and sibias, some hanging upside down to sip it, and birds love its little fruits.",
+          "en": "Like all green plants, the cherry tree makes its own food from sunlight, water and air by [[photosynthesis]]. It also feeds others: its sweet [[nectar]] attracts birds such as white-eyes, yuhinas and sibias, some hanging upside down to sip it, and birds love its little fruits.",
           "zh": "和所有綠色植物一樣，山櫻花靠[[photosynthesis|光合作用]]，用陽光、水和空氣製造自己的養分。它也會餵飽別人：甜甜的[[nectar|花蜜]]會吸引綠繡眼、冠羽畫眉、白耳畫眉等鳥類，有些還會倒掛著吸花蜜；它的小果實也是鳥兒的最愛。"
         }
       ],
@@ -8558,7 +8648,7 @@
       "family": {
         "sci": "Rosaceae",
         "en": "Rosaceae",
-        "zh": "蔷薇科"
+        "zh": "薔薇科"
       },
       "genus": {
         "sci": "Prunus",
@@ -8615,6 +8705,10 @@
         "for": [
           "stats.heightCm"
         ]
+      },
+      {
+        "title": "CNA, Dec 2026: Alishan road cherries flower from late November",
+        "url": "https://www.cna.com.tw/news/aloc/202612210044.aspx"
       }
     ]
   }
