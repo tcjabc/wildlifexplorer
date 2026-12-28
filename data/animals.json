@@ -6689,7 +6689,7 @@
       },
       "lengthCm": {
         "min": 60,
-        "max": 110
+        "max": 150
       },
       "development": {
         "kind": "incubation",
