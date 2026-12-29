@@ -231,6 +231,11 @@
   --iucn-dd: #d1d1c6;  --iucn-dd-ink: #2a2a24;
   --iucn-ne: #ffffff;  --iucn-ne-ink: #2a2a24;
 
+  /* The ink icons (js/icons.js): the line, and the washes of colour under it */
+  --ink-line: var(--c-ink);
+  --ink-red: #f0a79b;    --ink-orange: #f5b98a;  --ink-yellow: #f6d57c;  --ink-green: #b5d49a;
+  --ink-blue: #a9cfe6;   --ink-brown: #d9b992;   --ink-grey: #c9ced2;    --ink-cream: #f6e7c8;
+
   /* Type */
   --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto,
           "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;

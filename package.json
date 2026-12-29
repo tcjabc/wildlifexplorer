@@ -8,6 +8,7 @@
     "build": "node scripts/build-cards.mjs",
     "build:all": "node scripts/build-cards.mjs --all",
     "icons": "node scripts/make-icons.mjs",
+    "ui-icons": "node scripts/make-ui-icons.mjs",
     "serve": "node scripts/serve.mjs",
     "site": "node scripts/build-site.mjs",
     "test": "node scripts/test.mjs fast",

@@ -95,6 +95,22 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 .zyname.is-turning { animation: zy-turn 0.28s var(--ease-bounce); }
 @keyframes zy-turn { from { transform: rotateX(80deg); opacity: 0.3; } to { transform: none; opacity: 1; } }
 
+/* ---------- Icons (js/icons.js) ---------- */
+/* Sized by the text they sit in, like the emoji they replaced. */
+.icon { flex: none; display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
+/* On a piece of paper, for any ground darker than cream. */
+.icon--patch { background: var(--c-paper); border-radius: 22%; box-shadow: 0 0 0 0.12em var(--c-paper); }
+.icon--flip { transform: rotate(180deg); }
+.ink-line { fill: var(--ink-line); }
+.ink-red { fill: var(--ink-red); }
+.ink-orange { fill: var(--ink-orange); }
+.ink-yellow { fill: var(--ink-yellow); }
+.ink-green { fill: var(--ink-green); }
+.ink-blue { fill: var(--ink-blue); }
+.ink-brown { fill: var(--ink-brown); }
+.ink-grey { fill: var(--ink-grey); }
+.ink-cream { fill: var(--ink-cream); }
+
 /* ---------- Buttons & controls ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
