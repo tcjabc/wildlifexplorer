@@ -212,7 +212,9 @@ run('portrait, topic cards: a heading with text turns over to it; one with none 
 });
 
 run('portrait: a heading with nothing to read turns over to the top of the back, from wherever it was', async f => {
-  await f.card('taiwan-barbet'); // Food has no text
+  // Every species' headings have their text now, so this one's Food is emptied (on this page only).
+  await f.page.evaluate(async () => { (await import('/js/store.js')).state.byId.get('taiwan-barbet').factFile.foodAndHunting = []; });
+  await f.card('taiwan-barbet');
   await f.heading('food');
   await f.page.evaluate(() => { document.querySelector('.ff__body').scrollTop = 300; });
   assert.ok(await f.scrollTop() > 0, 'the back was scrolled down');

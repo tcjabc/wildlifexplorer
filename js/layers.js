@@ -133,7 +133,7 @@ const FORESTS = ['tropical', 'temperate', 'boreal'];
 // when that isn't there; a layer with no gpu() always uses load(), over the plain map.
 export const LAYERS = [
   {
-    id: 'relief', emoji: '🏔️',
+    id: 'relief',
     // Its clock is the sea level (js/views/globe.js seaBar): the floor is the sea's depth today
     // (scripts/make-layers.mjs elevation), and what a lower sea leaves dry is the green lowlands.
     // As the sea goes down, the ice sheets of the last Ice Age grow over it all (icesheets-2k.webp,
@@ -147,7 +147,7 @@ export const LAYERS = [
     },
   },
   {
-    id: 'forests', emoji: '🌳', months: true,
+    id: 'forests', months: true,
     // How green the land is each month (MODIS NDVI, scripts/make-layers.mjs plants), on the year clock
     // and Temperature's month: brown, pale green, deep green, smoothly between months on the base
     // renderer and a picture a month without it; the land only. On top, where the three kinds of forest
@@ -165,7 +165,7 @@ export const LAYERS = [
     },
   },
   {
-    id: 'reefs', emoji: '🪸', months: true,
+    id: 'reefs', months: true,
     // Areas (scripts/make-layers.mjs reefs): a translucent coral fill with a darker edge, on the
     // sea, under the land, fixed. Under them the warm water by month on the year clock (NOAA OISST's
     // 1991–2020 climatology, scripts/make-layers.mjs warmwater): from 20 °C, stronger from 26 °C, the
@@ -182,7 +182,7 @@ export const LAYERS = [
     },
   },
   {
-    id: 'night', emoji: '🌙', live: true,
+    id: 'night', live: true,
     // The shade is the shader's (js/globe-base.js), or without it drawNight's in js/globe.js. The city
     // lights are drawn by drawNight on top, either way.
     async gpu({ col }) {
@@ -199,7 +199,7 @@ export const LAYERS = [
     tick: () => ({ sun: sunVector() }),
   },
   {
-    id: 'temp', emoji: '🌡️', months: true,
+    id: 'temp', months: true,
     // The months as pictures, for when there is no base renderer.
     pictures: Array.from({ length: 12 }, (_, i) => `${DIR}temp-${String(i + 1).padStart(2, '0')}.webp`),
     gpu: ({ col, month }) => ({ base: { kind: 'months', stops: tempStops(col), bands: TEMP_BANDS, hill: 0.35, pos: month } }),
@@ -208,7 +208,7 @@ export const LAYERS = [
     },
   },
   {
-    id: 'rain', emoji: '🌧️', months: true,
+    id: 'rain', months: true,
     // How much rain falls each month (NASA MERRA-2, a 1991–2020 climatology, scripts/make-layers.mjs
     // rain), on the year clock and Temperature's month: see-through where it is dry, then pale to
     // deep blue; land and sea. Smoothly between months on the base renderer, a picture a month without.
@@ -219,7 +219,7 @@ export const LAYERS = [
     },
   },
   {
-    id: 'depth', emoji: '🌊',
+    id: 'depth',
     // The zones as five bands of one scale: each colour holds across its fifth. Over them the
     // currents (currents.json), drawn by js/globe.js drawCurrents on either renderer; its clock
     // moves their dashes (js/views/globe.js loopBar).
@@ -230,7 +230,7 @@ export const LAYERS = [
     },
   },
   {
-    id: 'plates', emoji: '🌋',
+    id: 'plates',
     // scripts/make-layers.mjs plates: PB2002 boundaries (far and near) and each major plate's
     // motion; drawn by js/globe.js (drawPlates), the names by js/views/globe.js.
     async load({ col }) {

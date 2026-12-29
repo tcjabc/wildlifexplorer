@@ -624,7 +624,7 @@ run('the back: everything to read, the grid\'s headings in its order, with stati
       ids: [...back.querySelectorAll('.ff__section:not(.ff__vitals)')].map(x => x.dataset.heading),
       want: backSections(card, { related: (card.related ?? []).length }).map(x => x.id),
       first: [...back.querySelector('.ff__body').children].map(e => e.className.split(' ')[0]).slice(0, 5),
-      pictures: [...back.querySelectorAll('img, svg, canvas')].filter(e => !e.closest('.ff__where')).length,
+      pictures: [...back.querySelectorAll('img, svg:not(.icon), canvas')].filter(e => !e.closest('.ff__where')).length,
       map: Boolean(back.querySelector('.ff__where .map')),
       badges: [...back.querySelectorAll('.ff__where .badge')].length,
       stats: back.querySelectorAll('.ff__vitals .stat').length,

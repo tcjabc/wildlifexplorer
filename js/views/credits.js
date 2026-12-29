@@ -6,6 +6,7 @@ import { foodPhotos } from '../food.js';
 import { babiesOf, behaviourOf, dykOf, topicPictures } from '../stage-pictures.js';
 import { LAYERS, LAYER_CREDITS } from '../layers.js';
 import { PARTNERS } from '../compare-data.js';
+import { icon } from '../icons.js';
 
 function link(url, text) {
   const href = safeUrl(url);
@@ -30,8 +31,8 @@ export function render(main) {
   items.push(...entries);
 
   mount(main, h('section', { class: 'page' },
-    h('a', { class: 'btn btn--soft', href: '#/parents' }, '← ', tx('parents.title')),
-    h('h1', { class: 'page__title' }, h('span', { 'aria-hidden': 'true' }, '📷'), tx('credits.title')),
+    h('a', { class: 'btn btn--soft', href: '#/parents' }, icon('back'), tx('parents.title')),
+    h('h1', { class: 'page__title' }, icon('camera'), tx('credits.title')),
     h('p', null, tx('credits.intro')),
     h('p', { class: 'muted' }, tx('credits.data')),
     h('p', { class: 'muted' }, tx('credits.map')),
@@ -42,7 +43,7 @@ export function render(main) {
       ? h('ul', { class: 'credits' }, items.map(({ card, kind, img, entry }) => h('li', { class: 'credits__item', 'data-group': card.group },
         // Thumbnails of cards not collected yet are blurred so the credits don't spoil them.
         kind === 'call'
-          ? h('span', { class: 'credits__emoji', 'aria-hidden': 'true' }, '🔊')
+          ? h('span', { class: 'credits__emoji', 'aria-hidden': 'true' }, icon('speaker'))
           : h('img', { class: ['credits__thumb', kind === 'silhouette' && 'credits__thumb--silhouette', !entry && !isVisible(card) && 'is-secret'], src: kind === 'silhouette' ? img.file : thumbOf(img.file), alt: '', loading: 'lazy' }),
         h('div', { class: 'credits__text' },
           h('p', { class: 'credits__name' }, bi(card.name), ' ',
@@ -50,17 +51,17 @@ export function render(main) {
           h('p', null, img.author, ' · ', link(img.licenseUrl, img.license), ' · ', link(img.sourceUrl, tx('card.source')))))))
       : h('p', null, tx('credits.none')),
     // The size comparison's everyday things, traced from photos (the drawn people need no credit).
-    h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, '📏 '), tx('credits.figures')),
+    h('h2', { class: 'panel__title' }, icon('ruler'), ' ', tx('credits.figures')),
     h('ul', { class: 'credits' }, Object.values(PARTNERS).filter(p => p.credit).map(p => h('li', { class: 'credits__item' },
       h('img', { class: ['credits__thumb', 'credits__thumb--silhouette'], src: p.img, alt: '', loading: 'lazy' }),
       h('div', { class: 'credits__text' },
         h('p', { class: 'credits__name' }, tx(`compare.partner.${p.id}`), ' ', h('span', { class: 'chip' }, tx('credits.silhouette'))),
         h('p', null, p.credit.author, ' · ', link(p.credit.licenseUrl, p.credit.license), ' · ', link(p.credit.sourceUrl, tx('card.source'))))))),
-    h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, '🌍 '), tx('credits.layers')),
+    h('h2', { class: 'panel__title' }, icon('globe'), ' ', tx('credits.layers')),
     h('ul', { class: 'credits' }, LAYER_CREDITS.map(c => {
       const L = LAYERS.find(l => l.id === c.layer);
       return h('li', { class: 'credits__item' },
-        h('span', { class: 'credits__emoji', 'aria-hidden': 'true' }, L?.emoji ?? '🏠'),
+        h('span', { class: 'credits__emoji', 'aria-hidden': 'true' }, icon(L?.id ?? 'home')),
         h('div', { class: 'credits__text' },
           h('p', { class: 'credits__name' }, tx(L ? `layer.${L.id}` : 'credits.home')),
           h('p', null, c.author, ' · ', link(c.licenseUrl, c.license), ' · ', link(c.sourceUrl, tx('card.source')))));

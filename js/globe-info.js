@@ -29,7 +29,7 @@ export function panelMode(w) {
 
 export const INFO = {
   everywhere: {
-    emoji: '🌐', title: 'info.everywhere.title',
+    title: 'info.everywhere.title',
     key: [
       { icon: 'pin', label: 'info.everywhere.key.pin', animals: true },
       { icon: 'stack', label: 'info.everywhere.key.stack', animals: true },

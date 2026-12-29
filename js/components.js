@@ -42,7 +42,7 @@ export function picture(card, { thumb = false, kind } = {}) {
   });
 }
 
-// 📓 n on a tile when Field Notes pages are linked to the card; tapping it opens the card
+// The notebook and a number on a tile when Field Notes pages are linked to the card; tapping it opens the card
 // with those pages beside it.
 function notesBadge(card) {
   const n = notesCount(card.id);
@@ -50,7 +50,7 @@ function notesBadge(card) {
   return h('span', {
     class: 'tile__notes', role: 'link', tabindex: '0', 'aria-label': label(n === 1 ? 'notes.openCount.one' : 'notes.openCount.many', { n }),
     onclick: e => { e.preventDefault(); e.stopPropagation(); location.hash = `#/card/${encodeURIComponent(card.id)}/notes`; },
-  }, h('span', { 'aria-hidden': 'true' }, '📓'), String(n));
+  }, icon('notes'), String(n));
 }
 
 // A group's tab in the binder: a link (href), or a button (onclick).
@@ -93,17 +93,17 @@ export function cardTile(card) {
 // A read-aloud button. getPairs() returns the [{ en, zh }] to read when tapped.
 export function readButton(getPairs, { big = false } = {}) {
   if (!speechSupported) return null;
-  const icon = h('span', { 'aria-hidden': 'true' }, '🔊');
-  const btn = h('button', { class: ['btn btn--icon btn--read', big && 'btn--big'], type: 'button', 'aria-label': label('card.readAloud') }, icon);
+  const face = h('span', { 'aria-hidden': 'true' }, icon('speaker'));
+  const btn = h('button', { class: ['btn btn--icon btn--read', big && 'btn--big'], type: 'button', 'aria-label': label('card.readAloud') }, face);
   const setIdle = () => {
     btn.classList.remove('is-speaking');
-    icon.textContent = '🔊';
+    mount(face, icon('speaker'));
     btn.setAttribute('aria-label', label('card.readAloud'));
   };
   btn.addEventListener('click', () => {
     if (btn.classList.contains('is-speaking') && isSpeaking()) { stop(); return; }
     btn.classList.add('is-speaking');
-    icon.textContent = '⏹';
+    mount(face, icon('stop', { patch: true }));
     btn.setAttribute('aria-label', label('card.stop'));
     speak(getPairs(), { mode: getMode(), rate: speechRate(), onend: setIdle });
   });
@@ -156,7 +156,7 @@ export function grownUpGate(onPass) {
       question, entry),
     h('div', { class: 'gate__pad' },
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(key),
-      h('button', { class: 'btn btn--soft gate__key', type: 'button', 'aria-label': label('parents.gateErase'), onclick: erase }, '←'),
+      h('button', { class: 'btn btn--soft gate__key', type: 'button', 'aria-label': label('parents.gateErase'), onclick: erase }, icon('back')),
       key('0'),
       h('button', { class: 'btn btn--primary gate__key gate__key--go', type: 'submit' }, tx('parents.gateGo'))));
 

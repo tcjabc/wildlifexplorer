@@ -4,6 +4,7 @@ import { state, isVisible, mainImage, saveQuizScore } from '../store.js';
 import { picture, readButton } from '../components.js';
 import { chimeGood, chimeSoft, confetti } from '../fx.js';
 import { stop } from '../speech.js';
+import { icon } from '../icons.js';
 
 const ROUND = 10;
 const MIN_PICTURE_CARDS = 4;
@@ -51,21 +52,21 @@ function menu(main) {
   const pics = picturePool().length;
   const facts = factPool().length;
   const best = state.quiz.best ?? {};
-  const choice = (kind, emoji, titleKey, ready, hint) => h('button', {
+  const choice = (kind, iconName, titleKey, ready, hint) => h('button', {
     class: 'choice', type: 'button', disabled: !ready,
     onclick: () => play(main, kind, newQuestions(kind)),
   },
-  h('span', { class: 'choice__emoji', 'aria-hidden': 'true' }, emoji),
+  h('span', { class: 'choice__emoji', 'aria-hidden': 'true' }, icon(iconName)),
   h('span', { class: 'choice__title' }, tx(titleKey)),
   h('span', { class: 'choice__hint' }, hint),
-  best[kind] > 0 && h('span', { class: 'choice__best' }, '⭐ ', tx('quiz.best', { n: best[kind] })));
+  best[kind] > 0 && h('span', { class: 'choice__best' }, icon('star'), ' ', tx('quiz.best', { n: best[kind] })));
 
   mount(main, h('section', { class: 'page quiz-menu' },
-    h('h1', { class: 'page__title' }, h('span', { 'aria-hidden': 'true' }, '🎯'), tx('quiz.title')),
+    h('h1', { class: 'page__title' }, icon('quiz'), tx('quiz.title')),
     h('div', { class: 'choice-grid' },
-      choice('pictures', '🖼️', 'quiz.pictures', pics >= MIN_PICTURE_CARDS,
+      choice('pictures', 'picture', 'quiz.pictures', pics >= MIN_PICTURE_CARDS,
         pics >= MIN_PICTURE_CARDS ? tx('quiz.picturesHint') : tx('quiz.needCards', { n: MIN_PICTURE_CARDS })),
-      choice('truefalse', '✅', 'quiz.truefalse', facts >= 1,
+      choice('truefalse', 'tick', 'quiz.truefalse', facts >= 1,
         facts >= 1 ? tx('quiz.truefalseHint') : tx('quiz.needFacts')))));
 }
 
@@ -125,11 +126,11 @@ function play(main, kind, questions) {
         h('div', { class: 'answers answers--4' }, answers),
       ];
     } else {
-      [[true, 'answer--true', '👍', 'quiz.true'], [false, 'answer--false', '👎', 'quiz.false']].forEach(([value, cls, icon, key]) =>
+      [[true, 'answer--true', icon('thumb'), 'quiz.true'], [false, 'answer--false', icon('thumb', { cls: 'icon--flip' }), 'quiz.false']].forEach(([value, cls, face, key]) =>
         answers.push(h('button', {
           class: ['answer', cls], type: 'button',
           onclick: e => answer(e.currentTarget, value === q.truth),
-        }, h('span', { 'aria-hidden': 'true' }, icon), tx(key))));
+        }, face, tx(key))));
       body = [
         h('div', { class: 'quiz__q' },
           h('h2', { class: 'quiz__prompt' }, tx('quiz.isThisAbout', { name: q.subject.name })),

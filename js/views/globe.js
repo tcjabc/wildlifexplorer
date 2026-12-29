@@ -36,6 +36,7 @@ import { clockLoop, clockBar, SEA_ICE, SEA_MS, seaDepthAt, seaPhaseOf } from '..
 import { pinShown, pinHint, noFilters, filterCount, optionCount, onGlobe } from '../globe-filter.js';
 import { tempText, seaText } from '../units.js';
 import { countryName } from '../countries.js';
+import { icon } from '../icons.js';
 
 const NEAR_SIDE = 0.06;   // pins this close to the rim fade out
 const TOUCH = 0.8;        // pins closer than this many pin widths stack up
@@ -173,7 +174,7 @@ export function render(main, [cardId] = []) {
     h('div', { class: 'gdrawer__head' },
       h('h2', { class: 'gdrawer__title' }, tx('globe.filter.title')),
       h('button', { class: 'btn btn--icon', type: 'button', 'aria-label': label('card.close'), onclick: () => openDrawer(false) },
-        h('span', { 'aria-hidden': 'true' }, '✕'))),
+        icon('close'))),
     drawerBody,
     h('div', { class: 'gdrawer__foot' }, clearAll));
   // Back to the card: in history when the globe was opened from it, else to its address.
@@ -182,7 +183,7 @@ export function render(main, [cardId] = []) {
     h('span', { 'aria-hidden': 'true' }, '‹ '), tx('globe.backToCard'));
   // The first time, the land has to come from the internet.
   const offline = h('div', { class: 'globe__offline', role: 'status', hidden: true },
-    h('p', null, h('span', { 'aria-hidden': 'true' }, '📡 '), tx('globe.offline')),
+    h('p', null, icon('cloud'), ' ', tx('globe.offline')),
     h('button', { class: 'btn btn--soft', type: 'button', onclick: () => globe?.retry() }, tx('globe.retry')));
   const view = h('section', { class: ['globe', card && 'has-back', pinsHidden && 'pins-off'], 'aria-label': label('nav.globe') },
     stage, back, topRow, panel, clockEl, picker, drawer, offline, h('div', { class: 'globe__foot' }, hint));
@@ -219,8 +220,8 @@ export function render(main, [cardId] = []) {
     volcOpen = v;
     const place = v.place.startsWith('sea:') ? t(`volcano.sea.${v.place.slice(4)}`) : countryName(v.place);
     mount(volcCard,
-      h('button', { class: 'gvolc__close', type: 'button', 'aria-label': label('volcano.close'), onclick: closeVolcano }, '×'),
-      h('p', { class: 'gvolc__name' }, h('span', { 'aria-hidden': 'true' }, '🌋 '), v.name.en || v.name.zh ? bi(v.name) : tx('volcano.unnamed')),
+      h('button', { class: 'gvolc__close', type: 'button', 'aria-label': label('volcano.close'), onclick: closeVolcano }, icon('close')),
+      h('p', { class: 'gvolc__name' }, icon('plates'), ' ', v.name.en || v.name.zh ? bi(v.name) : tx('volcano.unnamed')),
       place && h('p', { class: 'gvolc__place' }, bi(place)),
       h('p', { class: 'gvolc__last' }, h('span', { class: 'gvolc__label' }, tx('volcano.last')), ' ', tx(`volcano.last.${v.last}`)));
     volcCard.hidden = false;
@@ -401,7 +402,7 @@ export function render(main, [cardId] = []) {
     const g = groupById(card.group);
     const fact = (card.facts ?? []).find(f => f?.en || f?.zh);
     const close = h('button', { class: 'btn btn--icon gsheet__close', type: 'button', 'aria-label': label('card.close'), onclick: () => closeSheet() },
-      h('span', { 'aria-hidden': 'true' }, '✕'));
+      icon('close'));
     const el = h('div', { class: 'gsheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': plain(card.name), tabindex: '-1', 'data-group': card.group },
       h('span', { class: 'gsheet__grip', 'aria-hidden': 'true' }),
       close,
@@ -413,7 +414,7 @@ export function render(main, [cardId] = []) {
         h('h2', { class: 'gsheet__name' }, nameBi(card.name)),
         fact && h('p', { class: 'gsheet__fact' }, bi(fact)),
         h('a', { class: 'btn btn--primary btn--big gsheet__open', href: `#/card/${encodeURIComponent(card.id)}` },
-          h('span', { 'aria-hidden': 'true' }, '📒'), tx('globe.openInBinder'))));
+          icon('binder', { patch: true }), tx('globe.openInBinder'))));
     const scrim = h('div', { class: 'gsheet__scrim', onclick: () => closeSheet() });
     view.append(scrim, el);
     sheet = { el, scrim, pin: p };
@@ -505,6 +506,8 @@ export function render(main, [cardId] = []) {
     { key: 'biomes', title: 'badge.biomes', options: state.regions.biomes },
     { key: 'groups', title: 'globe.filter.groups', options: state.groups.filter(g => state.cards.some(c => c.group === g.id && onGlobe(c))) },
   ];
+  // A card group has its icon; the places and habitats are content, so they keep their emoji.
+  const face = (key, o) => (key === 'groups' ? icon(o.id) : o.emoji);
   const filterBtn = h('button', {
     class: 'glayer glayer--filter', type: 'button', 'aria-expanded': 'false', 'aria-haspopup': 'dialog',
     onclick: () => openDrawer(!closeDrawer),
@@ -518,7 +521,7 @@ export function render(main, [cardId] = []) {
     h('div', { class: 'gdrawer__options' }, list.map(o => {
       const count = h('span', { class: 'gopt__count', 'aria-hidden': 'true' });
       const el = h('button', { class: 'gopt', type: 'button', 'aria-pressed': 'false', onclick: () => toggleFilter(key, o.id) },
-        h('span', { class: 'gopt__emoji', 'aria-hidden': 'true' }, o.emoji), bi(o.name), count);
+        h('span', { class: 'gopt__emoji', 'aria-hidden': 'true' }, face(key, o)), bi(o.name), count);
       options.push({ key, id: o.id, name: o.name, el, count });
       return el;
     })))));
@@ -542,11 +545,11 @@ export function render(main, [cardId] = []) {
     const n = filterCount(shownFilter);
     filterBtn.setAttribute('aria-pressed', String(n > 0));
     filterBtn.disabled = pinsHidden;
-    mount(filterBtn, h('span', { class: 'glayer__emoji', 'aria-hidden': 'true' }, '🔎'),
+    mount(filterBtn, h('span', { class: 'glayer__emoji', 'aria-hidden': 'true' }, icon('search')),
       tx(n === 0 ? 'globe.filterAll' : n === 1 ? 'globe.filters.one' : 'globe.filters.many', { n }));
     mount(activeChips, FILTERS.flatMap(({ key, options: list }) => list.filter(o => shownFilter[key].has(o.id)).map(o => h('button', {
       class: 'gchip', type: 'button', disabled: pinsHidden, 'aria-label': label('globe.filter.remove', { name: o.name }), onclick: () => toggleFilter(key, o.id),
-    }, h('span', { 'aria-hidden': 'true' }, o.emoji), bi(o.name), h('span', { class: 'gchip__x', 'aria-hidden': 'true' }, '✕')))));
+    }, h('span', { 'aria-hidden': 'true' }, face(key, o)), bi(o.name), h('span', { class: 'gchip__x', 'aria-hidden': 'true' }, icon('close'))))));
     drawOptions();
   }
   function openDrawer(open) {
@@ -613,7 +616,7 @@ export function render(main, [cardId] = []) {
   const tiles = [null, ...LAYERS].map(L => h('button', {
     class: 'gtile', type: 'button', 'aria-pressed': 'false', 'data-layer': L?.id ?? 'none',
     onclick: () => { openPicker(false); if ((L?.id ?? null) !== shownLayer) choose(L?.id ?? null); },
-  }, h('span', { class: 'gtile__emoji', 'aria-hidden': 'true' }, L?.emoji ?? INFO.everywhere.emoji), tx(L ? `layer.${L.id}` : INFO.everywhere.title)));
+  }, h('span', { class: 'gtile__emoji', 'aria-hidden': 'true' }, icon(L?.id ?? 'globe')), tx(L ? `layer.${L.id}` : INFO.everywhere.title)));
   mount(picker, tiles);
   function openPicker(open) {
     const was = Boolean(closePicker);
@@ -648,7 +651,7 @@ export function render(main, [cardId] = []) {
     class: ['gkey__sw', k.paint && `gkey__sw--${k.paint}`],
     style: { '--sw': paints[k.paint]?.() ?? `var(${k.token})` }, 'aria-hidden': 'true',
   }, k.mark && h('span', { class: 'gkey__mark' }, k.mark), k.tree && tree(k.tree));
-  const keyIcon = icon => h('span', { class: `gkey__icon gkey__icon--${icon}`, 'aria-hidden': 'true' }, icon === 'stack' ? '3' : icon === 'filter' ? '🔎' : '');
+  const keyIcon = kind => h('span', { class: `gkey__icon gkey__icon--${kind}`, 'aria-hidden': 'true' }, kind === 'stack' ? '3' : kind === 'filter' && icon('search'));
   function animalChip(a) {
     const c = state.byId.get(a.card);
     const inner = [h('span', { class: 'gzone__art', 'aria-hidden': 'true' }, animal(a.art)), h('span', { class: 'gzone__animal-name' }, tx(a.name))];
@@ -857,7 +860,7 @@ export function render(main, [cardId] = []) {
       h('button', { class: 'btn btn--soft gwhen__now', type: 'button', onclick: () => { dayNow(); openWhen(false); } }, tx('layer.night.now'))));
     closeWhen = () => openWhen(false);
   }
-  // Day & night's clock: ▶/⏸, the time and month (a tap: the months and Now), the day from ☀️ to 🌙.
+  // Day & night's clock: ▶/⏸, the time and month (a tap: the months and Now), the day from the sun to the moon.
   function dayBar() {
     dayUi = clockBar({
       cls: 'gclock--day',
@@ -877,7 +880,7 @@ export function render(main, [cardId] = []) {
         },
       },
       play: !reducedMotion() && { playing: Boolean(dayLoop?.on), onToggle: () => dayPlay(!dayLoop?.on), labels: ['layer.night.play', 'layer.night.pause'] },
-      ends: ['☀️', '🌙'],
+      ends: ['☀️', icon('night')],
     });
     drawDay();
     return dayUi.el;
@@ -952,7 +955,7 @@ export function render(main, [cardId] = []) {
     } else seaLoop?.stop();
     seaUi?.setPlaying(on);
   }
-  // Topography's clock: ▶/⏸, the sea level, and a slider from Today (🌊) to the Ice Age (🧊).
+  // Topography's clock: ▶/⏸, the sea level, and a slider from Today (the sea) to the Ice Age (the ice).
   function seaBar() {
     seaSaid = null;
     seaUi = clockBar({
@@ -972,7 +975,7 @@ export function render(main, [cardId] = []) {
         },
       },
       play: !reducedMotion() && { playing: Boolean(seaLoop?.on), onToggle: () => seaPlay(!seaLoop?.on), labels: ['layer.relief.play', 'layer.relief.pause'] },
-      ends: ['🌊', '🧊'],
+      ends: [icon('depth'), '🧊'],
     });
     drawSea();
     return seaUi.el;
@@ -1034,7 +1037,7 @@ export function render(main, [cardId] = []) {
     panelLayer = L; panelFailed = failed;
     const info = INFO[L?.id ?? 'everywhere'];
     panel.dataset.layer = L?.id ?? 'everywhere';
-    mount(hero, h('span', { class: 'gtile__emoji', 'aria-hidden': 'true' }, L?.emoji ?? info.emoji),
+    mount(hero, h('span', { class: 'gtile__emoji', 'aria-hidden': 'true' }, icon(L?.id ?? 'globe')),
       tx(L ? `layer.${L.id}` : info.title));
     mount(panelBody,
       cardNote(),
@@ -1078,7 +1081,7 @@ export function render(main, [cardId] = []) {
   // Taiwan's note (Plates & volcanoes): why it has tall mountains, earthquakes and hot springs,
   // and the Tatun volcanoes. In the open panel (collapsed, the panel is the key only).
   const taiwanNote = n => h('section', { class: ['gpanel__taiwan', nearTaiwan && 'is-here'] },
-    h('h3', { class: 'gpanel__heading' }, h('span', { 'aria-hidden': 'true' }, '📍 '), tx('info.plates.taiwan')),
+    h('h3', { class: 'gpanel__heading' }, icon('where'), ' ', tx('info.plates.taiwan')),
     n.lines.map(k => h('p', null, tx(k))),
     h('p', { class: 'gpanel__aside' }, tx(n.more)));
   let nearTaiwan = false;

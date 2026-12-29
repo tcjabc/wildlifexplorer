@@ -6,6 +6,7 @@
 // Packs until the child opens them.
 import { $, h, on, mount } from './dom.js';
 import { loadStrings, setMode, getMode, stringsLoaded, tx } from './i18n.js';
+import { icon } from './icons.js';
 import * as store from './store.js';
 import { events as dbEvents } from './db.js';
 import { renderHeader, nextLang } from './chrome.js';
@@ -189,7 +190,7 @@ async function dbNotice(kind) {
     h('img', { class: 'picker__logo', src: 'icons/icon-192.png', alt: '', width: 96, height: 96 }),
     h('h1', { class: 'picker__title', id: 'db-notice' }, stringsLoaded() && tx(updated ? 'db.updated' : 'db.blocked')),
     updated && h('button', { class: 'btn btn--primary btn--big', type: 'button', onclick: () => location.reload() },
-      h('span', { 'aria-hidden': 'true' }, '↻'), stringsLoaded() && tx('db.reload')));
+      icon('flip', { patch: true }), stringsLoaded() && tx('db.reload')));
   el.addEventListener('cancel', e => e.preventDefault()); // Escape doesn't close it
   document.body.append(el);
   el.showModal();

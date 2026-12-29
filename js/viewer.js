@@ -5,7 +5,7 @@
 //   the heading grid), and the back, to read (js/fact-back.js: the Fact File). Where there is room
 //   for two pages (js/card-layout.js openLayout) they lie side by side, both always there, and a
 //   heading tapped on the front also brings its section into view on the back. Where there isn't,
-//   the card is one page that turns over (rotateX): a swipe up or down, or 🔄, to the back with that
+//   the card is one page that turns over (rotateX): a swipe up or down, or the turn-over button, to the back with that
 //   heading's section in view; the lit heading tapped again turns it over there too.
 // - Gestures are decided by direction, from anywhere on the card (or a margin around it, never the
 //   screen's right edge, where the notebook spine goes): sideways changes card (as ‹ › do), up or
@@ -33,6 +33,7 @@ import { cardCredits } from './cardparts.js';
 import { openCard } from './card-open.js';
 import { factBack, showSection } from './fact-back.js';
 import { cardNo, groupTitle } from './components.js';
+import { icon } from './icons.js';
 import { track, spring, tween, clamp, lerp, haptic } from './gesture.js';
 import { speak, stop, isSpeaking, speechSupported } from './speech.js';
 import { playCall, stopCall } from './card-call.js';
@@ -95,7 +96,7 @@ function measure(again = true) {
   v.zoomer.style.setProperty('transform-origin', `${front.x + front.w / 2}px ${front.y + front.h / 2}px`);
 }
 
-// Both pages the same size, in card px; the bar's 🔄 only where the card turns over.
+// Both pages the same size, in card px; the bar's turn-over button only where the card turns over.
 function place() {
   const { open, s } = v.L;
   const { root, backRoot } = v.built;
@@ -288,7 +289,7 @@ function noteFlipped() {
 
 // ---------- turning over, and the headings ----------
 
-// 🔄, the arrow keys, Space and Enter: over to the other side (one page only). Up goes over the top,
+// The turn-over button, the arrow keys, Space and Enter: over to the other side (one page only). Up goes over the top,
 // down the other way.
 export function toggleFlip(way = 'up') {
   if (!v || twoPages()) return;
@@ -500,13 +501,13 @@ function wireGestures() {
 
 function readButton() {
   if (!speechSupported) return null;
-  const icon = h('span', { 'aria-hidden': 'true' }, '🔊');
-  const btn = h('button', { class: 'btn btn--icon btn--read', type: 'button', 'aria-label': label('card.readAloud') }, icon);
-  const idle = () => { btn.classList.remove('is-speaking'); icon.textContent = '🔊'; };
+  const face = h('span', { 'aria-hidden': 'true' }, icon('speaker'));
+  const btn = h('button', { class: 'btn btn--icon btn--read', type: 'button', 'aria-label': label('card.readAloud') }, face);
+  const idle = () => { btn.classList.remove('is-speaking'); mount(face, icon('speaker')); };
   btn.addEventListener('click', () => {
     if (btn.classList.contains('is-speaking') && isSpeaking()) { stop(); return; }
     btn.classList.add('is-speaking');
-    icon.textContent = '⏹';
+    mount(face, icon('stop', { patch: true }));
     speak([v.card.name], { mode: getMode(), rate: speechRate(), onend: idle }); // the only thing on a card that speaks
   });
   return btn;
@@ -515,7 +516,7 @@ function readButton() {
 // kind, pic: from a stage showing one picture of several (Food), just that picture's credit.
 function openCredits(kind, pic) {
   mount(v.sheet,
-    h('h2', { class: 'sheet__title' }, h('span', { 'aria-hidden': 'true' }, '📷'), tx('card.credits')),
+    h('h2', { class: 'sheet__title' }, icon('camera'), tx('card.credits')),
     cardCredits(v.card, pic?.file ? { only: pic, key: `credits.${kind}` } : {}),
     h('div', { class: 'sheet__actions' },
       h('button', { class: 'btn btn--primary', type: 'button', onclick: () => v.sheet.close() }, tx('card.close'))));
@@ -530,12 +531,12 @@ function buildBar(card) {
     onclick: () => goTo(target),
   }, glyph);
   return h('div', { class: 'viewer__bar', 'data-group': card.group },
-    h('button', { class: 'btn btn--icon', type: 'button', 'aria-label': label('card.back'), onclick: () => dismiss() }, '←'),
+    h('button', { class: 'btn btn--icon', type: 'button', 'aria-label': label('card.back'), onclick: () => dismiss() }, icon('back')),
     h('span', { class: 'viewer__group' }, groupTitle(g, { patch: true })),
     h('span', { class: 'viewer__no' }, cardNo(card.number)),
     h('span', { class: 'spacer' }),
     readButton(),
-    h('button', { class: 'btn btn--icon viewer__flip', type: 'button', 'aria-label': label('card.turnOver'), onclick: () => toggleFlip() }, '🔄'),
+    h('button', { class: 'btn btn--icon viewer__flip', type: 'button', 'aria-label': label('card.turnOver'), onclick: () => toggleFlip() }, icon('flip')),
     nav(prev, 'card.prev', '‹'),
     nav(next, 'card.next', '›'));
 }
@@ -661,7 +662,7 @@ function buildDock() {
     h('span', { class: 'nbdock__band', 'aria-hidden': 'true' }),
     h('span', { class: 'nbdock__label', 'aria-hidden': 'true' }, tx('notes.spine')));
   const tab = h('button', { class: 'nbdock__tab', type: 'button', 'aria-label': label('notes.expand'), onclick: expand },
-    h('span', { 'aria-hidden': 'true' }, '📓'), tx('notes.tab'));
+    icon('notes'), tx('notes.tab'));
   const body = h('div', { class: 'nbdock__body' });
   // "Collapse ›" goes at the start of the notebook's own bar (in place of its title: the spine
   // already says Field Notes), so the panel has a single bar.

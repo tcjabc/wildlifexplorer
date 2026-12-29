@@ -7,6 +7,7 @@
 // build report list the missing ones). Everything is built as DOM nodes, never innerHTML.
 import { h } from './dom.js';
 import { bi } from './i18n.js';
+import { icon } from './icons.js';
 import { state } from './store.js';
 
 export const TERM = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
@@ -71,7 +72,7 @@ function show(term, id) {
   const e = entry(id);
   const page = term.closest('.cpage') ?? document.body;
   const pop = h('div', { class: 'gloss-pop', role: 'dialog', 'aria-label': [e.term.en, e.term.zh].filter(Boolean).join(' / ') },
-    h('p', { class: 'gloss-pop__term' }, h('span', { 'aria-hidden': 'true' }, '📖'), bi(e.term)),
+    h('p', { class: 'gloss-pop__term' }, icon('notes'), bi(e.term)),
     h('p', { class: 'gloss-pop__def' }, bi(e.def)));
   page.append(pop);
   const pr = page.getBoundingClientRect(), tr = term.getBoundingClientRect();

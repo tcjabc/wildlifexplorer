@@ -3,6 +3,7 @@
 // pack drawn for the Packs page.
 import { h } from './dom.js';
 import { tx, t, label, dateText } from './i18n.js';
+import { icon } from './icons.js';
 import { state, grantDue, unopenedPacks, markNotified, nextDrop, dropById, watching } from './store.js';
 import { openPacks, revealing } from './reveal.js';
 
@@ -45,7 +46,7 @@ function showArrival(n) {
   const later = h('button', { class: 'btn btn--soft', type: 'button', onclick: hideArrival }, tx('arrival.later'));
   const open = h('button', { class: 'btn btn--accent', type: 'button', onclick: openNow }, tx('arrival.open'));
   sheet = h('aside', { class: 'notice', 'aria-live': 'polite', 'aria-label': label('arrival.label') },
-    h('span', { class: 'notice__icon', 'aria-hidden': 'true' }, '🎁'),
+    h('span', { class: 'notice__icon', 'aria-hidden': 'true' }, icon('packs')),
     h('p', { class: 'notice__text' }, tx(n === 1 ? 'arrival.one' : 'arrival.many', { n })),
     h('div', { class: 'notice__actions' }, later, open));
   document.body.append(sheet);

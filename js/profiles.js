@@ -8,6 +8,7 @@ import { restoreError } from './backup.js';
 import { grownUpCheck } from './components.js';
 import { cmFromFtIn, ftInFromCm, kgFromLb, lbFromKg } from './units.js';
 import { RANGES } from './cloud/merge.js';
+import { icon } from './icons.js';
 
 export function initial(name) {
   const s = (name ?? '').trim();
@@ -119,7 +120,7 @@ export function profileForm({ profile = null, prefill = null, cancellable = true
   const dialog = h('dialog', { class: 'sheet sheet--form', 'aria-labelledby': 'pf-title' });
   const form = h('form', { class: 'form', novalidate: true },
     h('h2', { class: 'sheet__title', id: 'pf-title' },
-      h('span', { 'aria-hidden': 'true' }, profile ? '✏️' : '👋'), tx(profile ? 'profile.editTitle' : 'profile.welcome')),
+      icon(profile ? 'pencil' : 'explorer'), tx(profile ? 'profile.editTitle' : 'profile.welcome')),
     field('pf-name', 'profile.name', name),
     h('div', { class: 'field' },
       h('span', { class: 'field__label', id: 'pf-lang' }, tx('lang.label')),
@@ -134,12 +135,12 @@ export function profileForm({ profile = null, prefill = null, cancellable = true
     h('div', { class: 'sheet__actions' },
       cancellable && h('button', { class: 'btn btn--soft', type: 'button', value: 'cancel', onclick: () => finish(null) }, tx('profile.cancel')),
       restoreFile && h('button', { class: 'btn btn--soft', type: 'button', onclick: () => restoreFile.click() },
-        h('span', { 'aria-hidden': 'true' }, '📥'), tx('profile.restore')),
+        icon('save'), tx('profile.restore')),
       restoreFile,
       onSignIn && h('button', {
         class: 'btn btn--soft', type: 'button',
         onclick: async () => { if (await onSignIn()) finish({ signedIn: true }); },
-      }, h('span', { 'aria-hidden': 'true' }, '☁️'), tx('welcome.signIn')),
+      }, icon('cloud'), tx('welcome.signIn')),
       h('button', { class: 'btn btn--primary btn--big', type: 'submit' }, tx(profile ? 'profile.save' : 'profile.start'))));
   dialog.append(form);
 

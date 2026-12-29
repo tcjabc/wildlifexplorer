@@ -7,6 +7,7 @@
 // Cards not built yet are left out, and draft groups only show in parent preview.
 import { h, mount, safeUrl } from './dom.js';
 import { bi, tx, label, plain } from './i18n.js';
+import { icon } from './icons.js';
 import { state, isVisible, thumbOf } from './store.js';
 import { lengthText } from './units.js';
 
@@ -57,7 +58,7 @@ function figure(m) {
     h('span', { class: 'cmp-look__name' },
       m.locked && h('span', { class: 'cmp-look__q', 'aria-hidden': 'true' }, '?'),
       bi(m.name),
-      m.photo && h('span', { class: 'cmp-look__cam', 'aria-hidden': 'true' }, '📷')),
+      m.photo && h('span', { class: 'cmp-look__cam', 'aria-hidden': 'true' }, icon('camera'))),
     m.size && h('span', { class: 'cmp__num' }, bi(lengthText(m.size.min, m.size.max))),
     m.locked && h('span', { class: 'cmp__num' }, tx('compare.notYet')));
   const attrs = { class: ['cmp-look__item', m.locked && 'is-locked'], 'data-group': m.group };
@@ -79,7 +80,7 @@ function photoCard(m) {
       alt: plain(m.name),
     }),
     h('p', { class: 'look-card__credit' },
-      h('span', { 'aria-hidden': 'true' }, '📷 '), p.author, ' · ',
+      icon('camera'), ' ', p.author, ' · ',
       lic ? h('a', { href: lic, target: '_blank', rel: 'noopener' }, p.license) : p.license,
       src && ' · ', src && h('a', { href: src, target: '_blank', rel: 'noopener' }, tx('card.source'))),
     h('div', { class: 'sheet__actions' }, h('button', { class: 'btn btn--primary', type: 'button', onclick: close }, tx('card.close'))));

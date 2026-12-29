@@ -65,7 +65,7 @@ test('plate motion: the Pacific fast to the north-west, Eurasia slow, the Philip
 
 test('the layer: one chip, its names and key in both languages, credited (ODC-By)', () => {
   const L = LAYERS.find(l => l.id === 'plates');
-  assert.ok(L && L.emoji);
+  assert.ok(L);
   assert.ok(en['layer.plates'] && zh['layer.plates'] === '板塊與火山');
   for (const p of motion) {
     assert.ok(en[`plate.${p.name}`]?.endsWith('Plate'), `en plate.${p.name}`);

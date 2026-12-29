@@ -42,7 +42,7 @@ function gallery(card, { onCredit, onCall }) {
     mount(frame, picture(card, { kind }),
       kind && h('button', {
         class: 'cover__credit', type: 'button', 'aria-label': label('card.credit'), onclick: () => onCredit?.(kind),
-      }, kind === 'photo' ? '📷' : '🎨'),
+      }, icon(kind === 'photo' ? 'camera' : 'palette')),
       kinds.length > 1 && pick);
     pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.kind === showing)));
   }
@@ -67,7 +67,7 @@ function stagePhoto(pic, alt, cls, onCredit) {
     'data-fallback': thumbOf(pic.file),
   });
   if (pic.focus) img.style.setProperty('object-position', `${+(pic.focus.x * 100).toFixed(1)}% ${+(pic.focus.y * 100).toFixed(1)}%`);
-  const credit = h('button', { class: 'cover__credit', type: 'button', 'aria-label': label('card.credit'), onclick: onCredit }, '📷');
+  const credit = h('button', { class: 'cover__credit', type: 'button', 'aria-label': label('card.credit'), onclick: onCredit }, icon('camera'));
   return { frame: h('div', { class: ['stage-pic', cls] }, img, credit), img };
 }
 
@@ -181,12 +181,12 @@ function profile(card) {
 // What it eats, one food at a time (js/food.js): its photo filling the stage, prey always alive, or
 // its emoji big on the paper when it has no photo. Under it, where the gallery's dots sit, one emoji
 // per food; the lit one is showing. It opens on the first; nothing moves by itself, and the photo
-// takes no swipe (sideways still changes card). 📷 gives the credit of the photo showing. A tap on
+// takes no swipe (sideways still changes card). The camera gives the credit of the photo showing. A tap on
 // the photo stays on the food, on one page too (data-taps, js/card-open.js).
 function food(card, { onCredit }) {
   const items = foodOf(card);
   const frame = h('div', { class: 'stage-pic stage-food', 'data-taps': '' });
-  const credit = h('button', { class: 'cover__credit', type: 'button', 'aria-label': label('card.credit') }, '📷');
+  const credit = h('button', { class: 'cover__credit', type: 'button', 'aria-label': label('card.credit') }, icon('camera'));
   const pick = h('div', { class: 'stage-pic__dots food-pick', role: 'radiogroup', 'aria-label': label('ff.foodAndHunting') },
     items.map((item, i) => h('button', {
       class: 'food-pick__btn', type: 'button', role: 'radio', 'aria-checked': 'false',
@@ -196,7 +196,7 @@ function food(card, { onCredit }) {
   credit.addEventListener('click', () => onCredit?.('food', items[on].pic));
   function show(i) {
     on = i;
-    const { icon, pic } = items[i];
+    const { icon: emoji, pic } = items[i];
     mount(frame,
       pic
         ? h('img', {
@@ -204,7 +204,7 @@ function food(card, { onCredit }) {
           srcset: `${thumbOf(pic.file)} 480w, ${pic.file} 1200w`, sizes: '(min-width: 700px) 600px, 100vw',
           'data-fallback': thumbOf(pic.file),
         })
-        : h('div', { class: 'stage-emoji' }, h('span', { 'aria-hidden': 'true' }, icon)),
+        : h('div', { class: 'stage-emoji' }, h('span', { 'aria-hidden': 'true' }, emoji)),
       pic && credit, pick);
     pick.querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-checked', String(n === i)));
   }
@@ -212,17 +212,17 @@ function food(card, { onCredit }) {
   return { el: frame };
 }
 
-const MODES = [['length', '📏', 'card.length'], ['weight', '⚖️', 'card.weight'], ['lifespan', '⏳', 'card.lifespan']];
-const whoChoice = id => (id === 'you' ? ['you', '🧒', 'compare.you'] : [id, PARTNERS[id].icon, `compare.partner.${id}`]);
+const MODES = [['length', 'ruler', 'card.length'], ['weight', 'scales', 'card.weight'], ['lifespan', 'hourglass', 'card.lifespan']];
+const whoChoice = id => (id === 'you' ? ['you', icon('explorer'), 'compare.you'] : [id, PARTNERS[id].icon, `compare.partner.${id}`]);
 
-// A row of choices, one of them on. onPick(value). items: [value, icon, label key].
+// A row of choices, one of them on. onPick(value). items: [value, icon or emoji, label key].
 function chooser(items, on, onPick, { cls, words = true, name }) {
   const el = h('div', { class: ['cmp-toggle', cls], role: 'radiogroup', 'aria-label': label(name) },
-    items.map(([value, icon, key]) => h('button', {
+    items.map(([value, face, key]) => h('button', {
       type: 'button', role: 'radio', class: 'cmp-toggle__btn', 'data-value': value,
       'aria-checked': String(value === on), 'aria-label': words ? null : label(key),
       onclick: () => { set(value); onPick(value); },
-    }, h('span', { 'aria-hidden': 'true' }, icon), words && tx(key))));
+    }, h('span', { 'aria-hidden': 'true' }, face), words && tx(key))));
   const set = value => el.querySelectorAll('[data-value]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === value)));
   return el;
 }
@@ -256,8 +256,8 @@ function compare(card) {
     draw();
   };
   const top = h('div', { class: 'stage-cmp__top' },
-    you && animal && chooser([['you', '🧒', 'compare.you'], ['animal', '🐾', 'compare.animal']], view, setView, { name: 'compare.with' }),
-    modes.length > 1 && chooser(modes, mode, value => { mode = value; draw(); }, { words: false, name: 'heading.size' }),
+    you && animal && chooser([['you', icon('explorer'), 'compare.you'], ['animal', icon('paw'), 'compare.animal']], view, setView, { name: 'compare.with' }),
+    modes.length > 1 && chooser(modes.map(([m, name, key]) => [m, icon(name), key]), mode, value => { mode = value; draw(); }, { words: false, name: 'heading.size' }),
     // The partners share the row when there's room, so a short stage keeps its room for the scene.
     mode && whoRow);
   if (you && animal) animal.hidden = true;
@@ -310,7 +310,7 @@ function status(card) {
     el: h('div', { class: 'stage-status' },
       on && h('ol', { class: 'stage-status__scale' }, STATUS_SCALE.map(code => h('li', {
         class: ['stage-status__step', code === card.status && 'is-on'], 'data-status': code.toLowerCase(),
-      }, code === card.status && h('span', { class: 'stage-status__heart', 'aria-hidden': 'true' }, '❤️'), code))),
+      }, code === card.status && h('span', { class: 'stage-status__heart', 'aria-hidden': 'true' }, icon('heart')), code))),
       statusBadge(card.status)),
   };
 }
@@ -320,7 +320,7 @@ function seal(card) {
   return { el: h('div', { class: 'stage-status' }, statusSeal(card.statusSeal)) };
 }
 
-// A topic card's photo for its heading: one photo, nothing to do but look. 📷 credits it.
+// A topic card's photo for its heading: one photo, nothing to do but look. The camera credits it.
 function topicPicture(card, { onCredit }, heading) {
   const pic = stagePicture(card.stage?.[heading?.id]);
   return { el: stagePhoto(pic, heading.label, 'stage-picture', () => onCredit?.(heading.id, pic)).frame };

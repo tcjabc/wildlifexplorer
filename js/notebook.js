@@ -80,7 +80,7 @@ import { exportPageImage, exportAll, importBackup, saveToFolder, folderSupported
 import { haptic, clamp } from './gesture.js';
 
 const TOOLS = [
-  ['pencil', '✏️'], ['eraser', '🧽'], ['text', '🔤'], ['stamp', '🐾'], ['roller', '👣'],
+  ['pencil', 'pencil'], ['eraser', 'eraser'], ['text', 'letter'], ['stamp', 'paw'], ['roller', 'behavior'],
 ];
 const FEET = [['paw', '🐈'], ['hoof', '🦌'], ['bird', '🐦'], ['bear', '🐻']];
 const TEXT_SIZE = 40;
@@ -180,18 +180,18 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     d.addEventListener('keydown', e => e.stopPropagation());
   });
 
-  const toolBtns = TOOLS.map(([id, icon]) => h('button', {
+  const toolBtns = TOOLS.map(([id, iconName]) => h('button', {
     type: 'button', class: 'nb-tool', 'data-tool': id, 'aria-pressed': 'false', 'aria-label': label(`notes.tool.${id}`),
     onclick: () => (id === 'stamp' && nb.tool === 'stamp' ? openStampPicker() : setTool(id)),
-  }, h('span', { 'aria-hidden': 'true' }, icon)));
-  const photoBtn = h('button', { type: 'button', class: 'nb-tool', 'aria-label': label('notes.tool.photo'), onclick: () => fileInput.click() }, h('span', { 'aria-hidden': 'true' }, '📷'));
+  }, icon(iconName)));
+  const photoBtn = h('button', { type: 'button', class: 'nb-tool', 'aria-label': label('notes.tool.photo'), onclick: () => fileInput.click() }, icon('camera'));
   const colourBtns = PENCILS.map(id => h('button', {
     type: 'button', class: 'nb-colour', 'data-colour': id, 'aria-pressed': 'false', 'aria-label': label(`notes.colour.${id}`),
     onclick: () => setColour(id),
   }));
   const sizeBtn = h('button', { type: 'button', class: 'nb-tool', 'aria-label': label('notes.size'), onclick: () => setSize(isFine(sizeOf(nb.set, nb.tool)) ? 'thick' : 'thin') });
   // On the roll these are wooden tokens; in the panel's toolbar, plain icons.
-  const face = (sign, icon) => (beside ? h('span', { 'aria-hidden': 'true' }, icon) : tokenArt(sign));
+  const face = (sign, glyph) => (beside ? h('span', { 'aria-hidden': 'true' }, glyph) : tokenArt(sign));
   const undoBtn = h('button', { type: 'button', class: ['nb-tool', 'nb-undo', !beside && 'nb-token'], 'aria-label': label('notes.undo'), onclick: () => undo() }, face('undo', '↶'));
   const redoBtn = h('button', { type: 'button', class: ['nb-tool', !beside && 'nb-token'], 'aria-label': label('notes.redo'), onclick: () => redo() }, face('redo', '↷'));
   const inputBtn = h('button', { type: 'button', class: ['nb-input', !beside && 'nb-token'], onclick: () => setInput(input() === 'pen' ? 'finger' : 'pen') });
@@ -203,10 +203,10 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     onclick: () => { closePicker(); setColour(id); },
   })));
   colourPick.box.classList.add('nb-pop--three');
-  const footPick = picker('nb-tool--foot', 'notes.footPick', FEET.map(([id, icon]) => h('button', {
+  const footPick = picker('nb-tool--foot', 'notes.footPick', FEET.map(([id, emoji]) => h('button', {
     type: 'button', class: 'nb-tool', 'data-foot': id, 'aria-pressed': 'false', 'aria-label': label(`notes.foot.${id}`),
     onclick: () => { closePicker(); setFoot(id); },
-  }, h('span', { 'aria-hidden': 'true' }, icon))));
+  }, h('span', { 'aria-hidden': 'true' }, emoji))));
   const tools = beside && h('div', { class: 'nb__tools', role: 'toolbar', 'aria-label': label('notes.tools') },
     toolBtns, photoBtn, h('span', { class: 'nb__break', 'aria-hidden': 'true' }), h('span', { class: 'nb__sep' }),
     colourPick.btn, colourBtns, sizeBtn, footPick.btn,
@@ -902,10 +902,10 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   const openInk = () => openRailPop(inkBtn, 'stamp', 'notes.ink', swatches('stamp'));
   function tapFootprints() {
     if (nb.tool !== 'roller') { setTool('roller'); return; }
-    openRailPop(rackBtns.roller, null, 'notes.footPick', FEET.map(([id, icon]) => h('button', {
+    openRailPop(rackBtns.roller, null, 'notes.footPick', FEET.map(([id, emoji]) => h('button', {
       type: 'button', class: 'nb-tool', 'data-foot': id, 'aria-pressed': String(nb.set.foot === id), 'aria-label': label(`notes.foot.${id}`),
       onclick: () => { closePicker(); setFoot(id); },
-    }, h('span', { 'aria-hidden': 'true' }, icon))));
+    }, h('span', { 'aria-hidden': 'true' }, emoji))));
   }
   // The magnifying glass: for zooming without two fingers or a wheel.
   function zoomBy(k) {
@@ -1055,7 +1055,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
       return h('span', { class: 'nb-tag' },
         h('span', { class: 'nb-tag__name' }, bi(card.name)),
         h('button', { class: 'nb-tag__x', type: 'button', 'aria-label': label('notes.removeTag', { name: card.name }), onclick: () => setTags(withoutTag(leaf.page.tags, id)) },
-          h('span', { 'aria-hidden': 'true' }, '✕')));
+          icon('close')));
     });
     mount(tagsBox, chips, h('button', { class: 'nb-tag nb-tag--add', type: 'button', 'aria-label': label('notes.addTag'), onclick: () => openTagPicker() },
       h('span', { 'aria-hidden': 'true' }, '＋')));
@@ -1657,7 +1657,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
       nb.selected = -1;
       commit({ kind: 'remove', entries: [{ index: i, item: nb.page.items[i] }] });
     };
-    const del = h('button', { type: 'button', class: 'nb-sel__h nb-sel__del', 'aria-label': label('notes.delete'), onclick: remove }, '✕');
+    const del = h('button', { type: 'button', class: 'nb-sel__h nb-sel__del', 'aria-label': label('notes.delete'), onclick: remove }, icon('close', { patch: true }));
     // As with ✕, the first tap after dragging a handle can come without a click, so the finger lifting
     // counts. But the box to type in must open after any click, or that click would close it: the
     // lift waits a moment for one. Only a press on ✎ itself counts, never a drag ending here.
@@ -1666,7 +1666,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     selEdit = h('button', {
       type: 'button', class: 'nb-sel__h nb-sel__edit', 'aria-label': label('notes.editText'),
       onclick: e => { if (lifted || !e.detail) go(); }, // no detail: the keyboard
-    }, '✎');
+    }, icon('pencil', { patch: true }));
     selEdit.addEventListener('pointerdown', () => { pressed = true; });
     selEdit.addEventListener('pointerup', () => { if (pressed && !pinched) lifted = setTimeout(go, EDIT_LIFT_MS); pressed = false; });
     selEdit.addEventListener('pointercancel', () => { pressed = false; });
@@ -1761,10 +1761,10 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   }
 
   // ---------- stamps and tags: picking a collected animal ----------
-  function pickAnimal({ icon, titleKey, emptyKey, cards, onPick }) {
+  function pickAnimal({ iconName, titleKey, emptyKey, cards, onPick }) {
     pickSheet.classList.remove('nb-pick--binder');
     mount(pickSheet,
-      h('h2', { class: 'sheet__title' }, h('span', { 'aria-hidden': 'true' }, icon), tx(titleKey)),
+      h('h2', { class: 'sheet__title' }, icon(iconName), tx(titleKey)),
       cards.length
         ? h('div', { class: 'nb-pick__grid' }, cards.map(card => h('button', {
           type: 'button', class: 'nb-pick__item', 'data-group': card.group,
@@ -1779,7 +1779,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   // Every stamp this explorer has, the binder's way: its groups as tabs, one group's tiles at a time.
   function openStampPicker() {
     const cards = stampCards();
-    if (!cards.length) { pickAnimal({ icon: '🐾', titleKey: 'notes.pickStamp', emptyKey: 'notes.noStamps', cards }); return; }
+    if (!cards.length) { pickAnimal({ iconName: 'paw', titleKey: 'notes.pickStamp', emptyKey: 'notes.noStamps', cards }); return; }
     const groups = state.groups.filter(g => cards.some(c => c.group === g.id));
     const now = state.byId.get(stampNow());
     let group = groups.find(g => g.id === now.group);
@@ -1796,7 +1796,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     };
     draw();
     mount(pickSheet,
-      h('h2', { class: 'sheet__title' }, h('span', { 'aria-hidden': 'true' }, '🐾'), tx('notes.pickStamp')),
+      h('h2', { class: 'sheet__title' }, icon('paw'), tx('notes.pickStamp')),
       binder,
       h('div', { class: 'sheet__actions' }, h('button', { class: 'btn btn--soft', type: 'button', onclick: () => pickSheet.close() }, tx('card.close'))));
     pickSheet.classList.add('nb-pick--binder');
@@ -1805,7 +1805,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   // Only animals this explorer has collected, and not already on the page.
   function openTagPicker() {
     const tags = leaf.page?.tags ?? [];
-    pickAnimal({ icon: '🏷️', titleKey: 'notes.pickTag', emptyKey: 'notes.noTags', cards: state.cards.filter(c => isCollected(c) && !tags.includes(c.id)),
+    pickAnimal({ iconName: 'tag', titleKey: 'notes.pickTag', emptyKey: 'notes.noTags', cards: state.cards.filter(c => isCollected(c) && !tags.includes(c.id)),
       onPick: card => setTags(withTag(leaf.page.tags ?? [], card.id)) });
   }
   // A stamp also tags the page with its animal (once); removing the stamp leaves the tag.
@@ -1932,20 +1932,21 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   // ---------- menu: paper, export, import, delete ----------
   function openMenu() {
     const open = nb.view === 'pages' && nb.page;
-    const item = (icon, key, fn, cls = 'btn--soft') => h('button', { class: ['btn', cls], type: 'button', onclick: async () => { menuSheet.close(); await fn(); } },
-      h('span', { 'aria-hidden': 'true' }, icon), tx(key));
+    // face: an icon's name, or a mark of its own (the paper's dots and grid).
+    const item = (face, key, fn, cls = 'btn--soft') => h('button', { class: ['btn', cls], type: 'button', onclick: async () => { menuSheet.close(); await fn(); } },
+      h('span', { 'aria-hidden': 'true' }, /^[a-z]/.test(face) ? icon(face) : face), tx(key));
     mount(menuSheet,
-      h('h2', { class: 'sheet__title' }, h('span', { 'aria-hidden': 'true' }, '📓'), tx('notes.title')),
+      h('h2', { class: 'sheet__title' }, icon('notes'), tx('notes.title')),
       h('div', { class: 'nb-menu__list' },
-        !beside && open && item('📑', 'notes.allPages', () => openContents()),
+        !beside && open && item('list', 'notes.allPages', () => openContents()),
         open && item(leaf.page.paper === 'grid' ? '⠿' : '▦', leaf.page.paper === 'grid' ? 'notes.paperDots' : 'notes.paperGrid', async () => {
           leaf.page.paper = leaf.page.paper === 'grid' ? 'dots' : 'grid'; leaf.dirty = true; await flushSave(); redraw();
         }),
-        open && item('🖼️', 'notes.exportPage', () => exportPageImage(leaf.page, { assets: nb.assets, headerText: headerText(leaf.page), backdrop: backdropOf(leaf.page) }).catch(() => toast(tx('notes.exportFailed')))),
-        item('📦', 'notes.exportAll', async () => { await flushSave(); await exportAll().catch(() => toast(tx('notes.exportFailed'))); }),
-        folderSupported() && item('📁', 'notes.toFolder', async () => { await flushSave(); await saveToFolder().catch(() => {}); }),
-        item('📥', 'notes.import', () => importInput.click()),
-        open && !leaf.draft && item('🗑️', 'notes.deletePage', async () => {
+        open && item('picture', 'notes.exportPage', () => exportPageImage(leaf.page, { assets: nb.assets, headerText: headerText(leaf.page), backdrop: backdropOf(leaf.page) }).catch(() => toast(tx('notes.exportFailed')))),
+        item('box', 'notes.exportAll', async () => { await flushSave(); await exportAll().catch(() => toast(tx('notes.exportFailed'))); }),
+        folderSupported() && item('folder', 'notes.toFolder', async () => { await flushSave(); await saveToFolder().catch(() => {}); }),
+        item('save', 'notes.import', () => importInput.click()),
+        open && !leaf.draft && item('trash', 'notes.deletePage', async () => {
           if (!window.confirm(label('notes.deleteConfirm'))) return;
           await notes.deletePage(leaf.page.id);
           leaf.page = null; leaf.dirty = false;

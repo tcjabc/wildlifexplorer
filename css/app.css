@@ -99,7 +99,8 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 /* Sized by the text they sit in, like the emoji they replaced. */
 .icon { flex: none; display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
 /* On a piece of paper, for any ground darker than cream. */
-.icon--patch { background: var(--c-paper); border-radius: 22%; box-shadow: 0 0 0 0.12em var(--c-paper); }
+.icon--patch, .gtile--hero .icon,
+:is(.glayer, .gtile, .gopt)[aria-pressed="true"] .icon, .cmp-toggle__btn[aria-checked="true"] .icon { background: var(--c-paper); border-radius: 22%; box-shadow: 0 0 0 0.12em var(--c-paper); }
 .icon--flip { transform: rotate(180deg); }
 .ink-line { fill: var(--ink-line); }
 .ink-red { fill: var(--ink-red); }
@@ -213,6 +214,7 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 .nav__label { white-space: nowrap; }
 .nav__icon { padding: var(--s-hair) var(--s-2); font-size: var(--fs-lg); line-height: 1; transition: transform var(--t-med) var(--ease-bounce); }
 /* The lit tab: a brush mark behind its icon. */
+.nav__icon .icon { display: block; }
 .nav__item.is-active { color: var(--c-primary-deep); }
 .nav__item.is-active .nav__icon { transform: scale(1.15); background: url("../assets/ink-mark.svg") center / 100% 100% no-repeat; }
 
@@ -233,7 +235,7 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 /* Tablets: each label goes under its icon, like a tab bar, so all seven tabs fit. */
 @media (max-width: 1279px) {
   :root { --header-h: var(--header-h-stacked); }
-  .nav__item { flex-direction: column; gap: 0; padding: var(--s-1) var(--s-2); }
+  .nav__item { flex-direction: column; gap: 0; padding: 0 var(--s-2); }
   .nav__label .bi { align-items: center; text-align: center; }
 }
 @media (max-width: 1100px) {
@@ -243,12 +245,13 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 @media (max-width: 900px) {
   .header { gap: var(--s-2); padding-left: max(var(--s-3), var(--safe-l)); padding-right: max(var(--s-3), var(--safe-r)); }
   .nav { gap: 0; }
-  .nav__item { flex: 1 1 auto; min-width: min-content; padding: var(--s-1); }
+  .nav__item { flex: 1 1 auto; min-width: min-content; padding: 0 var(--s-1); }
 }
 @media (max-width: 700px) {
   :root { --header-h: var(--header-h-base); }
   .nav__label { display: none; }
   .nav__item { flex: 1 1 0; min-width: 0; }
+  .nav__icon { padding: var(--s-hair) var(--s-1); }
 }
 
 .page { display: flex; flex-direction: column; gap: var(--s-4); }
@@ -542,7 +545,7 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 .globe__offline p { margin: 0; font-weight: var(--fw-semi); }
 .globe__offline .bi { align-items: center; }
 .glayer {
-  flex: none; display: inline-flex; align-items: center; gap: var(--s-1);
+  flex: none; display: inline-flex; align-items: center; gap: var(--s-2);
   min-height: var(--tap-sm); padding: var(--s-1) var(--s-3) var(--s-1) var(--s-2);
   border: var(--bw-thin) solid var(--c-line); border-radius: var(--r-pill);
   background: var(--c-veil); color: var(--c-ink); box-shadow: var(--shadow-1);
@@ -1140,7 +1143,7 @@ dialog.picker::backdrop { background: var(--c-bg); }
 /* Unopened packs: a count on the Packs icon. */
 .nav__icon { position: relative; }
 .nav__badge {
-  position: absolute; top: calc(-1 * var(--s-2)); left: calc(-1 * var(--s-3));
+  position: absolute; top: 0; left: calc(-1 * var(--s-2));
   display: grid; place-items: center; min-width: var(--hotspot); height: var(--hotspot); padding: 0 var(--s-1);
   border-radius: var(--r-pill); background: var(--c-bad); color: var(--c-on-primary);
   font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 1;

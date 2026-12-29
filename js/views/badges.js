@@ -5,14 +5,15 @@ import { bi, tx, dateText } from '../i18n.js';
 import { state, progress, badgeList, isCollected } from '../store.js';
 import { regionProgress, REGION_KINDS } from '../badges.js';
 import { medal } from '../celebrate.js';
+import { icon } from '../icons.js';
 
 const item = (m, name, sub, href) => h('li', { class: 'medal-item' },
   href ? h('a', { class: 'medal-item__link', href }, m) : m,
   h('span', { class: 'medal-item__name' }, bi(name)),
   h('span', { class: 'medal-item__sub' }, sub));
 
-const section = (titleKey, icon, items) => h('section', { class: 'medal-section' },
-  h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, `${icon} `), tx(titleKey)),
+const section = (titleKey, iconName, items) => h('section', { class: 'medal-section' },
+  h('h2', { class: 'panel__title' }, icon(iconName), ' ', tx(titleKey)),
   h('ul', { class: 'medals' }, items));
 
 // A medal that isn't earned yet: grey, with the emoji faded.
@@ -45,10 +46,10 @@ export function render(main) {
     h('span', { class: 'medal-item__sub' }, tx('badge.secretHint')))];
 
   mount(main, h('section', { class: 'page badges' },
-    h('h1', { class: 'page__title' }, h('span', { 'aria-hidden': 'true' }, '🏅'), tx('badge.title')),
+    h('h1', { class: 'page__title' }, icon('badges'), tx('badge.title')),
     h('p', { class: 'muted' }, tx('badge.hint')),
-    section('badge.groups', '📒', groups),
-    section('badge.continents', '🌏', regions('continent')),
-    section('badge.biomes', '🌲', regions('biome')),
-    section('badge.secrets', '🤫', secrets)));
+    section('badge.groups', 'binder', groups),
+    section('badge.continents', 'globe', regions('continent')),
+    section('badge.biomes', 'forests', regions('biome')),
+    section('badge.secrets', 'question', secrets)));
 }

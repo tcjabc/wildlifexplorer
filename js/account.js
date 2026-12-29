@@ -6,6 +6,7 @@
 // Signing in is optional (see README, Family accounts).
 import { h, mount } from './dom.js';
 import { tx, label, dateText } from './i18n.js';
+import { icon } from './icons.js';
 import { auth, AuthError } from './cloud/auth.js';
 import { sync, statusKey } from './cloud/sync.js';
 import { family, REASONS } from './cloud/family.js';
@@ -260,14 +261,14 @@ function leaveAction(redraw, error) {
 
 // ---------- This device's role ----------
 
-const ROLES = [['explorers', 'role.explorers', 'role.explorersNote', '🧒'], ['watch', 'role.watch', 'role.watchNote', '👀']];
+const ROLES = [['explorers', 'role.explorers', 'role.explorersNote', 'explorer'], ['watch', 'role.watch', 'role.watchNote', 'eye']];
 
 // "What is this device?", asked once, right after the first sign-in here. onPick(role).
 export function roleQuestion(onPick) {
   return h('div', { class: 'form' },
     h('h3', { class: 'panel__title' }, tx('role.question')),
-    ROLES.map(([role, name, note, icon]) => h('button', { class: 'btn btn--soft role-btn', type: 'button', onclick: () => onPick(role) },
-      h('span', { 'aria-hidden': 'true' }, icon),
+    ROLES.map(([role, name, note, iconName]) => h('button', { class: 'btn btn--soft role-btn', type: 'button', onclick: () => onPick(role) },
+      icon(iconName),
       h('span', { class: 'role-btn__text' }, h('strong', null, tx(name)), h('span', { class: 'muted' }, tx(note))))));
 }
 
@@ -305,9 +306,9 @@ function rolePanel(redraw) {
     await loadRole();
     redraw();
   }));
-  const [, name, note, icon] = ROLES.find(([r]) => r === role);
+  const [, name, note, iconName] = ROLES.find(([r]) => r === role);
   return h('div', { class: 'role-now' },
-    h('p', null, h('span', { 'aria-hidden': 'true' }, `${icon} `), tx('role.now'), ' ', h('strong', null, tx(name))),
+    h('p', null, icon(iconName), ' ', tx('role.now'), ' ', h('strong', null, tx(name))),
     h('p', { class: 'muted' }, tx(note)),
     error,
     h('div', { class: 'sheet__actions' }, change));
@@ -423,7 +424,7 @@ async function render(el) {
       pending ? codeStep(redraw, error) : emailStep(redraw, state, error),
     ];
   mount(el,
-    h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, '☁️ '), tx('account.title')),
+    h('h2', { class: 'panel__title' }, icon('cloud'), ' ', tx('account.title')),
     !state.signedIn && h('p', null, tx('account.intro')),
     !state.signedIn && appState.role === 'watch' && rolePanel(redraw),
     h('p', { class: 'muted' }, tx('account.syncs')),
@@ -500,7 +501,7 @@ export function familySignIn({ explorers, gate = true }) {
     }
 
     mount(dialog,
-      h('h2', { class: 'sheet__title', id: 'join-title' }, h('span', { 'aria-hidden': 'true' }, '☁️'), tx('welcome.signInTitle')),
+      h('h2', { class: 'sheet__title', id: 'join-title' }, icon('cloud'), tx('welcome.signInTitle')),
       body, cancel);
     dialog.addEventListener('cancel', e => { e.preventDefault(); finish(false); });
     document.body.append(dialog);

@@ -100,7 +100,7 @@ function taxStrip(card) {
 export function mapButton(card, map, onMap, cls) {
   if (!map || !opensGlobe(card, onMap)) return null;
   return h('button', { class: ['map-open', cls], type: 'button', 'aria-label': label('card.mapToGlobe'), onclick: () => onMap(card) },
-    map, h('span', { class: 'map-open__icon', 'aria-hidden': 'true' }, '🌏'));
+    map, h('span', { class: 'map-open__icon', 'aria-hidden': 'true' }, icon('globe')));
 }
 
 // A picture that plays the animal's call when tapped, if it has one and the viewer is listening.
@@ -125,7 +125,7 @@ export function coverPage(card, { onCredit, onMap, onCall } = {}) {
       img && h('button', {
         class: 'cover__credit', type: 'button', 'aria-label': label('card.credit'),
         onclick: () => onCredit?.(kind),
-      }, kind === 'photo' ? '📷' : '🎨')), onCall),
+      }, icon(kind === 'photo' ? 'camera' : 'palette'))), onCall),
     h('div', { class: 'cover__names' }, h('h1', { class: 'cover__name' }, nameBi(card.name, 'bi--cover'))),
     h('div', { class: 'cover__bottom' },
       facts.length > 0 && h('section', { class: 'cover__features' },
@@ -157,7 +157,7 @@ function statText(stat, nums, unit) {
 }
 
 // Gestation or incubation: the label comes from its kind.
-const DEV = { gestation: ['card.gestation', '🍼'], incubation: ['card.incubation', '🥚'] };
+const DEV = { gestation: ['card.gestation', 'bottle'], incubation: ['card.incubation', 'babies'] };
 function devRow(s) {
   const d = s.development;
   if (!DEV[d?.kind] || (d.todo && !preview())) return null;
@@ -169,30 +169,30 @@ function devRow(s) {
 const glossLabel = (key, id) => { const l = t(key); return state.glossary?.[id] ? { en: `[[${id}|${l.en}]]`, zh: `[[${id}|${l.zh}]]` } : l; };
 
 const STAT_ROWS = [
-  ['length', '📏', 'card.length', 'lengthCm', 'cm'],
-  ['height', '📏', 'card.height', 'heightCm', 'cm'],
-  ['wingspan', '📏', 'card.wingspan', 'wingspanCm', 'cm'],
-  ['weight', '⚖️', 'card.weight', 'weightKg', 'kg'],
-  ['lifespan', '⏳', 'card.lifespan', 'lifespanYears', 'years'],
-  ['diet', '🍽️', 'card.diet'],
+  ['length', 'ruler', 'card.length', 'lengthCm', 'cm'],
+  ['height', 'ruler', 'card.height', 'heightCm', 'cm'],
+  ['wingspan', 'ruler', 'card.wingspan', 'wingspanCm', 'cm'],
+  ['weight', 'scales', 'card.weight', 'weightKg', 'kg'],
+  ['lifespan', 'hourglass', 'card.lifespan', 'lifespanYears', 'years'],
+  ['diet', 'bowl', 'card.diet'],
 ];
 
 // The statistics a card has: [{ mode, icon, key, text, note }].
 export function statRows(card) {
   const s = card.stats ?? {};
-  const rows = STAT_ROWS.map(([mode, icon, key, numKey, unit]) => {
+  const rows = STAT_ROWS.map(([mode, iconName, key, numKey, unit]) => {
     const text = mode === 'diet' ? (filled(s.diet) ? s.diet : null) : statText(s[mode], s[numKey], unit);
     // A tree's height has its own word in Chinese.
     const name = mode === 'height' && card.group === 'plants' ? 'card.treeHeight' : key;
-    return text && { mode, icon, key: name, text, note: s[mode]?.note };
+    return text && { mode, icon: iconName, key: name, text, note: s[mode]?.note };
   });
   const young = s.youngCount?.todo && !preview() ? null : statText(s.young, s.youngCount, null);
-  return [...rows, devRow(s), young && { mode: 'young', icon: '🐣', key: 'card.young', text: young }].filter(Boolean);
+  return [...rows, devRow(s), young && { mode: 'young', icon: 'chick', key: 'card.young', text: young }].filter(Boolean);
 }
 
 // A statistic's three columns.
-export const statCells = (card, { mode, icon, key, text, note }) => [
-  h('span', { class: 'stat__icon', 'aria-hidden': 'true' }, icon),
+export const statCells = (card, { mode, icon: iconName, key, text, note }) => [
+  h('span', { class: 'stat__icon', 'aria-hidden': 'true' }, icon(iconName)),
   h('span', { class: 'stat__label' }, mode === 'development' ? glossBi(glossLabel(key, card.stats.development.kind)) : tx(key)),
   h('span', { class: 'stat__value' }, bi(text), note && h('span', { class: 'stat__note' }, bi(note))),
 ];
@@ -202,7 +202,7 @@ export const statCells = (card, { mode, icon, key, text, note }) => [
 export function relatedItem(r) {
   if (r.entry) {
     return h('li', { class: 'related__item related__item--entry' },
-      h('span', { class: 'related__pic related__pic--entry', 'aria-hidden': 'true' }, '📖'),
+      h('span', { class: 'related__pic related__pic--entry', 'aria-hidden': 'true' }, icon('notes')),
       h('span', { class: 'related__name' }, bi(r.entry.name),
         r.entry.scientificName && h('i', { class: 'related__sci', lang: 'la' }, r.entry.scientificName)));
   }
@@ -232,7 +232,7 @@ function creditLine(key, img) {
 }
 
 // Every picture used on this card, for the credit sheet; or only one ({ only: picture, key: its
-// label key }), as the Food stage's 📷 asks for the photo showing.
+// label key }), as the Food stage's camera asks for the photo showing.
 export function cardCredits(card, { only = null, key: onlyKey = 'credits.food' } = {}) {
   const pictureOf = k => (k === 'compare' ? card.compare?.silhouette : k === 'habitat' ? habitatOf(card) : k === 'babies' ? babiesOf(card) : k === 'behaviour' ? behaviourOf(card) : k === 'dyk' ? dykOf(card) : card[k]);
   // Each food photo is a line of its own.

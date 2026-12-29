@@ -82,7 +82,7 @@ async function open(viewport) {
         const why = await page.evaluate(() => ({ viewer: Boolean(document.querySelector('.viewer')), hash: location.hash, is3d: document.querySelector('.viewer__stage')?.classList.contains('is-3d') }));
         throw new Error(`not settled: ${JSON.stringify(why)} (${err.message})`);
       }),
-      button: glyph => page.evaluate(g => [...document.querySelectorAll('.viewer__bar button')].find(b => b.textContent.includes(g)).click(), glyph),
+      button: name => page.evaluate(n => document.querySelector(`.viewer__bar button [data-icon="${n}"]`).closest('button').click(), name),
       heading: id => page.evaluate(i => document.querySelector(`.hbtn[data-heading="${i}"]`).click(), id),
       layout: () => page.evaluate(() => document.querySelector('.viewer__stage').dataset.layout),
       face: () => page.evaluate(() => document.querySelector('.viewer__stage').dataset.face),
@@ -158,7 +158,7 @@ for (const [device, sizes] of [['tablet', TABLET], ['phone', PHONE]]) {
       const bad = [...await f.check('front'), ...await roundTrip(f, pair, 'front')];
       // Turned over (on one page; side by side both faces show anyway).
       if (await f.layout() === 'side') await f.turn(pair[1]);
-      await f.button('🔄');
+      await f.button('flip');
       await f.settled();
       assert.equal(await f.face(), 'back');
       bad.push(...await roundTrip(f, [sizes[0], sizes[1]], 'turned over'));
@@ -196,9 +196,9 @@ for (const [device, sizes] of [['tablet', TABLET], ['phone', PHONE]]) {
         near(await box('.card3d--front'), front, `${at}: front on ${id}`);
       }
       if (await f.layout() === 'stacked') {
-        await f.button('🔄'); await f.settled();
+        await f.button('flip'); await f.settled();
         near(await box('.card3d--back'), front, `${at}: back`);
-        await f.button('🔄'); await f.settled();
+        await f.button('flip'); await f.settled();
       } else near(await box('.card3d--back'), { ...front, x: front.x + front.w }, `${at}: back beside`);
       near(await box('.card3d--front'), front, `${at}: front again`);
       await f.page.evaluate(() => { location.hash = '#/binder'; });
@@ -218,14 +218,14 @@ run('mid-animation: zooming in, turning over and closing jump to where they were
   const bad = [...await f.check('turned while zooming in')];
   // Turning over (one page).
   await f.turn(a);
-  await f.button('🔄');
+  await f.button('flip');
   await f.wait(60);
   await f.turn(b);
   bad.push(...await f.check('turned while turning over'));
   await f.turn(a);
   assert.equal(await f.face(), 'back', 'it got there');
   // Closing: it closes.
-  await f.button('←');
+  await f.button('back');
   await f.wait(60);
   await f.page.setViewportSize(b);
   await f.page.waitForFunction(() => !document.querySelector('.viewer'), null, { timeout: 2000 });

@@ -3,6 +3,7 @@
 //   { id, icon, title: string key, render: (profile, redraw) => node }
 import { $, h, mount } from '../dom.js';
 import { bi, t, tx, label, plain, dateText } from '../i18n.js';
+import { icon } from '../icons.js';
 import { state, updateProfile, createProfile, deleteProfile, resetProfile, reload, onChange, watching, speechRate } from '../store.js';
 import { speak, speechSupported } from '../speech.js';
 import { offlineStatus } from '../offline.js';
@@ -73,7 +74,7 @@ function speechSection(p, redraw) {
     h('button', {
       class: 'btn btn--soft', type: 'button',
       onclick: () => speak([t('more.testText')], { mode: p.lang, rate: speechRate(p) }),
-    }, h('span', { 'aria-hidden': 'true' }, '🔊'), tx('more.test')));
+    }, icon('speaker'), tx('more.test')));
 }
 
 function previewSection(p) {
@@ -93,7 +94,7 @@ function profileSection(p, redraw) {
         const fields = await profileForm({ profile: p });
         if (fields) { await updateProfile(p.id, fields); redraw(); }
       },
-    }, h('span', { 'aria-hidden': 'true' }, '✏️'), tx('profile.edit')),
+    }, icon('pencil'), tx('profile.edit')),
     // Start over and Delete: only on the explorers' device.
     watching() && h('p', { class: 'muted' }, tx('watch.onlyExplorers')),
     !watching() && h('button', {
@@ -117,12 +118,12 @@ function profileSection(p, redraw) {
 }
 
 const SECTIONS = [
-  { id: 'packs', icon: '🎁', title: 'parents.packs', render: scheduleSection },
-  { id: 'units', icon: '📏', title: 'parents.units', render: unitsSection },
-  { id: 'names', icon: '🔤', title: 'more.zhNames', render: namesSection },
-  { id: 'speech', icon: '🗣️', title: 'more.speech', render: speechSection },
-  { id: 'preview', icon: '👀', title: 'parents.preview', render: previewSection },
-  { id: 'profile', icon: '🧒', title: 'parents.profile', render: profileSection },
+  { id: 'packs', icon: 'calendar', title: 'parents.packs', render: scheduleSection },
+  { id: 'units', icon: 'ruler', title: 'parents.units', render: unitsSection },
+  { id: 'names', icon: 'words', title: 'more.zhNames', render: namesSection },
+  { id: 'speech', icon: 'speaker', title: 'more.speech', render: speechSection },
+  { id: 'preview', icon: 'eye', title: 'parents.preview', render: previewSection },
+  { id: 'profile', icon: 'explorer', title: 'parents.profile', render: profileSection },
 ];
 
 // Everything on this device, every explorer: a panel of its own, not a section.
@@ -159,22 +160,22 @@ function backupPanel(redraw) {
         btn.disabled = false;
       }
     },
-  }, h('span', { 'aria-hidden': 'true' }, '💾'), tx('parents.backupSave'));
+  }, icon('save'), tx('parents.backupSave'));
   return h('div', { class: 'panel', 'data-section': 'backup' },
-    h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, '💾 '), tx('parents.backup')),
+    h('h2', { class: 'panel__title' }, icon('save'), ' ', tx('parents.backup')),
     h('p', { class: 'muted' }, tx('parents.backupNote')),
     // Restoring brings progress back: only on the explorers' device.
     !watching() && h('p', { class: 'muted' }, tx('parents.restoreNote')),
     h('div', { class: 'row-actions' }, btn,
       !watching() && h('button', { class: 'btn btn--soft', type: 'button', onclick: () => file.click() },
-        h('span', { 'aria-hidden': 'true' }, '📥'), tx('parents.restore')),
+        icon('save'), tx('parents.restore')),
       file),
     msg);
 }
 
 // This device: whether it works offline, and how to install it.
 const devicePanel = () => h('div', { class: 'panel', 'data-section': 'device' },
-  h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, '📱 '), tx('parents.device')),
+  h('h2', { class: 'panel__title' }, icon('tablet'), ' ', tx('parents.device')),
   h('p', { 'data-offline': true }, offlineStatus()),
   h('p', { class: 'muted' }, tx('more.install')));
 
@@ -186,7 +187,7 @@ function renderGate(main) {
   gate.focus();
 }
 
-const title = () => h('h1', { class: 'page__title' }, h('span', { 'aria-hidden': 'true' }, '🔒'), tx('parents.title'));
+const title = () => h('h1', { class: 'page__title' }, icon('lock'), tx('parents.title'));
 
 // The "Settings for" choice: every explorer, and one more.
 function whoChoice(p, redraw) {
@@ -221,12 +222,12 @@ function draw(main) {
       accountPanel(),
       who,
       SECTIONS.map(s => h('div', { class: 'panel', 'data-section': s.id },
-        h('h2', { class: 'panel__title' }, h('span', { 'aria-hidden': 'true' }, `${s.icon} `), tx(s.title, { name: p.name })),
+        h('h2', { class: 'panel__title' }, icon(s.icon), ' ', tx(s.title, { name: p.name })),
         s.render(p, redraw))),
       backupPanel(redraw),
       devicePanel(),
       h('a', { class: 'panel panel--link', href: '#/credits' },
-        h('span', { 'aria-hidden': 'true' }, '📷'), tx('more.credits'), h('span', { 'aria-hidden': 'true' }, '›')))));
+        icon('camera'), tx('more.credits'), h('span', { 'aria-hidden': 'true' }, '›')))));
 }
 
 // The explorers changed (here, or pulled from the family account). Only the selected

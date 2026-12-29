@@ -65,7 +65,7 @@ export function factBack(card, { onMap } = {}) {
   const soon = !sections.length && !box && h('p', { class: 'ff__soon' },
     h('span', { class: 'ff__soon-icon', 'aria-hidden': 'true' }, groupById(card.group)?.emoji), tx(comingSoonKey(card)));
   return h('div', { class: 'cpage cpage--back', 'data-group': card.group },
-    headerStrip(card, h('span', { class: 'ff__title' }, h('span', { 'aria-hidden': 'true' }, '📁'), tx('card.factFile'))),
+    headerStrip(card, h('span', { class: 'ff__title' }, icon('folder', { patch: true }), tx('card.factFile'))),
     h('div', { class: 'cpage__scroll ff__body', 'data-scroll': '', tabindex: '0', 'aria-label': label('card.factFile') },
       h('h2', { class: 'ff__cardname' }, nameBi(card.name)),
       card.scientificName && h('p', { class: 'ff__sci' }, h('i', { lang: 'la' }, card.scientificName)),
