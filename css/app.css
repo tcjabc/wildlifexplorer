@@ -362,8 +362,6 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 
 .tile--locked { background: color-mix(in srgb, var(--g) 16%, var(--c-surface)); border-style: dashed; }
 .tile--locked .tile__pic { background: transparent; }
-.silhouette { font-size: var(--emoji-lg); line-height: 1; filter: brightness(0); opacity: 0.72; user-select: none; }
-.silhouette--big { font-size: var(--emoji-xxl); }
 .tile__q {
   position: absolute; bottom: 12%; right: 14%;
   width: var(--size-dot-lg); height: var(--size-dot-lg); display: grid; place-items: center;

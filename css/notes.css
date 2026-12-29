@@ -622,7 +622,7 @@ body.is-immersive { grid-template-rows: minmax(0, 1fr); padding-bottom: 0; }
 
 /* Tile: Field Notes pages linked to the card */
 .tile__notes {
-  position: absolute; right: var(--s-1); bottom: calc(var(--s-6) + var(--s-2)); z-index: 1;
+  position: absolute; right: var(--s-1); bottom: var(--s-1); z-index: 1;
   display: inline-flex; align-items: center; gap: var(--s-hair);
   min-height: var(--hotspot); padding: 0 var(--s-2); border-radius: var(--r-pill);
   background: var(--nb-kraft-deep); color: var(--c-on-primary); font-size: var(--fs-xs); font-weight: var(--fw-bold);

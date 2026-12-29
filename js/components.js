@@ -65,27 +65,28 @@ export function groupTab(g, { active, count, href = null, onclick = null }) {
 }
 
 // What a card's tile shows: its number, thumbnail (loaded when it comes into view) and name.
-export const tileFace = card => [
+// onPhoto: what lies on the photo.
+export const tileFace = (card, onPhoto = []) => [
   h('span', { class: 'tile__no' }, cardNo(card.number)),
-  h('span', { class: 'tile__pic' }, picture(card, { thumb: true })),
+  h('span', { class: 'tile__pic' }, picture(card, { thumb: true }), onPhoto),
   h('span', { class: 'tile__name' }, bi(card.name)),
 ];
 
 export function cardTile(card) {
-  const g = groupById(card.group);
   if (isVisible(card)) {
     return h('a', { class: 'tile', href: `#/card/${encodeURIComponent(card.id)}`, 'data-group': card.group, 'data-card': card.id },
-      tileFace(card),
-      // On the photo's corner: dark or light text from card.labelTone (set by the build; white
-      // with a dark halo until a card has one).
-      card.taiwan && h('span', { class: 'tile__tw', 'data-tone': card.labelTone ?? null, title: label('card.taiwan'), 'aria-hidden': 'true' }, '🇹🇼'),
-      notesBadge(card));
+      tileFace(card, [
+        // On the photo's corner: dark or light text from card.labelTone (set by the build; white
+        // with a dark halo until a card has one).
+        card.taiwan && h('span', { class: 'tile__tw', 'data-tone': card.labelTone ?? null, title: label('card.taiwan'), 'aria-hidden': 'true' }, '🇹🇼'),
+        notesBadge(card),
+      ]));
   }
   const when = t(inUnopenedPack(card.id) ? 'binder.inPack' : 'binder.mystery');
   return h('div', { class: 'tile tile--locked', 'data-group': card.group, 'aria-label': label('binder.mystery') },
     h('span', { class: 'tile__no' }, cardNo(card.number)),
     h('span', { class: 'tile__pic' },
-      h('span', { class: 'silhouette', 'aria-hidden': 'true' }, g?.emoji),
+      icon(card.group, { cls: 'tile__pencil' }),
       h('span', { class: 'tile__q', 'aria-hidden': 'true' }, '?')),
     h('span', { class: 'tile__name tile__when' }, bi(when)));
 }
