@@ -8,6 +8,7 @@
 - Master card list: `data/card-list.csv` (12 groups, defined in `data/groups.json`). Generated data: `data/animals.json`. Images: `/img` (thumbnails in `/img/thumbs`).
 - Build: `npm run build` (see README). Local preview: `npm run serve` → http://localhost:8080.
 - Design: all colours, sizes and fonts live in `css/tokens.css`; components in `css/app.css` use tokens only.
+- Icons come from `js/icons.js`; new ones are shapes in `scripts/ui-icons.config.mjs` (then `npm run ui-icons`). Emoji only for profile pictures and content.
 
 ## GIT
 - The remote is already set up (HTTPS, `https://tcjabc@github.com/tcjabc/wildlifexplorer.git`, signed in through Git Credential Manager, personal account `tcjabc`). Never change the remote, git config, credentials or SSH settings.
