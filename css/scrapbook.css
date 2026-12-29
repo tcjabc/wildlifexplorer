@@ -1,0 +1,114 @@
+/* The scrapbook look: the binder is a page of the Field Notes notebook, with its cards taped in as
+   photo prints. A view takes it with class "scrap". Colours are the notebook's --nb-* (tokens.css). */
+
+/* ---------- Header and bottom bar, on every screen ---------- */
+.header { background: var(--nb-paper); box-shadow: 0 var(--bw-thin) 0 var(--nb-line); }
+.lang-cycle, .watch-chip {
+  position: relative; min-height: var(--tap-xs);
+  background: color-mix(in srgb, var(--nb-kraft) 28%, var(--nb-paper)); color: var(--c-ink);
+}
+.lang-cycle::after { content: ""; position: absolute; inset: calc((var(--tap-xs) - var(--tap)) / 2) 0; } /* drawn smaller, still a full tap */
+.watch-chip { padding-block: 0; }
+.watch-chip .bi { line-height: 1.15; } /* two languages fit in the same height as the language button */
+
+/* ---------- The page ---------- */
+.main[data-view="binder"] {
+  background: repeating-linear-gradient(35deg, var(--c-shade-faint) 0 var(--s-hair), transparent var(--s-hair) var(--s-2)), var(--nb-kraft);
+}
+.scrap .binder__page {
+  z-index: 1; color: var(--nb-line);
+  border: var(--bw-thin) solid var(--nb-line); border-radius: 0 var(--sb-corner) var(--sb-corner) var(--sb-corner);
+  background: radial-gradient(circle at 10px 10px, color-mix(in srgb, var(--nb-dot) 55%, var(--nb-paper)) 1.1px, transparent 1.6px) 0 0 / 20px 20px, var(--nb-paper);
+  /* the sheets under this one */
+  box-shadow: 0 4px 0 -1px var(--nb-edge), 0 5px 0 0 var(--nb-line), 0 9px 0 -1px var(--nb-edge), 0 10px 0 0 var(--nb-line);
+}
+.scrap .binder__page::before {
+  background: radial-gradient(circle at 7px 7px, var(--nb-kraft-deep) 5px, var(--nb-line) 5.6px, var(--nb-line) 6.4px, transparent 7px) 0 0 / 14px 64px repeat-y;
+}
+.scrap .binder__title, .scrap .binder__count { font-family: var(--font-notes); color: var(--nb-line); }
+.scrap .binder__title { font-weight: 700; line-height: 1.15; }
+.scrap .binder__count { font-weight: 400; }
+.scrap .meter { height: var(--s-4); border: var(--bw-thin) solid var(--nb-line); border-radius: 8px 10px 7px 11px; background: var(--nb-photo-edge); }
+.scrap .meter__fill { background: color-mix(in srgb, var(--g) 62%, var(--nb-paper)); border-radius: 0; border-right: var(--bw-thin) solid var(--nb-line); }
+
+/* ---------- Index tabs ---------- */
+/* They lie over the page's edge, so the open one can join it. */
+.scrap .tabs { gap: 5px; position: relative; z-index: 2; margin-bottom: calc(-1 * var(--bw-thin)); }
+.scrap .tab {
+  margin-top: var(--s-2); transform: none; opacity: 1;
+  border: var(--bw-thin) solid var(--nb-line); border-radius: var(--sb-tab-r) var(--sb-tab-r) 0 0;
+  background: color-mix(in srgb, var(--g) 34%, var(--nb-paper)); color: var(--nb-line);
+  font-family: var(--font-notes); font-weight: 700;
+}
+.scrap .tab__emoji { background: none; }
+.scrap .tab__count { opacity: 1; font-weight: 400; }
+.scrap .tab.is-active { margin-top: 0; background: var(--nb-paper); box-shadow: none; border-top: 7px solid var(--g); border-bottom: 0; } /* no line below, so its sides run straight into the page's */
+
+/* ---------- Cards: photo prints ---------- */
+.scrap .grid { row-gap: 26px; padding-top: 10px; }
+.scrap .tile {
+  --tilt: -0.8deg;
+  aspect-ratio: auto; overflow: visible; padding: var(--sb-print) var(--sb-print) 0;
+  border: var(--bw-thin) solid var(--nb-line); border-radius: 2px; background: var(--nb-photo-edge); color: var(--nb-line);
+  box-shadow: 0 var(--bw-mid) 0 var(--nb-line); transform: rotate(var(--tilt));
+}
+.scrap .tile:nth-child(3n+2) { --tilt: 0.9deg; }
+.scrap .tile:nth-child(4n+3) { --tilt: 0.5deg; }
+.scrap .tile:nth-child(5n) { --tilt: -0.4deg; }
+.scrap .tile:not(.tile--locked):active { transform: rotate(var(--tilt)) scale(0.96); }
+.scrap .tile__pic { flex: none; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--nb-photo-blank); }
+.scrap .tile__pic .pic { position: absolute; left: 0; top: 0; }
+.scrap .tile__name {
+  min-height: var(--sb-name-h); align-items: center; padding: 5px 0 7px;
+  font-family: var(--font-notes); font-weight: 700; font-size: var(--sb-name-fs); line-height: 1.12;
+}
+html[data-lang="both"] .scrap .tile__name { min-height: var(--sb-name-h-both); }
+/* The tape holds the photo down, and the number and the group's colour. */
+.scrap .tile__no {
+  top: calc(var(--sb-tape-h) / -2); left: 50%; width: var(--sb-tape-w); height: var(--sb-tape-h); margin-left: calc(var(--sb-tape-w) / -2);
+  padding: 0; border-radius: 0; text-align: center; line-height: var(--sb-tape-h);
+  background: color-mix(in srgb, var(--g) 46%, var(--nb-paper)); color: var(--nb-line);
+  font-family: var(--font-notes); font-size: 15px; font-weight: 700; transform: rotate(-3deg);
+  clip-path: polygon(0 0, 100% 0, 95% 12.5%, 100% 25%, 95% 37.5%, 100% 50%, 95% 62.5%, 100% 75%, 95% 87.5%, 100% 100%, 0 100%, 5% 87.5%, 0 75%, 5% 62.5%, 0 50%, 5% 37.5%, 0 25%, 5% 12.5%);
+}
+.scrap .tile:nth-child(3n+2) .tile__no { left: 38%; transform: rotate(4deg); }
+.scrap .tile:nth-child(4n+3) .tile__no { left: 60%; transform: rotate(2deg); }
+/* The flag is a little postage stamp. */
+.scrap .tile__tw, .scrap .tile__tw[data-tone="light"] {
+  top: auto; right: var(--s-1); bottom: var(--s-1); padding: 2px 5px; border: var(--bw-thin) dotted var(--nb-roll-dark); border-radius: 1px;
+  background: var(--nb-paper); color: var(--nb-line);
+}
+.scrap .tile__notes { right: auto; left: var(--s-1); }
+
+/* Not found yet: its place on the page, with the photo corners waiting. */
+.scrap .tile--locked {
+  --k: var(--nb-roll-dark);
+  border: var(--bw-thin) dashed var(--k); border-radius: 0; box-shadow: none; transform: none;
+  background:
+    linear-gradient(135deg, var(--k) 50%, transparent 51%) 0 0 / 24px 24px no-repeat,
+    linear-gradient(225deg, var(--k) 50%, transparent 51%) 100% 0 / 24px 24px no-repeat,
+    linear-gradient(45deg, var(--k) 50%, transparent 51%) 0 100% / 24px 24px no-repeat,
+    linear-gradient(315deg, var(--k) 50%, transparent 51%) 100% 100% / 24px 24px no-repeat, var(--nb-edge);
+}
+.scrap .tile.tile--locked .tile__no { left: 50%; top: 5px; transform: none; background: none; clip-path: none; }
+.scrap .tile--locked .tile__pic { background: none; }
+.scrap .tile--locked .tile__name { font-weight: 400; font-size: 16px; color: var(--nb-line); }
+.scrap .tile__pencil { width: 62%; height: 62%; transform: translate(-7%, -7%); }
+.scrap .tile__pencil path { fill: none; }
+.scrap .tile__pencil .ink-line { fill: var(--nb-roll-tie); }
+.scrap .tile__q { right: 9%; bottom: 1%; background: none; box-shadow: none; color: var(--nb-line); font-family: var(--font-notes); font-size: 44px; }
+
+/* ---------- Phones, and landscape tablets ---------- */
+@media (max-width: 520px) {
+  .nav { background: var(--nb-paper); box-shadow: none; }
+  .main[data-view="binder"] { padding-left: max(10px, var(--safe-l)); padding-right: max(10px, var(--safe-r)); }
+  .scrap .binder__page { padding-left: 30px; padding-right: 10px; }
+  .scrap .grid { column-gap: var(--s-3); row-gap: var(--s-5); }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .scrap .binder__page { align-self: stretch; border-radius: var(--sb-corner) 0 var(--sb-corner) var(--sb-corner); } /* as tall as the tabs, so the open one always meets it */
+  .scrap .tabs { position: sticky; margin: 0 0 0 calc(-1 * var(--bw-thin)); }
+  .scrap .tab { width: calc(100% - var(--s-2)); margin: 0; border-radius: 0 var(--sb-tab-r) var(--sb-tab-r) 0; }
+  .scrap .tab.is-active { width: 100%; border: var(--bw-thin) solid var(--nb-line); border-left: 0; border-right: 9px solid var(--g); padding-left: calc(var(--s-3) + var(--bw-thin)); }
+  .scrap .tile__pic { aspect-ratio: 10 / 11; }
+}

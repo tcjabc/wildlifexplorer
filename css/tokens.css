@@ -220,6 +220,13 @@
   --nb-sponge: #e9c452;       --nb-sponge-dark: #c49a35; --nb-sponge-pore: #a97f2a;
   --nb-tool-shine: rgb(255 255 255 / 0.32); --nb-tool-shade: rgb(0 0 0 / 0.16);
 
+  /* The scrapbook look (css/scrapbook.css) */
+  --sb-corner: 5px;       /* the page's corners */
+  --sb-tab-r: 9px;        /* and the index tabs' */
+  --sb-print: 6px;        /* the white edge of a photo print */
+  --sb-tape-w: 68px;      --sb-tape-h: 25px;
+  --sb-name-fs: 17px;     --sb-name-h: 54px;     --sb-name-h-both: 62px; /* room for two lines, and for both languages */
+
   /* IUCN Red List badge colours (the Red List's own palette) */
   --iucn-ex: #000000;  --iucn-ex-ink: #ff5a5a;
   --iucn-ew: #542344;  --iucn-ew-ink: #ffffff;

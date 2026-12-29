@@ -28,6 +28,7 @@ const SHELL = [
   'css/card.css',
   'css/pack.css',
   'css/notes.css',
+  'css/scrapbook.css',
   'img/desk/wood.webp',
   'assets/ink-mark.svg',
   'assets/fonts/WildFileNotes-Regular.woff2',

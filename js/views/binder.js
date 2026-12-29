@@ -30,6 +30,6 @@ export function render(main, [groupId]) {
       ? h('div', { class: 'grid' }, cards.map(cardTile))
       : h('p', { class: 'empty' }, tx('binder.empty')));
 
-  mount(main, h('section', { class: 'binder', 'data-group': g.id }, tabs, page));
+  mount(main, h('section', { class: 'binder scrap', 'data-group': g.id }, tabs, page));
   main.querySelector('.tab.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
