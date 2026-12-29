@@ -880,7 +880,7 @@ export function render(main, [cardId] = []) {
         },
       },
       play: !reducedMotion() && { playing: Boolean(dayLoop?.on), onToggle: () => dayPlay(!dayLoop?.on), labels: ['layer.night.play', 'layer.night.pause'] },
-      ends: ['☀️', icon('night')],
+      ends: [icon('sun'), icon('night')],
     });
     drawDay();
     return dayUi.el;
@@ -975,7 +975,7 @@ export function render(main, [cardId] = []) {
         },
       },
       play: !reducedMotion() && { playing: Boolean(seaLoop?.on), onToggle: () => seaPlay(!seaLoop?.on), labels: ['layer.relief.play', 'layer.relief.pause'] },
-      ends: [icon('depth'), '🧊'],
+      ends: [icon('depth'), icon('ice')],
     });
     drawSea();
     return seaUi.el;

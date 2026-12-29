@@ -109,7 +109,7 @@ function habitat(card, { onCredit }) {
   const sil = card.silhouette?.file;
   const ring = h('span', { class: 'habitat__ring', 'aria-hidden': 'true' });
   const found = h('span', { class: 'habitat__found', 'aria-hidden': 'true' },
-    sil ? h('img', { class: 'habitat__shape', src: sil, alt: '' }) : '✓');
+    sil ? h('img', { class: 'habitat__shape', src: sil, alt: '' }) : icon('tick'));
   let lit = false;
   // The picture's box on the card (card px, before the card is scaled to the screen).
   const box = () => (img.naturalWidth ? coverBox(img.naturalWidth, img.naturalHeight, img.offsetWidth, img.offsetHeight, find.x, find.y) : null);

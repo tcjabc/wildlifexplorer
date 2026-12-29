@@ -166,8 +166,8 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   const filterChip = h('button', { class: 'nb__filter', type: 'button', onclick: () => (nb.view === 'pages' ? openContents() : openHome()) });
   const prev = h('button', { class: 'btn btn--icon nb__nav nb__nav--prev', type: 'button', 'aria-label': label('notes.prev'), onclick: () => turn(-1) }, h('span', { class: 'nb__nav-sign', 'aria-hidden': 'true' }, '‹'));
   const next = h('button', { class: 'btn btn--icon nb__nav nb__nav--next', type: 'button', 'aria-label': label('notes.next'), onclick: () => turn(1) }, h('span', { class: 'nb__nav-sign', 'aria-hidden': 'true' }, '›'));
-  const newBtn = h('button', { class: 'btn btn--icon nb__new', type: 'button', 'aria-label': label('notes.newPage'), onclick: () => newPage() }, '＋');
-  const menuBtn = h('button', { class: 'btn btn--icon nb__menu', type: 'button', 'aria-label': label('notes.menu'), onclick: () => openMenu() }, '⋯');
+  const newBtn = h('button', { class: 'btn btn--icon nb__new', type: 'button', 'aria-label': label('notes.newPage'), onclick: () => newPage() }, icon('plus', { patch: true }));
+  const menuBtn = h('button', { class: 'btn btn--icon nb__menu', type: 'button', 'aria-label': label('notes.menu'), onclick: () => openMenu() }, icon('more', { patch: true }));
   // Sticky index tabs on the page's right edge (see drawTabs).
   const tabsBox = h('div', { class: 'nb-tabs', role: 'group' });
   const deskWrap = h('div', { class: 'nb__deskwrap' }, bk.el, scrollbar, !beside && tabsBox, !beside && prev, !beside && next);
@@ -191,9 +191,9 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   }));
   const sizeBtn = h('button', { type: 'button', class: 'nb-tool', 'aria-label': label('notes.size'), onclick: () => setSize(isFine(sizeOf(nb.set, nb.tool)) ? 'thick' : 'thin') });
   // On the roll these are wooden tokens; in the panel's toolbar, plain icons.
-  const face = (sign, glyph) => (beside ? h('span', { 'aria-hidden': 'true' }, glyph) : tokenArt(sign));
-  const undoBtn = h('button', { type: 'button', class: ['nb-tool', 'nb-undo', !beside && 'nb-token'], 'aria-label': label('notes.undo'), onclick: () => undo() }, face('undo', '↶'));
-  const redoBtn = h('button', { type: 'button', class: ['nb-tool', !beside && 'nb-token'], 'aria-label': label('notes.redo'), onclick: () => redo() }, face('redo', '↷'));
+  const face = sign => (beside ? icon(sign) : tokenArt(sign));
+  const undoBtn = h('button', { type: 'button', class: ['nb-tool', 'nb-undo', !beside && 'nb-token'], 'aria-label': label('notes.undo'), onclick: () => undo() }, face('undo'));
+  const redoBtn = h('button', { type: 'button', class: ['nb-tool', !beside && 'nb-token'], 'aria-label': label('notes.redo'), onclick: () => redo() }, face('redo'));
   const inputBtn = h('button', { type: 'button', class: ['nb-input', !beside && 'nb-token'], onclick: () => setInput(input() === 'pen' ? 'finger' : 'pen') });
   // The roller's feet open from one button (shown with the roller) in a small picker. Where one
   // row doesn't fit (see layoutTools) the toolbar has two rows of 44 px controls and no room for
@@ -247,7 +247,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   };
   const pileBtn = h('button', { type: 'button', class: 'nb-rack', 'data-rack': 'photos', 'aria-label': label('notes.tool.photo'), onclick: () => fileInput.click() }, pileArt());
   // Saved first: what is on the page must be there for whatever opens it next.
-  const backBtn = !beside && h('button', { class: 'btn btn--icon nb__back', type: 'button', 'aria-label': label('notes.back'), onclick: async () => { await flushSave(); await closeBook(); onBack?.(); } }, '‹');
+  const backBtn = !beside && h('button', { class: 'btn btn--icon nb__back', type: 'button', 'aria-label': label('notes.back'), onclick: async () => { await flushSave(); await closeBook(); onBack?.(); } }, icon('next', { patch: true, cls: 'icon--flip' }));
   const railStart = !beside && h('aside', { class: 'nb__rail nb__rail--start' }, roll);
   const railEnd = !beside && h('aside', { class: 'nb__rail nb__rail--end' }, newBtn,
     h('div', { class: 'nb-tray', role: 'group', 'aria-label': label('notes.stamps') }, inkBtn, rackBtns.sponge, rackBtns.text, rackBtns.stamp, rackBtns.roller, rackBtns.tweezers, rackBtns.washi, rackBtns.zoom, pileBtn),
@@ -741,7 +741,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     redoBtn.disabled = !nb.redo.length;
     const pen = input() === 'pen';
     inputBtn.setAttribute('aria-pressed', String(pen));
-    if (beside) mount(inputBtn, h('span', { 'aria-hidden': 'true' }, pen ? '🖊️ ' : '☝️ '), tx(pen ? 'notes.penOnly' : 'notes.finger'));
+    if (beside) mount(inputBtn, icon(pen ? 'pen' : 'finger'), tx(pen ? 'notes.penOnly' : 'notes.finger'));
     else mount(inputBtn, tokenArt(pen ? 'pen' : 'finger'));
     inputBtn.setAttribute('aria-label', label(pen ? 'notes.penOnlyHint' : 'notes.fingerHint'));
     layoutTools();
@@ -915,8 +915,8 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     settle();
   }
   function openZoom() {
-    const btn = (key, sign, fn) => h('button', { type: 'button', class: 'nb-tool', 'data-zoom': key, 'aria-label': label(`notes.zoom.${key}`), onclick: fn }, h('span', { 'aria-hidden': 'true' }, sign));
-    toggleRailPop(rackBtns.zoom, 'notes.zoom', btn('in', '＋', () => zoomBy(ZOOM_STEP)), btn('out', '－', () => zoomBy(1 / ZOOM_STEP)), btn('reset', '⟲', () => resetView()));
+    const btn = (key, iconName, fn) => h('button', { type: 'button', class: 'nb-tool', 'data-zoom': key, 'aria-label': label(`notes.zoom.${key}`), onclick: fn }, icon(iconName));
+    toggleRailPop(rackBtns.zoom, 'notes.zoom', btn('in', 'plus', () => zoomBy(ZOOM_STEP)), btn('out', 'minus', () => zoomBy(1 / ZOOM_STEP)), btn('reset', 'flip', () => resetView()));
   }
   // The tape: picked up, then tapped again for another roll.
   function tapWashi() {
@@ -1866,7 +1866,7 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
       ]),
       heading({}, 'notes', tx('notes.freePages')),
       ...toc.free.map(r => ({ el: link({ 'data-free': r.pageId }, () => openPage(free, r.pageId, 1), shortDate(r.createdAt), shortDate(r.editedAt ?? r.createdAt)) })),
-      { el: h('button', { class: 'nb-toc__link nb-toc__new', type: 'button', onclick: () => newPage(free) }, h('span', { class: 'nb-toc__name' }, h('span', { 'aria-hidden': 'true' }, '＋ '), tx('notes.newFreePage'))) },
+      { el: h('button', { class: 'nb-toc__link nb-toc__new', type: 'button', onclick: () => newPage(free) }, h('span', { class: 'nb-toc__name' }, icon('plus'), ' ', tx('notes.newFreePage'))) },
     ];
   }
   function drawContents() {
@@ -1932,14 +1932,13 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
   // ---------- menu: paper, export, import, delete ----------
   function openMenu() {
     const open = nb.view === 'pages' && nb.page;
-    // face: an icon's name, or a mark of its own (the paper's dots and grid).
-    const item = (face, key, fn, cls = 'btn--soft') => h('button', { class: ['btn', cls], type: 'button', onclick: async () => { menuSheet.close(); await fn(); } },
-      h('span', { 'aria-hidden': 'true' }, /^[a-z]/.test(face) ? icon(face) : face), tx(key));
+    const item = (iconName, key, fn, cls = 'btn--soft') => h('button', { class: ['btn', cls], type: 'button', onclick: async () => { menuSheet.close(); await fn(); } },
+      icon(iconName), tx(key));
     mount(menuSheet,
       h('h2', { class: 'sheet__title' }, icon('notes'), tx('notes.title')),
       h('div', { class: 'nb-menu__list' },
         !beside && open && item('list', 'notes.allPages', () => openContents()),
-        open && item(leaf.page.paper === 'grid' ? '⠿' : '▦', leaf.page.paper === 'grid' ? 'notes.paperDots' : 'notes.paperGrid', async () => {
+        open && item(leaf.page.paper === 'grid' ? 'dots' : 'grid', leaf.page.paper === 'grid' ? 'notes.paperDots' : 'notes.paperGrid', async () => {
           leaf.page.paper = leaf.page.paper === 'grid' ? 'dots' : 'grid'; leaf.dirty = true; await flushSave(); redraw();
         }),
         open && item('picture', 'notes.exportPage', () => exportPageImage(leaf.page, { assets: nb.assets, headerText: headerText(leaf.page), backdrop: backdropOf(leaf.page) }).catch(() => toast(tx('notes.exportFailed')))),

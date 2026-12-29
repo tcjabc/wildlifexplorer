@@ -526,10 +526,10 @@ function openCredits(kind, pic) {
 function buildBar(card) {
   const g = groupById(card.group);
   const { prev, next } = siblings();
-  const nav = (target, key, glyph) => h('button', {
+  const nav = (target, key, cls) => h('button', {
     class: ['btn btn--icon', !target && 'is-hidden'], type: 'button', 'aria-label': label(key),
     onclick: () => goTo(target),
-  }, glyph);
+  }, icon('next', { cls }));
   return h('div', { class: 'viewer__bar', 'data-group': card.group },
     h('button', { class: 'btn btn--icon', type: 'button', 'aria-label': label('card.back'), onclick: () => dismiss() }, icon('back')),
     h('span', { class: 'viewer__group' }, groupTitle(g, { patch: true })),
@@ -537,8 +537,8 @@ function buildBar(card) {
     h('span', { class: 'spacer' }),
     readButton(),
     h('button', { class: 'btn btn--icon viewer__flip', type: 'button', 'aria-label': label('card.turnOver'), onclick: () => toggleFlip() }, icon('flip')),
-    nav(prev, 'card.prev', '‹'),
-    nav(next, 'card.next', '›'));
+    nav(prev, 'card.prev', 'icon--flip'),
+    nav(next, 'card.next'));
 }
 
 function setCard(card) {

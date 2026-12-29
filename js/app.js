@@ -270,5 +270,5 @@ boot().catch(err => {
   console.error(err);
   main.removeAttribute('aria-busy');
   // If even the language files failed to load there is no text to show, only the icon.
-  mount(main, h('p', { class: 'empty' }, h('span', { 'aria-hidden': 'true' }, '⚠️ '), stringsLoaded() && tx('common.loadError')));
+  mount(main, h('p', { class: 'empty' }, icon('warning'), ' ', stringsLoaded() && tx('common.loadError')));
 });

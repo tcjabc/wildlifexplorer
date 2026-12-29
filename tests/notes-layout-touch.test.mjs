@@ -72,7 +72,7 @@ run('undo, redo and pen or finger are wooden tokens on the roll, bigger than a t
   await f.page.evaluate(() => { window.book.destroy(); document.body.className = ''; document.getElementById('main').dataset.view = 'binder'; document.getElementById('main').style.height = '700px'; });
   await f.page.evaluate(i => { t.open(i, { beside: true, lead: document.createElement('span') }); }, a);
   await f.wait(300);
-  assert.equal(await f.page.evaluate(() => document.querySelector('.nb__tools .nb-undo').textContent), '↶');
+  assert.equal(await f.page.evaluate(() => document.querySelector('.nb__tools .nb-undo .icon').dataset.icon), 'undo');
 });
 
 // The loops at the baseline tablet's size and in portrait: what a tap at the middle of each tool's
