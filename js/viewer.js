@@ -531,7 +531,7 @@ function buildBar(card) {
   }, glyph);
   return h('div', { class: 'viewer__bar', 'data-group': card.group },
     h('button', { class: 'btn btn--icon', type: 'button', 'aria-label': label('card.back'), onclick: () => dismiss() }, '←'),
-    h('span', { class: 'viewer__group' }, groupTitle(g)),
+    h('span', { class: 'viewer__group' }, groupTitle(g, { patch: true })),
     h('span', { class: 'viewer__no' }, cardNo(card.number)),
     h('span', { class: 'spacer' }),
     readButton(),

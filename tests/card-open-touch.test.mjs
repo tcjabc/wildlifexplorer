@@ -311,8 +311,8 @@ both('a heading with nothing of its own is lit and shows its emoji; a swipe that
   await f.tap('.hbtn[data-heading="behaviour"]');
   assert.deepEqual(await f.lit(), ['behaviour']);
   assert.deepEqual(await f.said(), [], 'silent, like every heading');
-  assert.deepEqual(await f.page.evaluate(() => [document.querySelector('.stage').firstElementChild.className, document.querySelector('.stage .stage-emoji')?.textContent]),
-    ['stage-pic stage-placeholder', '🐾'], 'its own emoji, big on the paper');
+  assert.deepEqual(await f.page.evaluate(() => [document.querySelector('.stage').firstElementChild.className, document.querySelector('.stage .stage-emoji .icon')?.dataset.icon]),
+    ['stage-pic stage-placeholder', 'paw'], 'its own icon, big on the paper');
   const b = await f.box('.hbtn[data-heading="behaviour"]');
   const y = b.y + b.h / 2, x = b.x + b.w / 2;
   const before = (await f.box('.card3d--front')).x;
@@ -480,7 +480,7 @@ run('Babies: its own photo of the young (nothing to tap); its placeholder where 
       assert.match(pic.src, /-babies-/, `${id}: the photo of its young`);
     } else {
       assert.match(pic.cls, /stage-placeholder/, `${id}: its placeholder`);
-      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '🥚', id);
+      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji .icon')?.dataset.icon), 'babies', id);
     }
     assert.equal((await f.section())?.id, 'babies', id);
     assert.equal(await f.page.evaluate(() => document.querySelectorAll('.stage button:not(.cover__credit):not(.stage-pic__dot)').length), 0, `${id}: nothing to tap`);
@@ -489,7 +489,7 @@ run('Babies: its own photo of the young (nothing to tap); its placeholder where 
   }
 });
 
-run('Did You Know: a photo of its fact (nothing to tap), or 💡 big on the paper', async f => {
+run('Did You Know: a photo of its fact (nothing to tap), or its bulb big on the paper', async f => {
   for (const [id, photo] of [['lion', true], ['cheetah', false]]) {
     await f.card(id);
     await f.tap('.hbtn[data-heading="dyk"]');
@@ -498,7 +498,7 @@ run('Did You Know: a photo of its fact (nothing to tap), or 💡 big on the pape
     const got = await f.page.evaluate(() => ({
       cls: document.querySelector('.stage').firstElementChild.className,
       src: document.querySelector('.stage .pic')?.getAttribute('src') ?? null,
-      emoji: document.querySelector('.stage .stage-emoji')?.textContent ?? null,
+      icon: document.querySelector('.stage .stage-emoji .icon')?.dataset.icon ?? null,
       buttons: document.querySelectorAll('.stage button:not(.cover__credit)').length,
     }));
     if (photo) {
@@ -506,7 +506,7 @@ run('Did You Know: a photo of its fact (nothing to tap), or 💡 big on the pape
       assert.match(got.src, /-dyk-/, id);
     } else {
       assert.match(got.cls, /stage-placeholder/, id);
-      assert.equal(got.emoji, '💡', id);
+      assert.equal(got.icon, 'bulb', id);
     }
     assert.equal(got.buttons, 0, `${id}: nothing to tap`);
     assert.equal((await f.section())?.id, 'dyk', `${id}: its fact on the back`);
@@ -530,7 +530,7 @@ run('Behaviour: its own photo (nothing to tap); the Profile where a card has one
       assert.match(got.cls, /stage-profile/, `${id}: the Profile magnifier stays`);
     } else {
       assert.match(got.cls, /stage-placeholder/, `${id}: its placeholder`);
-      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '🐾', id);
+      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji .icon')?.dataset.icon), 'paw', id);
     }
     assert.equal((await f.section())?.id, 'behaviour', id);
     await f.page.evaluate(() => { location.hash = '#/binder'; });
@@ -556,7 +556,7 @@ both('topic cards: their own set, in the same grid, with their facts on the back
   await f.tap('.hbtn[data-heading="where"]');
   await f.wait(400);
   assert.deepEqual(await f.lit(), ['where']);
-  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '🌍');
+  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji .icon')?.dataset.icon), 'where');
   assert.equal(await f.section(), null, 'no section to mark');
   assert.equal(await f.page.evaluate(() => document.querySelector('.ff__body').scrollTop), top, 'the back stays where it was');
 });

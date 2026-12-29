@@ -5,6 +5,7 @@ import { bi, tx, t, label, getMode } from './i18n.js';
 import { isVisible, inUnopenedPack, thumbOf, mainImage, speechRate, groupById } from './store.js';
 import { speak, stop, isSpeaking, speechSupported } from './speech.js';
 import { notesCount } from './notes-store.js';
+import { icon } from './icons.js';
 
 export const cardNo = n => String(n).padStart(3, '0');
 
@@ -58,7 +59,7 @@ export function groupTab(g, { active, count, href = null, onclick = null }) {
     class: ['tab', active && 'is-active'], href, type: href ? null : 'button', onclick, 'data-group': g.id,
     'aria-current': active ? 'page' : null,
   },
-  h('span', { class: 'tab__emoji', 'aria-hidden': 'true' }, g.emoji),
+  h('span', { class: 'tab__emoji', 'aria-hidden': 'true' }, icon(g.id)),
   h('span', { class: 'tab__name' }, bi(g.name)),
   h('span', { class: 'tab__count' }, count));
 }
@@ -119,9 +120,10 @@ export function handleImageErrors(root) {
   }, true);
 }
 
-export const groupTitle = g =>
+// patch: on the card's coloured bar (js/icons.js).
+export const groupTitle = (g, { patch = false } = {}) =>
   h('span', { class: 'group-title', 'data-group': g.id },
-    h('span', { 'aria-hidden': 'true' }, g.emoji),
+    icon(g.id, { patch }),
     bi(g.name));
 
 // "What is six times seven?" in front of grown-up things, in words, so a child who knows the

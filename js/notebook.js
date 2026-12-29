@@ -75,6 +75,7 @@ import { tabButton, fitLabels } from './notes-tabs.js';
 import { tapZones, heavyItems, timed } from './notes-debug.js';
 import { thunk } from './fx.js';
 import { groupTab, tileFace } from './components.js';
+import { icon } from './icons.js';
 import { exportPageImage, exportAll, importBackup, saveToFolder, folderSupported } from './notes-io.js';
 import { haptic, clamp } from './gesture.js';
 
@@ -1857,13 +1858,13 @@ export function notebook({ cardId = null, beside = false, lead = null, start = n
     const free = { kind: 'free' };
     const link = (attrs, onclick, name, ...meta) => h('button', { class: 'nb-toc__link', type: 'button', onclick, ...attrs },
       h('span', { class: 'nb-toc__name' }, name), h('span', { class: 'nb-toc__meta' }, meta));
-    const heading = (attrs, icon, name) => ({ head: true, el: h('h3', { class: 'nb-toc__heading', ...attrs }, h('span', { 'aria-hidden': 'true' }, icon), name) });
+    const heading = (attrs, iconName, name) => ({ head: true, el: h('h3', { class: 'nb-toc__heading', ...attrs }, icon(iconName), name) });
     return [
       ...toc.groups.flatMap(({ group, animals }) => [
-        heading({ 'data-group': group.id }, group.emoji, bi(group.name)),
+        heading({ 'data-group': group.id }, group.id, bi(group.name)),
         ...animals.map(a => ({ el: link({ 'data-card': a.cardId }, () => openPage({ kind: 'animal', id: a.cardId }, a.latest.pageId, 1), bi(a.card.name), pages(a.count), ' · ', shortDate(a.latest.editedAt ?? a.latest.createdAt)) })),
       ]),
-      heading({}, '📝', tx('notes.freePages')),
+      heading({}, 'notes', tx('notes.freePages')),
       ...toc.free.map(r => ({ el: link({ 'data-free': r.pageId }, () => openPage(free, r.pageId, 1), shortDate(r.createdAt), shortDate(r.editedAt ?? r.createdAt)) })),
       { el: h('button', { class: 'nb-toc__link nb-toc__new', type: 'button', onclick: () => newPage(free) }, h('span', { class: 'nb-toc__name' }, h('span', { 'aria-hidden': 'true' }, '＋ '), tx('notes.newFreePage'))) },
     ];

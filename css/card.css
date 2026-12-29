@@ -275,7 +275,12 @@
 .hbtn[data-slot="6"], .ff__section[data-slot="6"] { --head: var(--head-6); --head-ink: var(--head-6-ink); }
 .hbtn[data-slot="7"], .ff__section[data-slot="7"] { --head: var(--head-7); --head-ink: var(--head-7-ink); }
 .hbtn[data-slot="8"], .ff__section[data-slot="8"] { --head: var(--head-8); --head-ink: var(--head-8-ink); }
-.hbtn__icon { font-size: var(--heading-icon); line-height: 1.1; }
+/* A strip of paper across the tile. */
+.hbtn__icon {
+  display: grid; place-items: center; width: 100%; padding: var(--s-hair) 0; border-radius: var(--s-2);
+  background: var(--c-paper); font-size: var(--heading-icon); line-height: 1;
+}
+.hbtn__icon .icon, .stage-emoji .icon { width: 1em; height: 1em; vertical-align: 0; }
 .hbtn__label { min-width: 0; text-align: center; }
 .hbtn__label .bi { align-items: center; }
 /* Lit: pushed in, with a ring in the page's ink. */
@@ -306,7 +311,7 @@
 /* Food (js/food.js): one food at a time, its photo filling the stage (.stage-pic), or its emoji big on
    the paper when it has none. Its emoji row sits where the gallery's dots do, each a whole tap target
    on the screen (--food-pick, at least 48 px), the one showing lit like the lit dot.
-   .stage-emoji, the big emoji on the paper, is also a heading's placeholder (js/stage-views.js). */
+   .stage-emoji, the big picture on the paper, is also a heading's placeholder, its icon (js/stage-views.js). */
 .stage-emoji {
   position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-paper);
   font-size: var(--stage-emoji); line-height: 1;

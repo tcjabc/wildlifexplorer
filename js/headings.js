@@ -1,7 +1,7 @@
 // The heading grid on an open card: eight buttons, the same icon, colour and place on every card, so
 // children who can't read yet learn them. Every one is lit on every card: one with nothing of its own
-// shows its emoji big on the stage, so nothing ever moves or greys out. Topic cards have a set of their own, with 🌍 ❤️ 💡 in the
-// same places. Plain data in and out, so it can be tested without a page (tests/headings.test.mjs).
+// shows its icon big on the stage, so nothing ever moves or greys out. Topic cards have a set of their own, with where, heart
+// and bulb in the same places. Plain data in and out, so it can be tested without a page (tests/headings.test.mjs).
 //
 // Each heading names the stage views it would like, best first; the first this card can show is
 // used. To add one (a Stepper, say):
@@ -19,28 +19,28 @@ import { DRAWING_NAMES } from './topic-art.js';
 const filled = p => p && (p.en || p.zh);
 const shown = (p, preview) => filled(p) && (!p.todo || preview);
 
-// slot: the place in the grid, 1–8, and the colour (--head-<slot> in css/tokens.css).
+// icon: its name in js/icon-art.js. slot: the place in the grid, 1–8, and the colour (--head-<slot> in css/tokens.css).
 // text: the Fact File section read out and shown under the grid.
 export const SPECIES_HEADINGS = [
-  { id: 'habitat', slot: 1, icon: '🏠', label: 'ff.habitat', text: 'habitat', views: ['habitat', 'placeholder'] },
-  { id: 'food', slot: 2, icon: '🍃', label: 'ff.foodAndHunting', text: 'foodAndHunting', views: ['food', 'placeholder'] },
-  { id: 'babies', slot: 3, icon: '🥚', label: 'heading.babies', text: 'breeding', views: ['babies', 'placeholder'] },
-  { id: 'behaviour', slot: 4, icon: '🐾', label: 'ff.behaviour', text: 'behaviour', views: ['profile', 'behaviour', 'placeholder'] },
-  { id: 'size', slot: 5, icon: '📏', label: 'heading.size', views: ['compare', 'placeholder'] },
-  { id: 'where', slot: 6, icon: '🌍', label: 'card.where', views: ['map', 'placeholder'] },
-  { id: 'status', slot: 7, icon: '❤️', label: 'heading.status', text: 'conservation', views: ['status', 'seal', 'placeholder'] },
-  { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', text: 'didYouKnow', views: ['dyk', 'placeholder'] },
+  { id: 'habitat', slot: 1, icon: 'home', label: 'ff.habitat', text: 'habitat', views: ['habitat', 'placeholder'] },
+  { id: 'food', slot: 2, icon: 'food', label: 'ff.foodAndHunting', text: 'foodAndHunting', views: ['food', 'placeholder'] },
+  { id: 'babies', slot: 3, icon: 'babies', label: 'heading.babies', text: 'breeding', views: ['babies', 'placeholder'] },
+  { id: 'behaviour', slot: 4, icon: 'paw', label: 'ff.behaviour', text: 'behaviour', views: ['profile', 'behaviour', 'placeholder'] },
+  { id: 'size', slot: 5, icon: 'ruler', label: 'heading.size', views: ['compare', 'placeholder'] },
+  { id: 'where', slot: 6, icon: 'where', label: 'card.where', views: ['map', 'placeholder'] },
+  { id: 'status', slot: 7, icon: 'heart', label: 'heading.status', text: 'conservation', views: ['status', 'seal', 'placeholder'] },
+  { id: 'dyk', slot: 8, icon: 'bulb', label: 'ff.didYouKnow', text: 'didYouKnow', views: ['dyk', 'placeholder'] },
 ];
 
 export const TOPIC_HEADINGS = [
-  { id: 'what', slot: 1, icon: '❓', label: 'heading.what', views: ['drawing', 'picture', 'placeholder'] },
-  { id: 'how', slot: 2, icon: '⚙️', label: 'heading.how', views: ['drawing', 'picture', 'placeholder'] },
-  { id: 'who', slot: 3, icon: '👀', label: 'heading.who', views: ['related', 'picture', 'placeholder'] },
-  { id: 'when', slot: 4, icon: '🕒', label: 'heading.when', views: ['drawing', 'picture', 'placeholder'] },
-  { id: 'wow', slot: 5, icon: '⭐', label: 'heading.wow', views: ['drawing', 'picture', 'placeholder'] },
-  { id: 'where', slot: 6, icon: '🌍', label: 'card.where', views: ['map', 'placeholder'] },
-  { id: 'help', slot: 7, icon: '❤️', label: 'heading.help', views: ['drawing', 'picture', 'placeholder'] },
-  { id: 'dyk', slot: 8, icon: '💡', label: 'ff.didYouKnow', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'what', slot: 1, icon: 'question', label: 'heading.what', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'how', slot: 2, icon: 'gear', label: 'heading.how', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'who', slot: 3, icon: 'eye', label: 'heading.who', views: ['related', 'picture', 'placeholder'] },
+  { id: 'when', slot: 4, icon: 'clock', label: 'heading.when', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'wow', slot: 5, icon: 'star', label: 'heading.wow', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'where', slot: 6, icon: 'where', label: 'card.where', views: ['map', 'placeholder'] },
+  { id: 'help', slot: 7, icon: 'heart', label: 'heading.help', views: ['drawing', 'picture', 'placeholder'] },
+  { id: 'dyk', slot: 8, icon: 'bulb', label: 'ff.didYouKnow', views: ['drawing', 'picture', 'placeholder'] },
 ];
 
 export const TOPIC_GROUPS = new Set(['behavior', 'world-explorer', 'conservation', 'how-animals-work']);
@@ -65,7 +65,7 @@ export const hasMap = c => Boolean(c.map?.areas?.length || c.range || c.mapBound
 
 // Can this card show a view? ctx: { preview, lookalikes, related } (how many it has to show); the
 // heading that asks, for a view that depends on it (a drawing).
-// `placeholder` always can: the heading's own emoji, big on the paper, until the card has something
+// `placeholder` always can: the heading's own icon, big on the paper, until the card has something
 // of its own to show there (docs/stage-gaps.md). `gallery` and `photo` (the same) are the card's
 // pictures, when no heading is lit.
 export const VIEW_HAS = {

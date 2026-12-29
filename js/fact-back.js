@@ -7,6 +7,7 @@
 // grows. No speech.
 import { h, reducedMotion } from './dom.js';
 import { bi, tx, label } from './i18n.js';
+import { icon } from './icons.js';
 import { state, groupById } from './store.js';
 import { statusBadge, taiwanBadge } from './components.js';
 import { backSections, isTopic } from './headings.js';
@@ -57,7 +58,7 @@ function vitals(card) {
 export function factBack(card, { onMap } = {}) {
   const ctx = { preview: preview(), related: relatedOf(card).length };
   const sections = backSections(card, ctx).map(x => h('section', { class: 'ff__section', 'data-slot': x.slot, 'data-heading': x.id },
-    h('h3', { class: 'ff__head' }, h('span', { class: 'ff__mark', 'aria-hidden': 'true' }, x.icon), tx(x.label)),
+    h('h3', { class: 'ff__head' }, h('span', { class: 'ff__mark', 'aria-hidden': 'true' }, icon(x.icon, { patch: true })), tx(x.label)),
     extras(card, x),
     x.text.map(glossed)));
   const box = vitals(card);

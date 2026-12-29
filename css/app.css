@@ -211,9 +211,10 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 }
 .nav__item .bi { line-height: 1.15; }
 .nav__label { white-space: nowrap; }
-.nav__icon { font-size: var(--fs-lg); line-height: 1; transition: transform var(--t-med) var(--ease-bounce); }
-.nav__item.is-active { color: var(--c-primary-deep); background: var(--c-bg-deep); }
-.nav__item.is-active .nav__icon { transform: scale(1.15); }
+.nav__icon { padding: var(--s-hair) var(--s-2); font-size: var(--fs-lg); line-height: 1; transition: transform var(--t-med) var(--ease-bounce); }
+/* The lit tab: a brush mark behind its icon. */
+.nav__item.is-active { color: var(--c-primary-deep); }
+.nav__item.is-active .nav__icon { transform: scale(1.15); background: url("../assets/ink-mark.svg") center / 100% 100% no-repeat; }
 
 .main {
   position: relative;
@@ -287,7 +288,11 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
   opacity: 0.7; transform: translateY(8px); transition: transform var(--t-med) var(--ease-bounce), opacity var(--t-med);
 }
 .tab .bi { align-items: center; line-height: 1.15; }
-.tab__emoji { font-size: var(--fs-lg); line-height: 1; }
+/* The group's icon on a round piece of paper. */
+.tab__emoji {
+  display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+  background: var(--c-paper); font-size: var(--fs-lg); line-height: 1;
+}
 .tab__count { font-size: var(--fs-xs); opacity: 0.85; }
 .tab.is-active { opacity: 1; transform: none; box-shadow: var(--shadow-1); }
 
@@ -307,7 +312,6 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 }
 .binder__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
 .binder__title { font-size: var(--fs-xl); color: var(--c-ink); }
-.binder__title .group-title > span:first-child { font-size: 1.2em; }
 .binder__count { color: var(--c-ink-soft); font-weight: var(--fw-semi); }
 .binder__count .bi { flex-direction: row; gap: 0.6em; }
 .meter { height: var(--meter-h); border-radius: var(--r-pill); background: var(--c-bg-deep); overflow: hidden; }

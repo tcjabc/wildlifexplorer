@@ -27,6 +27,6 @@ test('factors from 2 to 9, and an answer that fits the pad', () => {
 });
 
 test('the grown-ups\' tab is the lock', () => {
-  assert.match(src('js/chrome.js'), /view: 'parents', icon: '🔒'/);
+  assert.match(src('js/chrome.js'), /view: 'parents', icon: 'lock'/);
   for (const file of ['js/chrome.js', 'js/views/parents.js', 'README.md', 'lang/en.json', 'lang/zh-TW.json']) assert.doesNotMatch(src(file), /⚙/, file);
 });

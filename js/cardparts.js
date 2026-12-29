@@ -3,6 +3,7 @@
 // optional: if the data is missing it is left out.
 import { h, safeUrl } from './dom.js';
 import { bi, tx, t, label } from './i18n.js';
+import { icon } from './icons.js';
 import { state, groupById, isVisible } from './store.js';
 import { picture, statusBadge, taiwanBadge, cardNo } from './components.js';
 import { worldMap } from './worldmap.js';
@@ -56,7 +57,7 @@ export const relatedOf = c => (c.related ?? []).map(r => (typeof r === 'string'
 export const comingSoonKey = c => (c.group === 'plants' ? 'ff.comingSoonPlant' : 'ff.comingSoon');
 
 export const groupChip = g => h('span', { class: 'chip chip--group', 'data-group': g.id },
-  h('span', { 'aria-hidden': 'true' }, g.emoji), bi(g.name));
+  icon(g.id, { patch: true }), bi(g.name));
 
 const smallTitle = key => h('h2', { class: 'cpage__label' }, tx(key));
 

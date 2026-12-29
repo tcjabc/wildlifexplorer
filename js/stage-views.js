@@ -18,6 +18,7 @@ import { comparePanel, partner } from './compare.js';
 import { PARTNERS, modesFor, startWith, whoOf } from './compare-data.js';
 import { lookalikePanel, lookalikesOf } from './lookalikes.js';
 import { hasMap } from './headings.js';
+import { icon } from './icons.js';
 import { coverBox, findOnBox, habitatOf, isFound } from './habitat.js';
 import { foodOf } from './food.js';
 import { babiesOf, behaviourOf, dykOf, stagePicture } from './stage-pictures.js';
@@ -70,12 +71,12 @@ function stagePhoto(pic, alt, cls, onCredit) {
   return { frame: h('div', { class: ['stage-pic', cls] }, img, credit), img };
 }
 
-// A heading with nothing of its own yet: its emoji, big on the paper (docs/stage-gaps.md).
+// A heading with nothing of its own yet: its icon, big on the paper (docs/stage-gaps.md).
 function placeholder(card, ctx, heading) {
   return {
     el: h('div', { class: 'stage-pic stage-placeholder' },
       h('div', { class: 'stage-emoji', role: 'img', 'aria-label': heading ? label(heading.label) : '' },
-        h('span', { 'aria-hidden': 'true' }, heading?.icon ?? '')))
+        heading && icon(heading.icon)))
   };
 }
 

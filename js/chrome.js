@@ -3,15 +3,16 @@ import { h, mount } from './dom.js';
 import { t, tx, label, getMode } from './i18n.js';
 import { state, watching } from './store.js';
 import { avatar } from './profiles.js';
+import { icon } from './icons.js';
 
 const NAV = [
-  { view: 'binder', icon: '📒', key: 'nav.binder' },
-  { view: 'packs', icon: '🎁', key: 'nav.packs', badge: true },
-  { view: 'globe', icon: '🌏', key: 'nav.globe' },
-  { view: 'notes', icon: '📓', key: 'nav.notes', device: true },
-  { view: 'quiz', icon: '🎯', key: 'nav.quiz', device: true },
-  { view: 'badges', icon: '🏅', key: 'nav.badges' },
-  { view: 'parents', icon: '🔒', key: 'parents.title' },
+  { view: 'binder', icon: 'binder', key: 'nav.binder' },
+  { view: 'packs', icon: 'packs', key: 'nav.packs', badge: true },
+  { view: 'globe', icon: 'globe', key: 'nav.globe' },
+  { view: 'notes', icon: 'notes', key: 'nav.notes', device: true },
+  { view: 'quiz', icon: 'quiz', key: 'nav.quiz', device: true },
+  { view: 'badges', icon: 'badges', key: 'nav.badges' },
+  { view: 'parents', icon: 'lock', key: 'parents.title' },
 ];
 // device: kept on each device only (Field Notes, quiz scores), so not on a grown-up's device.
 const MODES = [['en', 'lang.en', 'lang.enName'], ['zh', 'lang.zh', 'lang.zhName'], ['both', 'lang.bothFace', 'lang.both']];
@@ -52,11 +53,11 @@ export function renderHeader(el, active) {
         'aria-current': n.view === active ? 'page' : null,
         'aria-label': label(n.key),
       },
-      h('span', { class: 'nav__icon', 'aria-hidden': 'true' }, n.icon,
+      h('span', { class: 'nav__icon', 'aria-hidden': 'true' }, icon(n.icon),
         n.badge && h('span', { class: 'nav__badge', hidden: true })),
       h('span', { class: 'nav__label' }, tx(n.key))))),
     langButton(),
     // A grown-up's device, so it is clear why packs can't be opened here.
-    watching() && h('span', { class: 'watch-chip' }, h('span', { 'aria-hidden': 'true' }, '👀'), tx('watch.chip')),
+    watching() && h('span', { class: 'watch-chip' }, icon('eye'), tx('watch.chip')),
     profileButton(state.profile));
 }

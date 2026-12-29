@@ -10,6 +10,7 @@ import { getMode, tx } from './i18n.js';
 import { groupById } from './store.js';
 import { groupChip, headerStrip, preview, relatedOf } from './cardparts.js';
 import { headingsFor } from './headings.js';
+import { icon } from './icons.js';
 import { lookalikesOf } from './lookalikes.js';
 import { stageFor } from './stage-views.js';
 import { playNarration, stopCall } from './card-call.js';
@@ -48,7 +49,7 @@ export function openCard(card, { onCredit, onMap, onCall, onHeading, onePage, on
       select(again ? null : x.id);
       onHeading?.(x.id, { again });
     },
-  }, h('span', { class: 'hbtn__icon', 'aria-hidden': 'true' }, x.icon), h('span', { class: 'hbtn__label' }, tx(x.label))));
+  }, h('span', { class: 'hbtn__icon', 'aria-hidden': 'true' }, icon(x.icon)), h('span', { class: 'hbtn__label' }, tx(x.label))));
 
   const slot = h('div', { class: 'front__stage' }, stage.el);
   // One page, a heading lit: a tap on the stage goes back to the photo (side by side, the heading

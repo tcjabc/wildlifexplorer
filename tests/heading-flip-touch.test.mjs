@@ -203,7 +203,7 @@ run('portrait, topic cards: a heading with text turns over to it; one with none 
   // Migration's Where: a placeholder, nothing to read.
   await f.card('migration');
   await f.heading('where');
-  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '🌍');
+  assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji .icon')?.dataset.icon), 'where');
   await f.heading('where');
   await f.faces('back');
   assert.equal(await f.section(), null, 'no section to mark');

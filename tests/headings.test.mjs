@@ -26,8 +26,8 @@ test('both sets fill the grid: eight headings, one to a place', () => {
   }
 });
 
-test('🌍 ❤️ 💡 are in the same places in both sets', () => {
-  for (const icon of ['🌍', '❤️', '💡']) {
+test('where, heart and bulb are in the same places in both sets', () => {
+  for (const icon of ['where', 'heart', 'bulb']) {
     assert.equal(SPECIES_HEADINGS.find(x => x.icon === icon).slot, TOPIC_HEADINGS.find(x => x.icon === icon).slot, icon);
   }
 });

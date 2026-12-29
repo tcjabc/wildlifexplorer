@@ -311,7 +311,7 @@ const PHOTOS = [
 ];
 
 for (const [where, viewport] of [['phone portrait', PHONE], ['G Pad portrait', PORTRAIT], ['G Pad landscape', LANDSCAPE]]) {
-  test(`the 13 topic photos show, loaded, with their alt text and focus; the bear's Did You Know keeps 💡 (${where})`, { skip }, async () => {
+  test(`the 13 topic photos show, loaded, with their alt text and focus; the bear's Did You Know keeps its bulb (${where})`, { skip }, async () => {
     const f = await open(viewport);
     try {
       const cards = await f.page.evaluate(() => fetch('/data/animals.json').then(r => r.json()));
@@ -342,7 +342,7 @@ for (const [where, viewport] of [['phone portrait', PHONE], ['G Pad portrait', P
       await f.page.keyboard.press('Escape');
       await f.card('saving-the-formosan-black-bear');
       await f.tap('.hbtn[data-heading="dyk"]');
-      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji')?.textContent), '💡', 'the bear\'s Did You Know: still its placeholder');
+      assert.equal(await f.page.evaluate(() => document.querySelector('.stage .stage-emoji .icon')?.dataset.icon), 'bulb', 'the bear\'s Did You Know: still its placeholder');
       assert.deepEqual(f.errors, []);
     } finally { await f.browser.close(); }
   });
