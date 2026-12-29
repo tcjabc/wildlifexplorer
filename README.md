@@ -53,6 +53,7 @@ data/locations.json Globe spots for World Explorer places and Prehistoric fossil
 img/, img/thumbs/   card pictures (WebP, max 1200 px) and 480 px thumbnails
 img/silhouettes/    animal silhouettes (SVG) for size comparisons
 icons/              app icons (made by `npm run icons`)
+logos/              every version of the logo (SVG, also made by `npm run icons`); a library, not published
 assets/             world map (Natural Earth), the size comparison's figures (drawn people; car, cat,
                     cherry tree, sand, salt and hair traced from photos by scripts/make-figures.mjs)
 assets/layers/      Globe map layers (made by scripts/make-layers.mjs; see CREDITS.md)
