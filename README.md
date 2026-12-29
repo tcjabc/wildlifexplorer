@@ -212,8 +212,7 @@ Each card looks like this:
 ```
 
 - **facts**: three `{ en, zh }` pairs. Empty facts are simply not shown. Short sentences
-  read aloud best. For topic cards the facts appear under "About this topic 認識這個主題" on the
-  cover, and under the headings inside (`factHeadings`).
+  read aloud best. For topic cards the facts appear under the headings (`factHeadings`).
 - **factHeadings**: on a topic card, the heading each fact goes under, in order, for example
   `["what", "wow", "who"]`. Written by hand; the build never touches it. Without it: What, Wow, Did you
   know. See "Inside a card".

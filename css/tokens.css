@@ -336,7 +336,6 @@
   --card-fs: 15px;      /* body text on card pages */
   --card-fs-sm: 12px;
   --card-fs-title: 19px;
-  --card-fs-name: 30px;
   --zy-ratio: 0.36;     /* zhuyin size, as a share of the character beside it */
   --zy-gap: 0.04em;     /* between a character and its zhuyin column */
   --spot: 10px;         /* map location dot */
@@ -346,7 +345,7 @@
   --profile-detail-min-h: 72px;
   --related-pic: 56px;  /* pictures in Related Species */
   --gloss-pop-w: 260px; /* the glossary popover on a card page */
-  --map-slot: 28px;     /* corner of the front map kept free for its expand button */
+  --map-slot: 28px;     /* the small globe in the corner of a map that opens the globe */
   --tap-heading: 64px;  /* the smallest a heading button may be on the screen, whatever the card's scale */
   --heading-h: 88px;    /* a heading button, in card px */
   --heading-icon: 30px;

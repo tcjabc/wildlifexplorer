@@ -94,13 +94,6 @@
   font-size: var(--card-fs-title);
 }
 .cpage__heading .bi, .bi--inline { flex-direction: row; flex-wrap: wrap; column-gap: 0.4em; align-items: baseline; }
-/* Small section labels on the front (Key Features, Where in the World). */
-.cpage__label {
-  margin-bottom: var(--s-1);
-  color: var(--g-edge, var(--c-ink-soft)); font-size: var(--card-fs-sm); font-weight: var(--fw-bold);
-  text-transform: uppercase; letter-spacing: 0.04em;
-}
-.cpage__label .bi { flex-direction: row; flex-wrap: wrap; column-gap: 0.4em; }
 /* A page body with more than fits scrolls inside the card (viewer.js scrolls it by drag);
    the frame never grows. */
 .cpage__scroll {
@@ -114,8 +107,7 @@
 .cpage .badge .bi { flex-direction: row; }
 .cpage .badge__code { width: var(--callout-dot); height: var(--callout-dot); font-size: var(--card-fs-sm); }
 
-/* Cover */
-.cpage--cover { padding: 0; gap: 0; }
+/* The strip along the top of both faces */
 .cover__top {
   display: flex; align-items: center; justify-content: space-between;
   padding: var(--s-1) var(--s-3);
@@ -130,17 +122,6 @@
   background: var(--c-veil); color: var(--c-ink);
   font-size: var(--card-fs-sm); font-weight: var(--fw-bold); line-height: 1.5;
 }
-/* Order · Family · Genus species */
-.cover__tax {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-1);
-  padding: var(--s-hair) var(--s-3);
-  border-bottom: var(--bw-thin) solid var(--c-paper-line);
-  color: var(--c-ink-soft); font-size: var(--card-fs-sm);
-}
-.tax__item + .tax__item::before { content: "·"; margin-right: var(--s-1); }
-.tax__zh { margin-left: 0.3em; font-style: normal; }
-.cover__photo { position: relative; flex: 1 1 auto; min-height: 0; background: var(--c-bg-deep); }
-.cover__photo .pic { position: absolute; inset: 0; object-fit: cover; }
 .has-call { cursor: pointer; }
 .cover__credit {
   position: absolute; left: var(--s-2); bottom: var(--s-2);
@@ -148,18 +129,6 @@
   display: grid; place-items: center; padding: 0;
   background: var(--c-veil); font-size: var(--card-fs); cursor: pointer;
 }
-.cover__names { padding: var(--s-2) var(--s-3) 0; }
-.cover__name { font-size: var(--card-fs-name); line-height: 1.05; }
-.bi--cover > .t-zh { font-size: 0.8em !important; }
-.cover__bottom { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-2) var(--s-3) var(--s-3); }
-.cover__features { flex: 1; min-width: 0; }
-.cover__facts { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-1); font-size: var(--card-fs-sm); }
-.cover__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); width: calc(var(--card-w) * 0.36); }
-.cover__side .cpage__label { align-self: stretch; text-align: right; }
-.cover__side .cpage__label .bi { justify-content: flex-end; }
-.cover__map { position: relative; width: 100%; }
-/* The corner of the front map kept free for the small globe (cardparts.js mapButton). */
-.cover__map-slot { position: absolute; top: var(--s-hair); right: var(--s-hair); width: var(--map-slot); height: var(--map-slot); }
 /* A map that opens the globe: the whole map is the button. */
 .map-open {
   position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-sm);
@@ -171,8 +140,6 @@
   background: var(--c-veil); box-shadow: var(--shadow-1); font-size: var(--card-fs); line-height: 1;
 }
 .map-open:hover .map-open__icon { background: var(--c-surface); }
-.cover__badges { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); }
-.cover__badges:empty { display: none; } /* e.g. a plant with no IUCN status */
 
 /* Map: inline SVG (land from assets/world.svg), zoomed by its viewBox. */
 .map { position: relative; width: 100%; aspect-ratio: 360 / 142; overflow: hidden; border-radius: var(--r-sm); background: var(--c-map-sea); }

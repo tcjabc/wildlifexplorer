@@ -1,18 +1,15 @@
-// The parts of a Wildlife Explorer card. The cover is built at design size (--card-w × --card-h,
-// 4:5) and scaled as a whole; the open card (js/card-open.js) is made of the rest. Every section is
-// optional: if the data is missing it is left out.
+// The parts of a Wildlife Explorer card, which the open card (js/card-open.js) is made of. Every
+// section is optional: if the data is missing it is left out.
 import { h, safeUrl } from './dom.js';
 import { bi, tx, t, label } from './i18n.js';
 import { icon } from './icons.js';
 import { state, groupById, isVisible } from './store.js';
-import { picture, statusBadge, taiwanBadge, cardNo } from './components.js';
-import { worldMap } from './worldmap.js';
+import { picture, cardNo } from './components.js';
 import { opensGlobe } from './card-return.js';
 import { hasCall, hasMap } from './headings.js';
 import { habitatOf } from './habitat.js';
 import { foodPhotos } from './food.js';
 import { babiesOf, behaviourOf, dykOf, topicPictures } from './stage-pictures.js';
-import { nameBi } from './zhuyin.js';
 import { glossBi } from './glossary.js';
 import { lengthText, weightText, imperial } from './units.js';
 
@@ -59,8 +56,6 @@ export const comingSoonKey = c => (c.group === 'plants' ? 'ff.comingSoonPlant' :
 export const groupChip = g => h('span', { class: 'chip chip--group', 'data-group': g.id },
   icon(g.id, { patch: true }), bi(g.name));
 
-const smallTitle = key => h('h2', { class: 'cpage__label' }, tx(key));
-
 // Every text under a heading goes through here: glossary terms become buttons (js/glossary.js);
 // a paragraph still to check is marked for the grown-up who sees it.
 export const glossed = pair => h('p', { class: ['ff__text', pair.todo && 'is-todo'], 'data-glossary': '', title: pair.todo || null },
@@ -79,22 +74,9 @@ export function headerStrip(card, start) {
       h('span', { class: 'cover__no' }, cardNo(card.number))));
 }
 
-// Order · Family · Genus species (Chinese names beside them in Chinese modes).
-function taxStrip(card) {
-  const tax = card.taxonomy ?? {};
-  const part = (key, sci, zh) => h('span', { class: 'tax__item', title: label(key) },
-    h('i', { lang: 'la' }, sci), zh && h('span', { class: 't-zh tax__zh', lang: 'zh-Hant-TW' }, zh));
-  const items = [
-    tax.order?.sci && part('card.order', tax.order.sci, tax.order.zh),
-    tax.family?.sci && part('card.family', tax.family.sci, tax.family.zh),
-    card.scientificName && part('card.genusSpecies', card.scientificName),
-  ].filter(Boolean);
-  return items.length ? h('p', { class: 'cover__tax', 'aria-label': label('card.taxonomy') }, items) : null;
-}
-
 // A card's map, as a button that opens the globe at its range (onMap): the whole map is the
 // button, with a small globe in its top corner. Only for cards with a range file, and only
-// where the card is open in the viewer (not in a pack reveal). It is a plain button inside
+// where the card is open in the viewer. It is a plain button inside
 // the card, so the card's gestures still win a drag that starts on it (js/gesture.js lets the
 // click through only for a tap).
 export function mapButton(card, map, onMap, cls) {
@@ -110,34 +92,6 @@ export function callable(card, el, onCall) {
   el.classList.add('has-call');
   el.addEventListener('click', e => { if (!e.target.closest('button')) onCall(card); });
   return el;
-}
-
-export function coverPage(card, { onCredit, onMap, onCall } = {}) {
-  const g = groupById(card.group);
-  const facts = factsOf(card);
-  const img = card.photo ?? card.illustration;
-  const kind = card.photo ? 'photo' : 'illustration';
-  return h('div', { class: 'cpage cpage--cover', 'data-group': card.group },
-    headerStrip(card, groupChip(g)),
-    taxStrip(card),
-    callable(card, h('div', { class: 'cover__photo' },
-      picture(card, { kind: img ? kind : undefined }),
-      img && h('button', {
-        class: 'cover__credit', type: 'button', 'aria-label': label('card.credit'),
-        onclick: () => onCredit?.(kind),
-      }, icon(kind === 'photo' ? 'camera' : 'palette'))), onCall),
-    h('div', { class: 'cover__names' }, h('h1', { class: 'cover__name' }, nameBi(card.name, 'bi--cover'))),
-    h('div', { class: 'cover__bottom' },
-      facts.length > 0 && h('section', { class: 'cover__features' },
-        smallTitle(card.scientificName ? 'card.keyFeatures' : 'card.about'),
-        h('ol', { class: 'cover__facts' }, facts.slice(0, 3).map(f => h('li', null, bi(f))))),
-      h('section', { class: 'cover__side' },
-        smallTitle('card.where'),
-        // The corner slot holds the small globe when the map opens the globe.
-        mapButton(card, worldMap(card, { label: label('card.where') }), onMap, 'cover__map')
-          ?? h('div', { class: 'cover__map' }, worldMap(card, { label: label('card.where') }),
-            h('span', { class: 'cover__map-slot', 'aria-hidden': 'true' })),
-        h('div', { class: 'cover__badges' }, statusBadge(card.status), card.taiwan && taiwanBadge()))));
 }
 
 const range = r => (r.max == null || r.min === r.max ? `${r.min}` : `${r.min}–${r.max}`);

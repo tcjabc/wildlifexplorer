@@ -42,7 +42,7 @@ function where(card, onMap) {
     h('div', { class: 'ff__where-row' }, map, badges.length > 0 && h('div', { class: 'ff__badges' }, badges)));
 }
 
-// The Key Features (on the cover too) and the numbers, in one box.
+// The Key Features and the numbers, in one box.
 function vitals(card) {
   const facts = isTopic(card) ? [] : factsOf(card);
   const rows = statRows(card);
