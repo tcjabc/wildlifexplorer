@@ -1,6 +1,6 @@
 # 介面文字待確認 · App strings to check
 
-New Chinese text in the app's buttons and labels (`lang/zh-TW.json`), written in Traditional Chinese (Taiwan) but not yet checked by a native speaker. Please fix any wording directly in `lang/zh-TW.json` (same key); delete a row here once it is checked.
+New Chinese text in the app's buttons and labels (`lang/zh-TW.json`), written in Traditional Chinese (Taiwan) but not yet checked by a native speaker. Please fix any wording directly in `lang/zh-TW.json` (same key); delete a row here once it is checked. The explorers' names are changed in `data/post.json`.
 
 | Key | English | 中文 | Where it shows |
 |---|---|---|---|
@@ -57,5 +57,18 @@ New Chinese text in the app's buttons and labels (`lang/zh-TW.json`), written in
 | `current.antarcticCircumpolar` | Antarctic Circumpolar Current | 南極環流 | Globe, Ocean depth: the name shown when a current is tapped (or 西風漂流?) |
 | `current.northEquatorial` | North Equatorial Current | 北赤道洋流 | Globe, Ocean depth: the name shown when a current is tapped (or 北赤道暖流?) |
 | `current.southEquatorial` | South Equatorial Current | 南赤道洋流 | Globe, Ocean depth: the name shown when a current is tapped (or 南赤道暖流?) |
+| `post.title` | Post for you! | 你有一封信！ | Packs: the postcard step: the heading |
+| `post.clue` | We each sent you a find! Here’s a clue about the one from {name}: | 我們每個人都寄了一個新發現給你！{name}寄的線索是： | Packs: the postcard ({name}: the explorer whose card the clue is about) |
+| `post.lives` | It lives here | 住在這裡 | Packs: under the photo on the postcard |
+| `post.from` | From {name} | {name} 寄 | Packs: under a card's name in a pack |
+| `post.to` | To a WildFile explorer | 小小探險家 收 | Packs: the address on the envelope |
+| `post.air` | Air mail | 航空郵件 | Packs: the label on the envelope |
+| `post.open` | Open the envelope | 打開信封 | Packs: the button under the postcard |
+| `post.told` | The one on the postcard! | 明信片上說的就是這個！ | Packs: the tag on the card the postcard told about |
+| `explorers.juno` in `data/post.json` | Juno | 茱諾 | Packs: an explorer's name |
+| `explorers.wren` in `data/post.json` | Wren | 蕾恩 | Packs: an explorer's name |
+| `explorers.tully` in `data/post.json` | Captain Tully | 塔利船長 | Packs: an explorer's name |
+| `explorers.slate` in `data/post.json` | Dr. Slate | 史雷特博士 | Packs: an explorer's name |
+| `explorers.pip` in `data/post.json` | Pip | 皮皮 | Packs: an explorer's name |
 
 Month names in the Day & night clock (Nov, 11月) and the time (14:00) come from the browser (`Intl`), not from this file.
