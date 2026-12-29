@@ -137,7 +137,6 @@
   --c-callout: #ffc93c;
   --c-callout-ink: #3b2a00;
   --c-callout-soft: rgb(255 201 60 / 0.35);
-  --c-tear: #ffffff;
   --c-scrim-light: rgb(20 30 40 / 0.45);
 
   /* Locked-card silhouette */
@@ -226,6 +225,10 @@
   --sb-print: 6px;        /* the white edge of a photo print */
   --sb-tape-w: 68px;      --sb-tape-h: 25px;
   --sb-name-fs: 17px;     --sb-name-h: 54px;     --sb-name-h-both: 62px; /* room for two lines, and for both languages */
+
+  /* The explorers' post */
+  --post-envelope: #efdfbd;  --post-strip: #c0392b;     --post-strip-back: #e9b3a9;
+  --post-air: #2f6fb0;       --post-stamp: #cfe3d4;     --post-clue: #fff3c4;    --post-tape: rgb(246 213 124 / 0.85);
 
   /* IUCN Red List badge colours (the Red List's own palette) */
   --iucn-ex: #000000;  --iucn-ex-ink: #ff5a5a;
@@ -454,10 +457,13 @@
   --compare-h: 150px;   /* height of the size-comparison scene */
   --compare-look-h: 110px; /* … and of the lookalike scene, which also lists differences */
 
-  /* Foil packs */
+  /* Packs: post from the explorers (css/pack.css). Everything in an envelope or on a postcard is sized
+     in em from its own width, so it is the same drawing at every size. */
   --pack-w: min(72vw, 300px, calc(46 * var(--dvh)));
-  --pack-strip: 15%;    /* top strip you cut off, as a share of pack height */
-  --pack-w-sm: min(46vw, 210px, calc(32 * var(--dvh))); /* sealed packs waiting on the Packs page */
+  --pack-strip: 15%;    /* the strip you peel off, as a share of the envelope's height */
+  --pack-w-sm: min(46vw, 210px, calc(32 * var(--dvh))); /* sealed envelopes waiting on the Packs page */
+  --post-w: min(92vw, 560px, calc(52 * var(--dvh)));    /* the postcard, upright */
+  --post-w-wide: min(50vw, 540px, calc(76 * var(--dvh))); /* and beside the envelope */
   --summary-tile: 170px; /* cards in the after-the-pack summary */
 
   /* Zoom into a card: how much the binder grows behind it */

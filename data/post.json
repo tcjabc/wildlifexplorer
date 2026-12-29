@@ -1,0 +1,32 @@
+{
+  "note": "Packs as post (js/post.js), written by hand; the build never changes it. explorers: their names. senders: who sends each group (never the same explorer twice in a pack: tests/post.test.mjs). clues: for each pack, the card the postcard hints at (it comes out last) and which of its facts to print, counting from 1; a topic card also needs picture, one of its stage pictures. Choose a fact that doesn't name the card, and a picture that doesn't show it.",
+  "explorers": {
+    "juno": { "en": "Juno", "zh": "茱諾" },
+    "wren": { "en": "Wren", "zh": "蕾恩" },
+    "tully": { "en": "Captain Tully", "zh": "塔利船長" },
+    "slate": { "en": "Dr. Slate", "zh": "史雷特博士" },
+    "pip": { "en": "Pip", "zh": "皮皮" }
+  },
+  "senders": {
+    "mammals": "juno",
+    "birds": "wren",
+    "fish": "tully",
+    "behavior": "tully",
+    "world-explorer": "tully",
+    "reptiles": "slate",
+    "prehistoric": "slate",
+    "conservation": "slate",
+    "plants": "pip",
+    "invertebrates": "pip",
+    "microscopic": "pip",
+    "how-animals-work": "pip"
+  },
+  "clues": {
+    "s1-w01": { "card": "formosan-black-bear", "fact": 1 },
+    "s1-w02": { "card": "brown-spotted-pit-viper", "fact": 2 },
+    "s1-w03": { "card": "formosan-landlocked-salmon", "fact": 2 },
+    "s1-w04": { "card": "chinese-pangolin", "fact": 3 },
+    "s1-w05": { "card": "how-animals-fly", "fact": 5, "picture": "help" },
+    "s1-w06": { "card": "taiwan-serow", "fact": 1 }
+  }
+}

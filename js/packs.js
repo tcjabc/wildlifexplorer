@@ -6,6 +6,7 @@ import { tx, t, label, dateText } from './i18n.js';
 import { icon } from './icons.js';
 import { state, grantDue, unopenedPacks, markNotified, nextDrop, dropById, watching } from './store.js';
 import { openPacks, revealing } from './reveal.js';
+import { cardsOf, envelopeFront, envelopeStrip } from './post.js';
 
 let afterOpen = () => {};
 let sheet = null;
@@ -69,14 +70,10 @@ export function nextDropText() {
   return t('packs.next', { when: dateText(next.due, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) });
 }
 
-// A sealed pack, drawn the same as the one you cut open.
+// A sealed envelope, drawn the same as the one you open.
 export function packFace(record) {
   const drop = dropById(record.dropId);
-  const emojis = record.cardIds.map(id => state.groups.find(g => g.id === state.byId.get(id)?.group)?.emoji).join('');
-  return h('div', { class: 'pack pack--drop pack--still', 'aria-hidden': 'true' },
-    h('div', { class: 'pack__body' },
-      h('span', { class: 'pack__emojis' }, emojis),
-      h('span', { class: 'pack__brand' }, tx('app.title')),
-      drop && h('span', { class: 'pack__group' }, tx('pack.label', { series: drop.series, week: drop.week }))),
-    h('div', { class: 'pack__strip' }, h('span', { class: 'pack__cutline' })));
+  return h('div', { class: 'pack pack--still', 'aria-hidden': 'true' },
+    envelopeFront(cardsOf(record), drop && h('span', { class: 'pack__group' }, tx('pack.label', { series: drop.series, week: drop.week }))),
+    h('div', { class: 'pack__rip' }, envelopeStrip()));
 }

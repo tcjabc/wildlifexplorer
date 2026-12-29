@@ -411,7 +411,7 @@ html:not([data-zhuyin="on"]) .zyname__zy, html[data-zhuyin="on"] .zyname__plain 
 .facts-list dt { font-weight: var(--fw-bold); color: var(--c-ink-soft); }
 .facts-list dd { margin: 0; word-break: break-word; }
 
-/* Reveal (foil packs) styles live in pack.css; card viewer in card.css. */
+/* Reveal (the explorers' post) styles live in pack.css; card viewer in card.css. */
 
 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .confetti i {

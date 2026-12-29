@@ -93,8 +93,7 @@ test('only a card with a range, open in the viewer, gets a map that opens the gl
   assert.equal(opensGlobe({ range: 'data/ranges/x.json' }, onMap), true);
   assert.equal(opensGlobe({ mapBounds: { west: 0, east: 1, south: 0, north: 1 } }, onMap), false, 'no range data: no button');
   assert.equal(opensGlobe({ range: 'data/ranges/x.json' }, undefined), false, 'in a pack reveal: a plain map');
-  // Pack reveals build the cover without onMap; in the viewer the back's map opens the globe.
-  assert.match(src('js/reveal.js'), /coverPage\(card\)/);
+  // In the viewer the back's map opens the globe.
   assert.match(src('js/viewer.js'), /factBack\(card, \{ onMap \}\)/);
 });
 

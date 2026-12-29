@@ -11,6 +11,7 @@ export const state = {
   cards: [],
   groups: [],
   byId: new Map(),
+  post: null,       // who sends the packs, and their clues (data/post.json)
   drops: [],        // the weekly pack plan (data/drops.json), the same order for everyone
   seriesDrops: 29,
   profiles: [],     // explorers on this device, oldest first
@@ -65,9 +66,9 @@ export const onChange = (type, fn) => {
 const emit = type => bus.dispatchEvent(new Event(type));
 
 export async function init() {
-  const [cards, groups, plan, regions, badges, secrets, lookalikes, glossary] = await Promise.all(
+  const [cards, groups, plan, regions, badges, secrets, lookalikes, glossary, post] = await Promise.all(
     ['data/animals.json', 'data/groups.json', 'data/drops.json', 'data/regions.json', 'data/badges.json',
-      'data/secret-badges.json', 'data/lookalikes.json', 'data/glossary.json'].map(u => fetch(u).then(r => r.json())),
+      'data/secret-badges.json', 'data/lookalikes.json', 'data/glossary.json', 'data/post.json'].map(u => fetch(u).then(r => r.json())),
   );
   const known = new Set(groups.map(g => g.id));
   state.cards = cards.filter(c => known.has(c.group));
@@ -75,6 +76,7 @@ export async function init() {
   state.groups = groups;
   state.byId = new Map(state.cards.map(c => [c.id, c]));
   state.drops = plan.drops;
+  state.post = post;
   state.seriesDrops = plan.seriesDrops;
   state.regions = regions;
   state.badgeCfg = { regions, badges, secrets };

@@ -1,34 +1,29 @@
-// Opening a pack. Packs open oldest first, one at a time, and only when the child chooses.
-// 1. Swipe across the top strip to cut it: a tear line follows the finger. Cut far enough
-//    and the strip peels away; stop early and the tear closes up again. The pack's cards
-//    are collected at this moment.
-// 2. The first card slides up out of the pack with a shine.
-// 3. Flick the card up: it flies to its group tab in the binder, which bumps and counts up,
-//    and the next card rises. Repeat for every card in the pack.
-// 4. Any badges earned, then a summary of the pack's cards.
+// Opening a pack: post from the explorers (js/post.js). Packs open oldest first, one at a time, and
+// only when the child chooses.
+// 1. The postcard, with a clue about one of the cards. It is skipped when the pack has no clue.
+// 2. The envelope. Swipe across its strip, either way, and the strip peels off under the finger. Far
+//    enough and it comes away; stop early and it closes up again. The pack's cards are collected at
+//    this moment.
+// 3. The first card, a photo print, slides up out of the envelope with a shine.
+// 4. Flick the card up: it flies to its group tab in the binder, which bumps and counts up,
+//    and the next card rises. Repeat for every card in the pack; the clue's card comes last.
+// 5. Any badges earned, then a summary of the pack's cards.
 // Buttons ("Tap to open", "Next card") do the same for small children.
 import { h, mount, reducedMotion } from './dom.js';
 import { tx } from './i18n.js';
-import { state, openPack as claimPack, unopenedPacks, groupById, progress, dropById } from './store.js';
+import { state, openPack as claimPack, unopenedPacks, progress, dropById } from './store.js';
 import { celebrate } from './celebrate.js';
-import { coverPage } from './cardparts.js';
-import { cardTile } from './components.js';
+import { cardsOf, clueOf, envelopeFront, envelopeStrip, postcard, print } from './post.js';
 import { confetti, chimeReveal, chimeGood } from './fx.js';
 import { track, spring, tween, clamp, lerp, haptic } from './gesture.js';
 
-const SVG = 'http://www.w3.org/2000/svg';
-const svgEl = (tag, attrs = {}) => {
-  const el = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
-  return el;
-};
 const cssNum = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
 const wait = ms => new Promise(r => setTimeout(r, reducedMotion() ? 0 : ms));
 
 let running = false;
 
 function overlay() {
-  const scrim = h('div', { class: 'reveal__scrim' });
+  const scrim = h('div', { class: 'reveal__scrim reveal__scrim--desk' });
   const el = h('div', { class: 'reveal', role: 'dialog', 'aria-modal': 'true' }, scrim);
   document.body.append(el);
   requestAnimationFrame(() => el.classList.add('is-open'));
@@ -50,15 +45,6 @@ function scene(ui, ...children) {
   ui.el.querySelector('.reveal__scene')?.remove();
   ui.el.append(el);
   return el;
-}
-
-// A zig-zag line from x0 to x1 at height y, like torn foil.
-function tearPoints(x0, x1, y) {
-  const pts = [];
-  const dir = x1 >= x0 ? 1 : -1;
-  for (let x = x0, i = 0; dir * (x1 - x) > 0; x += 6 * dir, i++) pts.push(`${x.toFixed(1)},${(y + (i % 2 ? 2.5 : -2.5)).toFixed(1)}`);
-  pts.push(`${x1.toFixed(1)},${y}`);
-  return pts.join(' ');
 }
 
 // Where the card should fly: its group tab if it's on screen, otherwise the Binder button.
@@ -96,90 +82,104 @@ function seriesWeek(record) {
 // Returns 'next' (open the next pack), 'done', 'see' (a card was tapped) or 'gone' (the
 // pack had already been opened, e.g. in another tab).
 async function openOne(ui, record) {
-  const cards = record.cardIds.map(id => state.byId.get(id)).filter(Boolean);
-  const tearLine = svgEl('polyline', { class: 'pack__tear-line', points: '' });
-  const tear = svgEl('svg', { class: 'pack__tear', 'aria-hidden': 'true' });
-  tear.append(tearLine);
-  // The first card sits on top of the stack inside the pack.
-  const slots = cards.map(card => {
-    const inner = h('div', { class: 'pack__card-inner' }, coverPage(card));
-    return { card, inner, el: h('div', { class: 'pack__card' }, inner) };
-  });
-  const strip = h('div', { class: 'pack__strip' }, h('span', { class: 'pack__cutline' }), h('span', { class: 'pack__scissors', 'aria-hidden': 'true' }, '✂️'));
-  const body = h('div', { class: 'pack__body' },
-    h('span', { class: 'pack__emojis', 'aria-hidden': 'true' }, cards.map(c => groupById(c.group)?.emoji).join('')),
-    h('span', { class: 'pack__brand' }, tx('app.title')),
-    h('span', { class: 'pack__group' }, tx('pack.label', seriesWeek(record))));
-  const pack = h('div', { class: 'pack pack--drop' }, [...slots].reverse().map(s => s.el), body, strip, tear,
-    h('span', { class: 'pack__hand', 'aria-hidden': 'true' }, '👆'));
+  const clue = clueOf(record);
+  const cards = cardsOf(record);
+  // The first card sits on top of the stack inside the envelope.
+  const slots = cards.map(card => ({ card, el: h('div', { class: 'pack__card' }, print(card)) }));
+  const strip = envelopeStrip();
+  const curl = h('div', { class: 'pack__curl', hidden: true });
+  const rip = h('div', { class: 'pack__rip' }, strip, curl); // turned round for a swipe to the left
+  const pack = h('div', { class: 'pack' }, h('div', { class: 'pack__inside' }), [...slots].reverse().map(s => s.el),
+    envelopeFront(cards, h('span', { class: 'pack__group' }, tx('pack.label', seriesWeek(record)))), rip, h('span', { class: 'pack__hand', 'aria-hidden': 'true' }));
+  const letter = clue && postcard(record, clue);
+  const post = h('div', { class: ['post', letter && 'is-reading'] }, letter, h('div', { class: 'post__envelope' }, pack));
+  const title = h('p', { class: 'reveal__title' }, tx(letter ? 'post.title' : 'reveal.title'));
   const help = h('p', { class: 'reveal__help' }, tx('pack.cut'));
+  const openBtn = h('button', { class: 'btn btn--accent btn--big', type: 'button' }, tx('post.open'));
   const tapBtn = h('button', { class: 'btn btn--soft pack__tap', type: 'button' }, tx('reveal.tap'));
   const next = h('button', { class: 'btn btn--accent btn--big', type: 'button' }, tx('reveal.next'));
   const actions = h('div', { class: 'reveal__actions', hidden: true }, next);
   const counter = h('p', { class: 'reveal__more', hidden: true });
-  scene(ui, h('p', { class: 'reveal__title' }, tx('reveal.title')), pack, help, tapBtn, actions, counter);
+  scene(ui, title, post, help, openBtn, tapBtn, actions, counter);
   await laidOut(pack);
 
-  // Size the cards inside the pack. offsetWidth/Height ignore the drop-in animation's transform.
+  // Size the cards inside the envelope. offsetWidth/Height ignore the transforms around it.
   const W = pack.offsetWidth, H = pack.offsetHeight;
-  const stripY = H * (cssNum('--pack-strip') / 100);
-  const cardW = W * 0.86;
-  const cardScale = cardW / cssNum('--card-w');
-  const cardH = cssNum('--card-h') * cardScale;
-  const topNow = stripY * 0.6;
+  const stripH = H * (cssNum('--pack-strip') / 100);
+  const cardW = Math.round(W * 0.86), cardH = Math.round(cardW * 1.25);
+  const topNow = Math.round(stripH * 0.5);
   for (const s of slots) {
-    s.el.style.setProperty('width', `${cardW}px`);
-    s.el.style.setProperty('height', `${cardH}px`);
-    s.el.style.setProperty('left', `${(W - cardW) / 2}px`);
-    s.el.style.setProperty('top', `${topNow}px`);
-    s.inner.style.setProperty('zoom', String(cardScale)); // real size, so it stays sharp
+    for (const [k, v] of Object.entries({ width: cardW, height: cardH, left: (W - cardW) / 2, top: topNow })) s.el.style.setProperty(k, `${v}px`);
   }
-  tear.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
-  // ---- 1. cut the strip ----
+  // ---- 1. read the postcard ----
+  openBtn.hidden = !letter;
+  help.hidden = tapBtn.hidden = Boolean(letter);
+  if (letter) {
+    await new Promise(resolve => {
+      openBtn.addEventListener('click', resolve, { once: true });
+      post.addEventListener('click', resolve, { once: true }); // or a tap on either of them
+    });
+    openBtn.hidden = true;
+    help.hidden = tapBtn.hidden = false;
+    mount(title, tx('reveal.title'));
+    post.classList.remove('is-reading');
+  }
+
+  // ---- 2. peel the strip ----
   await new Promise(resolve => {
-    let x0 = 0, cut = 0, done = false, lastTick = 0, cancel = null;
-    const drawTear = x => tearLine.setAttribute('points', tearPoints(x0, x, stripY));
+    let dir = 1, torn = 0, done = false, closing = false, lastTick = 0, cancel = null;
+    const tab = strip.firstElementChild.offsetWidth;
+    // Peeled as far as x: from the left, or from the right with the strip turned round (dir -1).
+    const peel = x => {
+      torn = x;
+      const on = x > 1, len = Math.min(x, tab + x * 0.34);
+      curl.hidden = !on;
+      if (!on) { strip.style.removeProperty('clip-path'); return; }
+      strip.style.setProperty('clip-path', `inset(-4px ${-tab}px -4px ${x}px)`);
+      curl.style.setProperty('left', `${x - len}px`);
+      curl.style.setProperty('width', `${len}px`);
+      curl.style.setProperty('transform', `rotate(${Math.min(38, 12 + x * 0.12)}deg)`);
+    };
+    const begin = d => {
+      cancel?.(); // a finger takes over from the button's own swipe
+      dir = d;
+      if (dir < 0) rip.style.setProperty('transform', 'scaleX(-1)'); else rip.style.removeProperty('transform');
+      pack.classList.add('is-cutting');
+    };
     const finish = () => {
       if (done) return;
       done = true;
       cancel?.();
-      // Finish the tear to the far edge, then peel the strip away.
-      const end = x0 < W / 2 ? W : 0;
-      const from = x0 + cut * (end > x0 ? 1 : -1) * W;
-      tween({
-        from, to: end, duration: 160, onUpdate: drawTear,
-        onDone: () => { haptic(20); chimeReveal(); resolve(); },
-      });
+      tween({ from: torn, to: W, duration: 160, onUpdate: peel, onDone: () => { haptic(20); chimeReveal(); resolve(); } });
+    };
+    // Not far enough: the strip closes up again.
+    const closeUp = () => {
+      if (done) return;
+      closing = true;
+      cancel = tween({ from: torn, to: 0, duration: 260, onUpdate: peel, onDone: () => { closing = false; pack.classList.remove('is-cutting'); } });
     };
     track(pack, {
-      start: ({ y }) => !done && y - pack.getBoundingClientRect().top < stripY * 2.4,
-      lock: ({ axis, x }) => {
+      start: ({ y }) => !done && !closing && !post.classList.contains('is-reading') && y - pack.getBoundingClientRect().top < stripH * 2.4,
+      lock: ({ axis, dx }) => {
         if (axis !== 'x') return false;
-        cancel?.();
-        x0 = clamp(x - pack.getBoundingClientRect().left, 0, W);
-        pack.classList.add('is-cutting');
+        lastTick = 0;
+        begin(dx < 0 ? -1 : 1);
         return true;
       },
       move: ({ dx }) => {
-        cut = clamp(Math.abs(dx) / W);
-        drawTear(clamp(x0 + dx, 0, W));
-        if (cut - lastTick > 0.15) { lastTick = cut; haptic(5); }
-        if (cut > 0.7) finish();
-      },
-      end: () => {
         if (done) return;
-        // Not far enough: the tear zips back closed.
-        const cur = clamp(x0 + (x0 < W / 2 ? 1 : -1) * cut * W, 0, W);
-        lastTick = 0;
-        cancel = tween({ from: cur, to: x0, duration: 260, onUpdate: drawTear, onDone: () => { tearLine.setAttribute('points', ''); pack.classList.remove('is-cutting'); } });
+        peel(clamp(dx * dir, 0, W));
+        if (torn / W - lastTick > 0.15) { lastTick = torn / W; haptic(5); }
+        if (torn > W * 0.7) finish();
       },
+      end: closeUp,
+      cancel: closeUp, // the browser took the finger over
     });
     tapBtn.addEventListener('click', () => {
-      if (done) return;
-      x0 = 0;
-      pack.classList.add('is-cutting');
-      cancel = tween({ from: 0, to: W * 0.75, duration: 650, ease: t => t, onUpdate: x => { cut = x / W; drawTear(x); }, onDone: finish });
+      if (done || closing || torn) return;
+      begin(1);
+      cancel = tween({ from: 0, to: W * 0.75, duration: 650, ease: t => t, onUpdate: peel, onDone: finish });
     });
   });
 
@@ -187,21 +187,20 @@ async function openOne(ui, record) {
   const badges = await claimPack(record.id);
   if (!badges) return 'gone';
 
-  // ---- 2. peel the strip ----
+  // ---- 3. the strip flies off ----
   tapBtn.hidden = true;
   help.hidden = true;
   pack.classList.add('is-cut');
+  strip.hidden = true;
   if (!reducedMotion()) {
-    strip.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(-25%, -160%) rotate(-16deg)', opacity: 0 }],
-      { duration: 520, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' });
-    tear.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+    curl.animate([{ opacity: 1 }, { transform: 'translate(25%, -260%) rotate(78deg)', opacity: 0 }],
+      { duration: 460, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' });
   } else {
-    strip.hidden = true;
-    tear.style.setProperty('display', 'none');
+    curl.hidden = true;
   }
   await wait(220);
 
-  // ---- 3. one card at a time: rise, then flick into the binder ----
+  // ---- 4. one card at a time: rise, then flick into the binder ----
   const centered = (H - cardH) / 2 - topNow;
   for (const [i, { card, el }] of slots.entries()) {
     const last = i === slots.length - 1;
@@ -216,6 +215,7 @@ async function openOne(ui, record) {
     await new Promise(r => spring({ from: 0, to: -H * 0.55, stiffness: 120, damping: 16, onUpdate: y => { pose.y = y; place(); }, onDone: r }));
     el.classList.add('is-out', 'is-shining');
     if (last) pack.classList.add('is-empty');
+    if (clue?.card === card) el.querySelector('.print__photo').append(h('span', { class: 'print__told' }, tx('post.told')));
     // …then come forward, centred (the empty pack drops away under the last one).
     await new Promise(r => tween({ from: 0, to: 1, duration: 420, onUpdate: u => { pose.y = lerp(-H * 0.55, centered, u); place(); }, onDone: r }));
     // Settle: move the resting position into top (a whole pixel) and drop the transform.
@@ -287,7 +287,7 @@ async function openOne(ui, record) {
     });
   }
 
-  // ---- 4. badges, then the summary ----
+  // ---- 5. badges, then the summary ----
   await celebrate(badges, ui);
   return summary(ui, cards);
 }
@@ -299,7 +299,7 @@ function summary(ui, cards) {
   return new Promise(resolve => {
     const done = h('button', { class: ['btn btn--big', left ? 'btn--soft' : 'btn--accent'], type: 'button', onclick: () => resolve('done') }, tx('pack.done'));
     const more = left > 0 && h('button', { class: 'btn btn--accent btn--big', type: 'button', onclick: () => resolve('next') }, tx('pack.openNext', { n: left }));
-    const tiles = cards.map(cardTile);
+    const tiles = cards.map(card => print(card, { link: true }));
     tiles.forEach(t => t.addEventListener('click', () => resolve('see')));
     scene(ui,
       h('p', { class: 'reveal__title' }, tx('pack.summary', { n: cards.length })),

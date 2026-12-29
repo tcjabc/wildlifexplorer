@@ -2,6 +2,7 @@
 import { mount } from './dom.js';
 import { tx } from './i18n.js';
 import { state, thumbOf } from './store.js';
+import { stagePicture } from './stage-pictures.js';
 
 let status = 'working'; // 'working' | 'ready' | 'unsupported'
 const listeners = new Set();
@@ -18,12 +19,14 @@ function setStatus(s) {
 }
 
 function imageUrls() {
+  // The photos taped to the postcards (js/post.js).
+  const post = Object.values(state.post.clues).map(c => stagePicture(state.byId.get(c.card)?.stage?.[c.picture ?? 'habitat'])).filter(Boolean).map(p => thumbOf(p.file));
   // Cards, and the standalone lookalikes shown beside them.
-  return [...state.cards, ...Object.values(state.lookalikes.entries ?? {})].flatMap(c => [
+  return [...post, ...[...state.cards, ...Object.values(state.lookalikes.entries ?? {})].flatMap(c => [
     ...['photo', 'illustration'].map(k => c[k]?.file).filter(Boolean).flatMap(f => [f, thumbOf(f)]),
     ...(c.silhouette?.file ? [c.silhouette.file] : []),
     ...(c.range ? [c.range] : []),
-  ]);
+  ])];
 }
 
 export async function registerOffline() {

@@ -38,7 +38,7 @@ index.html, manifest.webmanifest, sw.js   the app shell and service worker
 css/tokens.css      all colours, sizes and fonts (change the look here)
 css/app.css         components, built only from tokens
 css/card.css        the card viewer and the card pages
-css/pack.css        foil packs for new cards
+css/pack.css        new cards as post from the explorers: postcard, envelope, prints
 js/                 app code (app.js is the entry point, views/ has one file per screen)
 lang/en.json        every UI string in English
 lang/zh-TW.json     the same keys in Traditional Chinese
@@ -289,7 +289,8 @@ the **back**, the Fact File, for readers and grown-ups. Pages are laid out at de
 - **One page** where there isn't (portrait, a phone, beside the expanded notebook): the card turns over
   between front and back (swipe up or down, or 🔄), with the lit heading's section in view.
 - The lit heading tapped again goes back to the gallery, in both.
-- Pack reveals still show the old cover (`coverPage` in `js/cardparts.js`).
+- Packs show each card as a photo print instead (`print` in `js/post.js`). Who sends which group, and each
+  pack's clue, are in `data/post.json`.
 
 Every card has the same grid (`js/headings.js`, tested on every card in `tests/headings.test.mjs`):
 
