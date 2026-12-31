@@ -8,7 +8,7 @@
 - Master card list: `data/card-list.csv` (12 groups, defined in `data/groups.json`). Generated data: `data/animals.json`. Images: `/img` (thumbnails in `/img/thumbs`).
 - Build: `npm run build` (see README). Local preview: `npm run serve` → http://localhost:8080.
 - Design: all colours, sizes and fonts live in `css/tokens.css`; components in `css/app.css` use tokens only.
-- Icons come from `js/icons.js`; new ones are shapes in `scripts/ui-icons.config.mjs` (then `npm run ui-icons`). Emoji only for profile pictures and content.
+- Icons come from `js/icons.js`; new ones are shapes in `scripts/ui-icons.config.mjs` (then `npm run ui-icons`). Emoji only for content. The ones explorers can choose as their profile picture are listed in `js/avatars.js`.
 
 ## GIT
 - The remote is already set up (HTTPS, `https://tcjabc@github.com/tcjabc/wildlifexplorer.git`, signed in through Git Credential Manager, personal account `tcjabc`). Never change the remote, git config, credentials or SSH settings.
@@ -64,6 +64,7 @@
 - Pulled rows are merged by `js/cloud/merge.js` with the same rules as the merge triggers in `supabase/migrations/`; the fake server in `tests/fixtures/server.mjs` copies them too. Change all three together.
 - Settings conflicts are decided by device clocks (`client_updated_at`), so a device with a badly wrong clock can win. Accepted for now.
 - The Welcome details (age, height, weight, home country) have their own clock, `details_at` (migration 6). A device that never had them sends no time, so it can't clear them. The migration goes live before the app: an app that sends these columns to a server without them has every profile refused.
+- The chosen picture (`avatar_icon`, migration 7) goes with the settings. Only its name's shape is checked, so new icons need no migration. A record without the field (from before it) leaves the column out, so it can't clear a picture; `null` means the letter. This migration goes live before the app too.
 - Invites (migration 5): clients reach `family_invites` and memberships only through the `security definer` functions there, each checking the caller's role (owner: invite, cancel, remove a parent; parent: leave). Keep it that way: no table grants to `anon` or `authenticated`. Every grown-up is in exactly one family (`unique (user_id)`).
 - New accounts only for invited emails: the Before User Created auth hook `public.hook_before_user_created` (enabled in the dashboard, not by a migration). It runs as `supabase_auth_admin`, which may read only `family_invites.email` and `expires_at`. Sign-ups must stay on for it to work; turn the hook on first and off last.
 - Re-run the RLS check after every migration: `npx supabase db query --remote -f supabase/tests/rls_check.sql`. CLI 3 targets a local stack by default; always pass `--remote`.

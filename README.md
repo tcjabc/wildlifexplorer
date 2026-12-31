@@ -729,7 +729,8 @@ in *Preview* ignore it. To move it, change the date and release.
   the end. Completing every card in a group earns that group's badge.
 
 **For grown-ups**: the 🔒 tab (answer the multiplication, written in words, on its number pad; the system keyboard never opens). Adding an explorer on the
-picker asks it too; switching explorers from the avatar does not. Settings are per profile: pack day and
+picker asks it too; switching explorers from the avatar does not, and neither does the pencil on each explorer's picture there:
+it opens "Choose your picture" (their letter, or an ink icon from the list in `js/avatars.js`) and can change nothing else. Settings are per profile: pack day and
 time, metric/imperial, °C/°F, Chinese names on cards, reading speed, *Preview* (shows every card without counting them as collected,
 handy for checking your facts, and lets packs arrive as soon as their cards are built, so you can
 try pack opening before the facts are done; use *Start over* afterwards), edit, *Start over from Series 1, Week 1*, and delete.
@@ -1030,7 +1031,7 @@ Work in progress. Signing in is optional and only for parents: the family accoun
 profiles, and kids never have accounts. The device keeps working offline and stays the source of
 truth; it syncs with Supabase when online.
 
-- **Synced:** profile nickname, language, avatar colour, zhuyin, read-aloud speed, units, pack day
+- **Synced:** profile nickname, language, avatar colour and chosen picture, zhuyin, read-aloud speed, units, pack day
   and time, age, height, weight, home country, packs (and whether they're opened), collected cards
   and badges. Every grown-up in the family can see them.
 - **Never leaves the device:** quiz scores and Field Notes.
