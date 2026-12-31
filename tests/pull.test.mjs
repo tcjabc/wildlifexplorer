@@ -161,11 +161,52 @@ test('details from before they were synced go up when everything is pulled again
   assert.deepEqual(await A.db.all('outbox'), []);
 });
 
+test('a chosen picture reaches the other device, and so does going back to the letter', async () => {
+  const mia = await A.db.get('profiles', MIA);
+  await A.db.put('profiles', { ...mia, avatarIcon: 'face-juno', settingsAt: later(2) });
+  await A.sync.run();
+  await B.sync.run();
+  const b = await B.db.get('profiles', MIA);
+  assert.equal(b.avatarIcon, 'face-juno');
+  await B.db.put('profiles', { ...b, avatarIcon: null, settingsAt: later(3) });
+  await B.sync.run();
+  await A.sync.run();
+  assert.equal((await A.db.get('profiles', MIA)).avatarIcon, null);
+  assert.deepEqual([await A.db.all('outbox'), await B.db.all('outbox')], [[], []]);
+});
+
+test('a device still on v93 doesn\'t clear a chosen picture, nor does one just updated from it', async () => {
+  const leo = await A.db.get('profiles', LEO);
+  await A.db.put('profiles', { ...leo, avatarIcon: 'fish', settingsAt: later(2) });
+  await A.sync.run();
+  // v93 changes a setting: newer settings, and no avatar_icon column in what it sends.
+  const { avatar_icon, updated_at, ...row } = server.rows.profiles.get(LEO);
+  server.upsert('profiles', [{ ...row, rate: 'slow', client_updated_at: later(3) }]);
+  assert.deepEqual([server.rows.profiles.get(LEO).rate, server.rows.profiles.get(LEO).avatar_icon], ['slow', 'fish']);
+  await A.sync.run();
+  const a = await A.db.get('profiles', LEO);
+  assert.deepEqual([a.rate, a.avatarIcon], ['slow', 'fish']);
+
+  // B's record as v93 left it, with a setting changed before its first run on this version, and
+  // sent together with an explorer whose picture is known.
+  const { avatarIcon, ...old } = await B.db.get('profiles', LEO);
+  await B.db.put('profiles', { ...old, rate: 'normal', settingsAt: later(4) });
+  await B.db.put('profiles', { ...(await B.db.get('profiles', MIA)), avatarIcon: 'paw', settingsAt: later(4) });
+  await B.db.setMeta('syncPull', { ...(await B.db.getMeta('syncPull')), version: 2 });
+  await B.sync.run();
+  assert.deepEqual([server.rows.profiles.get(LEO).rate, server.rows.profiles.get(LEO).avatar_icon], ['normal', 'fish']);
+  assert.equal(server.rows.profiles.get(MIA).avatar_icon, 'paw');
+  assert.equal((await B.db.get('profiles', LEO)).avatarIcon, 'fish');
+  assert.deepEqual(await B.db.all('outbox'), []);
+  await A.sync.run();
+  assert.equal((await A.db.get('profiles', LEO)).avatarIcon, 'fish');
+});
+
 test('settings changed on both devices: the later change wins on both', async () => {
   const a = await A.db.get('profiles', LEO);
   const b = await B.db.get('profiles', LEO);
-  await A.db.put('profiles', { ...a, name: 'Leo A', settingsAt: later(2) });
-  await B.db.put('profiles', { ...b, name: 'Leo B', avatar: 7, settingsAt: later(3) });
+  await A.db.put('profiles', { ...a, name: 'Leo A', settingsAt: later(5) });
+  await B.db.put('profiles', { ...b, name: 'Leo B', avatar: 7, settingsAt: later(6) });
   await A.sync.run(); // A goes first, B's change is newer
   await B.sync.run();
   await A.sync.run();

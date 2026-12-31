@@ -13,6 +13,7 @@ import { createServer, FAMILY, keyOf } from './fixtures/server.mjs';
 import { buildV3, ADA, BEN, CAT, DAN } from './fixtures/v3.mjs';
 
 // Exactly the columns each table has (supabase/migrations): nothing else may be sent.
+// These records are from before avatar_icon, so it is left out (toRow).
 const COLUMNS = {
   profiles: ['id', 'family_id', 'name', 'lang', 'avatar', 'zhuyin', 'rate', 'length_unit', 'temp_unit', 'drop_day',
     'drop_time', 'timeline_epoch', 'timeline_start_at', 'client_updated_at', 'created_at', 'deleted_at',
@@ -284,6 +285,10 @@ test('toRow: settingsAt decides the settings\' time, the Welcome details are sen
   assert.deepEqual(Object.keys(row).sort(), [...COLUMNS.profiles].sort());
   assert.deepEqual([row.age, row.age_as_of, row.height_cm, row.weight_kg, row.home_country, row.details_at],
     [7, p.ageAsOf, 120.5, 22, 'TW', p.detailsAt]);
+  // The chosen picture: null (the letter) is sent, and a record without the field leaves the column out.
+  assert.equal(toRow('profiles', { ...p, avatarIcon: 'paw' }, FAMILY).avatar_icon, 'paw');
+  assert.equal(toRow('profiles', { ...p, avatarIcon: null }, FAMILY).avatar_icon, null);
+  assert.throws(() => toRow('profiles', { ...p, avatarIcon: 'Paw 1' }, FAMILY), Invalid);
   // From before details were synced: the last write stands in. With none at all, no time.
   assert.equal(toRow('profiles', { ...p, detailsAt: undefined }, FAMILY).details_at, p.updatedAt);
   const none = toRow('profiles', { ...p, age: null, ageAsOf: null, heightCm: null, weightKg: null, homeCountry: null, detailsAt: undefined }, FAMILY);

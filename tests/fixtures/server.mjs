@@ -21,7 +21,7 @@ const pg = micro => {
 };
 const least = (a, b) => (a == null ? b : b == null ? a : us(b) < us(a) ? b : a);
 
-const SETTINGS = ['name', 'lang', 'avatar', 'zhuyin', 'rate', 'length_unit', 'temp_unit', 'drop_day', 'drop_time', 'client_updated_at'];
+const SETTINGS = ['name', 'lang', 'avatar', 'avatar_icon', 'zhuyin', 'rate', 'length_unit', 'temp_unit', 'drop_day', 'drop_time', 'client_updated_at'];
 const DETAILS = ['age', 'age_as_of', 'height_cm', 'weight_kg', 'home_country', 'details_at'];
 // The triggers' rules (merge_profile, merge_pack, merge_collection, merge_badge).
 const MERGE = {
@@ -70,7 +70,8 @@ export function createServer() {
   server.upsert = (table, rows) => {
     const at = now();
     for (const r of rows) {
-      const row = { ...r };
+      // Only the columns sent are set, as in the database: the others keep what they had.
+      const row = { ...server.rows[table].get(keyOf(table, r)), ...r };
       for (const k of TIMES) if (row[k] != null) row[k] = pg(us(row[k]));
       const old = server.rows[table].get(keyOf(table, row));
       if (old) {
@@ -111,6 +112,8 @@ export function createServer() {
     const body = JSON.parse(init.body);
     server.calls.push({ table, method: init.method, search: u.search, prefer: init.headers?.Prefer, body });
     if (server.during) { const fn = server.during; server.during = null; await fn(); }
+    // PostgREST refuses a batch whose rows don't all have the same columns.
+    if (new Set(body.map(r => Object.keys(r).sort().join())).size > 1) return reply(400, { code: 'PGRST102', message: 'All object keys must match' });
     if (body.some(r => server.refuse(table, r))) return reply(409, { code: '23505', message: 'duplicate key' });
     server.upsert(table, body);
     return reply(201);

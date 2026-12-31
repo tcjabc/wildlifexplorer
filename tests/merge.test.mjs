@@ -17,7 +17,7 @@ const served = row => ({
 
 const profile = (over = {}) => ({
   id: PID, name: 'Ada', lang: 'both', age: 7, ageAsOf: '2026-01-01T00:00:00.000Z', heightCm: 120, weightKg: 22, homeCountry: 'TW',
-  avatar: 3, zhuyin: true, rate: 'normal', notesInput: 'pen', notesPenSeen: true,
+  avatar: 3, avatarIcon: 'paw', zhuyin: true, rate: 'normal', notesInput: 'pen', notesPenSeen: true,
   parent: { dropDay: 6, dropTime: '09:00', length: 'metric', temp: 'C', preview: true },
   timeline: { epoch: 1, startAt: '2026-09-01T09:00:00.000Z' }, settingsAt: '2026-10-01T00:00:00.000Z',
   detailsAt: '2026-10-01T00:00:00.000Z',
@@ -29,7 +29,7 @@ test('a new explorer from the server: its synced fields, and device-only ones em
   const { record, ahead } = mergeProfile(undefined, profileRow(), NOW);
   assert.equal(ahead, false);
   assert.deepEqual(record, {
-    id: PID, name: 'Ada', lang: 'both', avatar: 3, zhuyin: true, rate: 'normal',
+    id: PID, name: 'Ada', lang: 'both', avatar: 3, avatarIcon: 'paw', zhuyin: true, rate: 'normal',
     age: 7, ageAsOf: '2026-01-01T00:00:00.000Z', heightCm: 120, weightKg: 22, homeCountry: 'TW', detailsAt: '2026-10-01T00:00:00.000Z',
     parent: { dropDay: 6, dropTime: '09:00', length: 'metric', temp: 'C', preview: false },
     timeline: { epoch: 1, startAt: '2026-09-01T09:00:00.000Z' }, settingsAt: '2026-10-01T00:00:00.000Z',
@@ -45,6 +45,24 @@ test('an explorer deleted before this device ever had it is not kept', () => {
 
 test('what the server has already: nothing changes', () => {
   assert.equal(mergeProfile(profile(), profileRow(), NOW), null);
+});
+
+test('the chosen picture goes with the settings: newer wins, and the letter (null) is a choice too', () => {
+  const newer = '2026-10-05T00:00:00+00:00', older = '2026-09-05T00:00:00+00:00';
+  assert.equal(mergeProfile(profile(), profileRow({ avatar_icon: 'fish', client_updated_at: newer }), NOW).record.avatarIcon, 'fish');
+  assert.equal(mergeProfile(profile(), profileRow({ avatar_icon: null, client_updated_at: newer }), NOW).record.avatarIcon, null);
+  const mine = mergeProfile(profile(), profileRow({ avatar_icon: 'fish', client_updated_at: older }), NOW);
+  assert.equal(mine, null, 'nothing to change here: it is in the outbox already');
+  assert.equal(mergeProfile(profile({ avatarIcon: null }), profileRow({ avatar_icon: 'fish', client_updated_at: older }), NOW), null);
+  // A name only a newer app knows is kept; one of the wrong shape is refused.
+  assert.equal(mergeProfile(profile(), profileRow({ avatar_icon: 'narwhal-two', client_updated_at: newer }), NOW).record.avatarIcon, 'narwhal-two');
+  assert.throws(() => mergeProfile(profile(), profileRow({ avatar_icon: 'No!' }), NOW), Invalid);
+});
+
+test('a record from before pictures takes the server\'s, even when its own settings are newer', () => {
+  const { avatarIcon, ...old } = profile({ name: 'Ada L', settingsAt: '2026-10-09T00:00:00.000Z' });
+  const { record, ahead } = mergeProfile(old, profileRow({ avatar_icon: 'fish' }), NOW);
+  assert.deepEqual([record.name, record.avatarIcon, ahead], ['Ada L', 'fish', true]);
 });
 
 test('newer settings from the server win, all of them, and device-only fields stay', () => {

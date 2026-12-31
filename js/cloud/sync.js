@@ -33,7 +33,7 @@
 // meta 'syncPull': { version, familyId, at: { table: updated_at of the last row pulled } }.
 import * as defaultDb from '../db.js';
 import { auth as defaultAuth, AuthError } from './auth.js';
-import { CARD, DROP, BADGE, HHMM, iso, isoOrNull, epochOk, detailsOk, detailsTime, Invalid, check, MERGE } from './merge.js';
+import { CARD, DROP, BADGE, HHMM, AVATAR_ICON, iso, isoOrNull, epochOk, detailsOk, detailsTime, Invalid, check, MERGE } from './merge.js';
 
 export { Invalid };
 
@@ -52,7 +52,8 @@ const PULL_EVERY_MS = 5 * 60e3;
 const SHOWN_GAP_MS = 5e3; // shown or focused again within this: no new run
 // Bump to pull everything again (when what is pulled, or how it is merged, changes).
 // Version 2 brought the Welcome details: pulling again also sends up any the server hasn't got.
-const PULL_VERSION = 2;
+// Version 3 brought the explorers' pictures (avatar_icon), which older apps didn't pull.
+const PULL_VERSION = 3;
 
 // Each table's primary key, for the upsert. In this order: progress needs its profile there.
 const TABLES = {
@@ -64,7 +65,7 @@ const TABLES = {
 const ORDER = Object.keys(TABLES);
 // What is pulled: the columns merge.js reads, and the cursor.
 const PULLED = {
-  profiles: 'id,name,lang,avatar,zhuyin,rate,length_unit,temp_unit,drop_day,drop_time,timeline_epoch,timeline_start_at,client_updated_at,created_at,deleted_at,age,age_as_of,height_cm,weight_kg,home_country,details_at',
+  profiles: 'id,name,lang,avatar,avatar_icon,zhuyin,rate,length_unit,temp_unit,drop_day,drop_time,timeline_epoch,timeline_start_at,client_updated_at,created_at,deleted_at,age,age_as_of,height_cm,weight_kg,home_country,details_at',
   packs: 'profile_id,epoch,drop_id,seq,card_ids,due_at,granted_at,opened_at',
   collection: 'profile_id,epoch,card_id,collected_at,drop_id',
   badges: 'profile_id,epoch,badge_id,earned_at',
@@ -89,10 +90,14 @@ export function toRow(store, r, familyId) {
       age: r.age ?? null, age_as_of: r.ageAsOf ?? null, height_cm: r.heightCm ?? null, weight_kg: r.weightKg ?? null,
       home_country: r.homeCountry ?? null, details_at: detailsTime(r),
     };
+    // A record from before explorers chose a picture doesn't know if another device has: the column
+    // is left out, so the server keeps what it has. null is a choice (the letter), and is sent.
+    if (r.avatarIcon !== undefined) row.avatar_icon = r.avatarIcon;
     const length = [...(row.name ?? '')].length;
     check(typeof row.name === 'string' && length >= 1 && length <= 24, 'name');
     check(['en', 'zh', 'both'].includes(row.lang), 'lang');
     check(Number.isInteger(row.avatar) && row.avatar >= 1 && row.avatar <= 8, 'avatar');
+    check(row.avatar_icon == null || AVATAR_ICON.test(row.avatar_icon), 'avatar icon');
     check(['metric', 'imperial'].includes(row.length_unit) && ['C', 'F'].includes(row.temp_unit), 'units');
     check(Number.isInteger(row.drop_day) && row.drop_day >= 0 && row.drop_day <= 6 && HHMM.test(row.drop_time ?? ''), 'drop time');
     check(epochOk(row.timeline_epoch) && iso(row.timeline_start_at), 'timeline');
@@ -397,7 +402,12 @@ export function createSync({ db = defaultDb, auth = defaultAuth, locks = globalT
     }
     await settle(drop, held);
     for (const store of ORDER) {
-      for (let i = 0; i < groups[store].length; i += BATCH) await send(store, groups[store].slice(i, i + BATCH));
+      // The rows of one request must all have the same columns (see avatar_icon in toRow).
+      const known = groups[store].filter(i => 'avatar_icon' in i.row);
+      const rest = groups[store].filter(i => !('avatar_icon' in i.row));
+      for (const list of [known, rest]) {
+        for (let i = 0; i < list.length; i += BATCH) await send(store, list.slice(i, i + BATCH));
+      }
     }
     return true;
   }
@@ -530,7 +540,7 @@ export function createSync({ db = defaultDb, auth = defaultAuth, locks = globalT
       held: outbox.filter(e => e.error).length,
       problem: last.problem,
       savedAt: last.savedAt,
-      localOnly: profiles.map(p => ({ id: p.id, name: p.name, avatar: p.avatar })),
+      localOnly: profiles.map(p => ({ id: p.id, name: p.name, avatar: p.avatar, avatarIcon: p.avatarIcon ?? null })),
     };
   }
 

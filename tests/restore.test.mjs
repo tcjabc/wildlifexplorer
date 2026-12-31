@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import 'fake-indexeddb/auto';
 import * as db from '../js/db.js';
-import { restoreProgress, readBackup, BackupError, FORMAT } from '../js/backup.js';
+import { restoreProgress, readBackup, snapshot, BackupError, FORMAT } from '../js/backup.js';
 import { toV4 } from '../js/db-upgrade.js';
 import { records, readAll, visibleV3, visibleV4, ADA, BEN } from './fixtures/v3.mjs';
 
@@ -27,6 +27,16 @@ test('a version 3 backup restored into an empty app shows every explorer what th
   assert.deepEqual(s.notes, []);  // Field Notes come back from their own backup
   assert.deepEqual(s.meta, []);   // device values aren't restored
   assert.equal(s.quiz.find(r => r.id === `${BEN}:sizes`).best, 6);
+});
+
+test('a chosen picture is in the backup and comes back; an older backup restores without one', async () => {
+  assert.equal('avatarIcon' in await db.get('profiles', ADA), false); // from v3File
+  const ben = await db.get('profiles', BEN);
+  await db.put('profiles', { ...ben, avatarIcon: 'face-wren' });
+  const file = JSON.stringify(await snapshot());
+  await db.remove('profiles', BEN);
+  assert.equal((await restoreProgress(file)).profiles, 1);
+  assert.equal((await db.get('profiles', BEN)).avatarIcon, 'face-wren');
 });
 
 test('restoring again adds nothing, from the same file or the version 4 form of it', async () => {

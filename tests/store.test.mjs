@@ -83,6 +83,28 @@ test('settingsAt changes with a setting the family account keeps, not with heigh
   assert.ok((await readAll()).outbox.some(e => e.id === `profiles:${BEN}`));
 });
 
+test('a picture is saved, moves settingsAt, and a record from before pictures stays without one until it changes', async () => {
+  const ben = () => store.state.profiles.find(p => p.id === BEN);
+  assert.equal('avatarIcon' in ben(), false); // the fixture is from before
+  const first = ben().settingsAt;
+  await store.updateProfile(BEN, { avatarIcon: null });
+  assert.deepEqual(['avatarIcon' in ben(), ben().settingsAt], [false, first], 'the letter it already had');
+  await new Promise(r => setTimeout(r, 5));
+  await store.updateProfile(BEN, { avatarIcon: 'paw' });
+  const db = await import('../js/db.js');
+  assert.equal((await db.get('profiles', BEN)).avatarIcon, 'paw');
+  assert.ok(ben().settingsAt > first);
+  const chosen = ben().settingsAt, colour = ben().avatar;
+  await store.updateProfile(BEN, { heightCm: 133 });
+  assert.deepEqual([ben().avatarIcon, ben().avatar, ben().settingsAt], ['paw', colour, chosen]);
+  await store.updateProfile(BEN, { avatarIcon: null });
+  assert.equal(ben().avatarIcon, null);
+  const zed = await store.createProfile({ name: 'Zed' });
+  assert.equal(zed.avatarIcon, null);
+  await store.updateProfile(zed.id, { avatarIcon: 'paw' }); // the same as another's is fine
+  await store.deleteProfile(zed.id);
+});
+
 test('detailsAt changes with a Welcome detail, not with a setting, and a new explorer has one', async () => {
   const ben = () => store.state.profiles.find(p => p.id === BEN);
   await store.updateProfile(BEN, { homeCountry: 'JP' });

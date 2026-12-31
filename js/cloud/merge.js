@@ -20,6 +20,8 @@
 export const CARD = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 export const DROP = /^[a-z0-9][a-z0-9_-]{0,39}$/;
 export const BADGE = /^[a-z0-9][a-z0-9:_-]{0,79}$/;
+// The name of an ink icon (js/avatars.js has the list). Only its shape: a newer app may know more.
+export const AVATAR_ICON = /^[a-z-]{1,32}$/;
 export const HHMM = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 export const iso = v => typeof v === 'string' && !Number.isNaN(Date.parse(v));
 export const isoOrNull = v => v == null || iso(v);
@@ -60,7 +62,9 @@ export function mergeProfile(local, row, now) {
   const details = { age: row.age ?? null, ageAsOf: isoOf(row.age_as_of), heightCm: row.height_cm ?? null, weightKg: row.weight_kg ?? null, homeCountry: row.home_country ?? null };
   check(detailsOk(details), 'details');
   const detailsAt = isoOf(row.details_at);
-  const settings = { name: row.name, lang: row.lang, avatar: row.avatar, zhuyin: row.zhuyin, rate: row.rate };
+  const avatarIcon = row.avatar_icon ?? null;
+  check(avatarIcon === null || AVATAR_ICON.test(avatarIcon), 'avatar icon');
+  const settings = { name: row.name, lang: row.lang, avatar: row.avatar, avatarIcon, zhuyin: row.zhuyin, rate: row.rate };
   const units = { dropDay: row.drop_day, dropTime: row.drop_time, length: row.length_unit, temp: row.temp_unit };
   const settingsAt = isoOf(row.client_updated_at);
   const timeline = { epoch: row.timeline_epoch, startAt: isoOf(row.timeline_start_at) };
@@ -78,7 +82,11 @@ export function mergeProfile(local, row, now) {
   const next = { ...local, createdAt: isoOf(row.created_at) }; // the server keeps the first
   if (ms(settingsAt) >= ms(local.settingsAt ?? local.updatedAt)) {
     Object.assign(next, settings, { parent: { ...local.parent, ...units }, settingsAt });
-  } else ahead = true;
+  } else {
+    ahead = true;
+    // From before explorers chose a picture: this device's newer settings say nothing about it.
+    if (local.avatarIcon === undefined) next.avatarIcon = avatarIcon;
+  }
   // None on the server yet, or older: this device's go up (with their time, so a record from
   // before details were synced counts as changed and is sent).
   const localAt = detailsTime(local);

@@ -192,6 +192,7 @@ export async function createProfile(fields) {
     name: '', lang: 'both', age: null, ageAsOf: null, heightCm: null, weightKg: null, homeCountry: null,
     ...pickFields(fields),
     avatar: nextAvatar(),
+    avatarIcon: null, // the picture they chose (js/avatars.js), or null for their letter
     zhuyin: Boolean(s.zhuyin),
     rate: s.rate === 'slow' ? 'slow' : 'normal',
     parent: { ...parentTemplate(), preview: Boolean(s.preview) },
@@ -229,11 +230,11 @@ async function moveLegacy(p) {
   state.legacy = null;
 }
 
-// patch: Welcome-form fields, settings (zhuyin, rate) and/or parent: { … } (merged).
+// patch: Welcome-form fields, settings (zhuyin, rate, avatarIcon) and/or parent: { … } (merged).
 // The settings the family account keeps (cloud/sync.js). settingsAt changes only when one
 // of them does, and detailsAt only when a Welcome detail does: they are merged apart, so on
 // the server a newer height can't beat an older avatar.
-const SYNCED_SETTINGS = p => [p.name, p.lang, p.avatar, p.zhuyin, p.rate,
+const SYNCED_SETTINGS = p => [p.name, p.lang, p.avatar, p.avatarIcon ?? null, p.zhuyin, p.rate,
   p.parent.dropDay, p.parent.dropTime, p.parent.length, p.parent.temp];
 const sameSettings = (a, b) => SYNCED_SETTINGS(a).every((v, i) => v === SYNCED_SETTINGS(b)[i]);
 const SYNCED_DETAILS = p => [p.age, p.heightCm, p.weightKg, p.homeCountry];
@@ -258,6 +259,9 @@ export async function updateProfile(id, patch) {
       ...pickFields(patch, prev),
       ...('zhuyin' in patch && { zhuyin: Boolean(patch.zhuyin) }),
       ...('rate' in patch && { rate: patch.rate }),
+      // Written only when it changes: a record without the field (from before it) stays without,
+      // so it can't clear a picture chosen on another device (cloud/sync.js).
+      ...('avatarIcon' in patch && (patch.avatarIcon ?? null) !== (prev.avatarIcon ?? null) && { avatarIcon: patch.avatarIcon ?? null }),
       // Field Notes input: 'pen' (only a pen draws; fingers turn pages) or 'finger'.
       ...('notesInput' in patch && { notesInput: patch.notesInput }),
       // Field Notes tool settings (js/notes-tools.js). Device-only.
