@@ -163,6 +163,35 @@ begin
     raise exception 'FAIL: newer settings were not saved';
   end if;
 
+  -- The chosen picture goes with the settings, and an app that doesn't send it keeps it.
+  update public.profiles set avatar_icon = 'face-juno', client_updated_at = '2026-01-04T00:00:00Z'
+    where id = current_setting('rls.prof_a')::uuid;
+  update public.profiles set avatar_icon = 'paw', client_updated_at = '2026-01-03T00:00:00Z'
+    where id = current_setting('rls.prof_a')::uuid;
+  if (select avatar_icon from public.profiles where id = current_setting('rls.prof_a')::uuid) is distinct from 'face-juno' then
+    raise exception 'FAIL: an older picture overwrote a newer one';
+  end if;
+  insert into public.profiles (id, family_id, name, lang, avatar, length_unit, temp_unit, drop_day, drop_time,
+                               timeline_epoch, timeline_start_at, client_updated_at)
+  values (current_setting('rls.prof_a')::uuid, current_setting('rls.fam_a')::uuid, 'No picture sent', 'en', 1,
+          'metric', 'C', 6, '09:00', 1, '2026-01-01T09:00:00Z', '2026-01-05T00:00:00Z')
+  on conflict (id) do update set name = excluded.name, client_updated_at = excluded.client_updated_at;
+  select * into p from public.profiles where id = current_setting('rls.prof_a')::uuid;
+  if p.name <> 'No picture sent' or p.avatar_icon is distinct from 'face-juno' then
+    raise exception 'FAIL: settings sent without a picture cleared it';
+  end if;
+  update public.profiles set avatar_icon = null, client_updated_at = '2026-01-06T00:00:00Z'
+    where id = current_setting('rls.prof_a')::uuid;
+  if (select avatar_icon from public.profiles where id = current_setting('rls.prof_a')::uuid) is not null then
+    raise exception 'FAIL: going back to the letter was not saved';
+  end if;
+  begin
+    update public.profiles set avatar_icon = 'Not an icon!', client_updated_at = '2026-01-07T00:00:00Z'
+      where id = current_setting('rls.prof_a')::uuid;
+    raise exception 'FAIL: a picture name of the wrong shape was accepted';
+  exception when check_violation then null;
+  end;
+
   -- The Welcome details: their own time decides, and no time at all changes nothing.
   update public.profiles set home_country = 'TW', height_cm = 120, details_at = '2026-01-03T00:00:00Z'
     where id = current_setting('rls.prof_a')::uuid;
