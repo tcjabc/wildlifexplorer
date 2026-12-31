@@ -313,7 +313,12 @@
   --size-medal-lg: 190px;
   --size-avatar: 44px;      /* in the header */
   --size-avatar-lg: 112px;  /* profile picker */
+  --avatar-art: 74%;        /* an ink icon in its circle */
   --picker-item: 160px;
+  --avpick-w: 720px;        /* "Choose your picture" */
+  --avpick-tile: 68px;      /* a picture in it, at least: four across on a phone */
+  --avpick-tile-lg: 88px;   /* and on a tablet */
+  --avpick-side: 200px;     /* on a phone held sideways: the picture they have now, beside the others */
   --emoji-sm: 2.6rem;
   --emoji-md: 3.4rem;
   --emoji-lg: 4.5rem;

@@ -1089,7 +1089,8 @@ a.gzone__animal { text-decoration: underline; }
 .sheet--form { max-height: calc(100 * var(--dvh) - var(--s-6) - var(--safe-t) - var(--safe-b)); overflow-y: auto; }
 
 /* ---------- Profiles ---------- */
-/* A round letter avatar. Colours: --avatar-N in tokens.css. */
+/* A round avatar: a letter, or an ink icon on paper with the colour as its ring (js/avatars.js).
+   Colours: --avatar-N in tokens.css. */
 .avatar {
   flex: none; display: grid; place-items: center;
   width: var(--size-avatar); height: var(--size-avatar); border-radius: 50%;
@@ -1099,6 +1100,9 @@ a.gzone__animal { text-decoration: underline; }
 }
 .avatar--big { width: var(--size-avatar-lg); height: var(--size-avatar-lg); font-size: var(--emoji-sm); border: var(--bw-tile) solid var(--c-surface); }
 .avatar--add { background: var(--c-surface); color: var(--c-primary); border: var(--bw-mid) dashed var(--c-line); box-shadow: none; }
+.avatar--icon { grid-template: 100% / 100%; background: var(--c-bg); border: var(--bw-mid) solid var(--av, var(--c-line)); }
+.avatar--icon.avatar--big { border-width: var(--border-card); }
+.avatar--icon .icon { width: var(--avatar-art); height: var(--avatar-art); }
 [data-avatar="1"] { --av: var(--avatar-1); --av-ink: var(--avatar-1-ink); }
 [data-avatar="2"] { --av: var(--avatar-2); --av-ink: var(--avatar-2-ink); }
 [data-avatar="3"] { --av: var(--avatar-3); --av-ink: var(--avatar-3-ink); }
@@ -1127,8 +1131,20 @@ a.gzone__animal { text-decoration: underline; }
   width: var(--picker-item); padding: var(--s-3); border: 0; border-radius: var(--r-lg);
   background: none; cursor: pointer; touch-action: manipulation;
   transition: transform var(--t-fast);
-  animation: pop-in var(--t-slow) var(--ease-bounce) both;
 }
+.picker__list.is-new :is(.picker__item, .picker__edit) { animation: pop-in var(--t-slow) var(--ease-bounce) both; }
+.picker__list > li { position: relative; }
+/* The pencil, on the picture's lower right edge: a full tap target round a smaller disc. */
+.picker__edit {
+  position: absolute; right: 0; top: calc(var(--s-3) + var(--size-avatar-lg) + var(--s-1) - var(--tap));
+  display: grid; place-items: center; width: var(--tap); height: var(--tap);
+  padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation;
+}
+.picker__pencil {
+  display: grid; place-items: center; width: var(--size-dot-lg); height: var(--size-dot-lg); border-radius: 50%;
+  background: var(--c-surface); border: var(--bw-thin) solid var(--c-line); box-shadow: var(--shadow-1); font-size: var(--fs-md);
+}
+.picker__edit:active .picker__pencil { transform: scale(0.94); }
 .picker__item:active { transform: scale(0.94); }
 .picker__name { font-size: var(--fs-md); font-weight: var(--fw-bold); text-align: center; overflow-wrap: anywhere; line-height: 1.2; }
 .picker__name .bi { align-items: center; }
@@ -1136,6 +1152,42 @@ a.gzone__animal { text-decoration: underline; }
    updated" and "close other windows" (app.js). */
 dialog.picker { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; color: var(--c-ink); }
 dialog.picker::backdrop { background: var(--c-bg); }
+
+/* "Choose your picture": the picture they have now, the jump buttons (phones), the pictures (these
+   scroll), Done. */
+.avpick {
+  width: min(92vw, var(--avpick-w)); padding: var(--s-4);
+  max-height: calc(100 * var(--dvh) - var(--s-6) - var(--safe-t) - var(--safe-b));
+}
+.avpick[open] { display: flex; flex-direction: column; gap: var(--s-3); }
+.avpick > * { flex: none; }
+.avpick__top { display: flex; align-items: center; gap: var(--s-4); }
+.avpick__now { display: grid; justify-items: center; gap: var(--s-1); max-width: var(--picker-item); }
+.avpick__name { max-width: 100%; font-weight: var(--fw-bold); text-align: center; overflow-wrap: anywhere; line-height: 1.2; }
+.avpick__title { font-size: var(--fs-lg); line-height: 1.2; }
+.avpick__jumps { display: none; gap: var(--s-1); }
+.avpick__jump {
+  flex: 1 1 0; min-width: 0; min-height: var(--tap); padding: var(--s-1);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--s-1);
+  border: 0; border-radius: var(--r-md); background: var(--c-bg-deep); cursor: pointer; touch-action: manipulation;
+  font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 1.15; text-align: center;
+}
+.avpick__jump .icon { font-size: var(--fs-md); }
+.avpick__jump .bi { align-items: center; }
+.avpick .avpick__scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--s-4); align-content: start; }
+.avpick__heading { font-size: var(--fs-md); margin-bottom: var(--s-2); }
+.avpick__heading:focus { outline: none; }
+.avpick__heading .bi { flex-direction: row; flex-wrap: wrap; column-gap: 0.4em; }
+.avpick__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--avpick-tile), 1fr)); gap: var(--s-2); }
+.avpick__option {
+  display: grid; place-items: center; min-height: var(--avpick-tile); padding: var(--s-1);
+  border: var(--bw-mid) solid transparent; border-radius: var(--r-md); background: none; cursor: pointer; touch-action: manipulation;
+}
+.avpick__option:focus-visible { outline-offset: calc(-1 * var(--bw-focus)); }
+.avpick__option .avatar--icon { width: 100%; height: auto; max-width: var(--tap-lg); aspect-ratio: 1; border-color: var(--c-line); box-shadow: none; }
+.avpick__option--letter { grid-auto-flow: column; justify-self: start; gap: var(--s-3); padding: var(--s-1) var(--s-4) var(--s-1) var(--s-2); font-size: var(--fs-md); font-weight: var(--fw-bold); text-align: start; }
+.avpick__option--letter .avatar { width: var(--tap); height: var(--tap); }
+.avpick__option[aria-pressed="true"] { border-color: var(--c-primary); background: var(--c-good-soft); }
 
 /* ---------- Packs ---------- */
 /* Unopened packs: a count on the Packs icon. */
@@ -1266,6 +1318,21 @@ dialog.picker::backdrop { background: var(--c-bg); }
   .binder__page { padding-left: calc(var(--s-3) + var(--rings-w)); padding-right: var(--s-3); }
   .grid { gap: var(--s-3); grid-template-columns: repeat(2, 1fr); }
   .picker__list { gap: var(--s-3); }
+  .avpick__jumps { display: flex; }
+}
+@media (min-width: 700px) and (min-height: 501px) {
+  .avpick { --avpick-tile: var(--avpick-tile-lg); }
+}
+/* Phones held sideways: who and Done on the left, the pictures on the right. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .avpick[open] { display: grid; grid-template: auto 1fr auto / var(--avpick-side) minmax(0, 1fr); column-gap: var(--s-4); }
+  .avpick__top { grid-area: 1 / 1 / 3 / 2; flex-direction: column; align-items: center; gap: var(--s-2); text-align: center; }
+  .avpick__top .avatar--big { width: var(--tap-lg); height: var(--tap-lg); }
+  .avpick__title { font-size: var(--fs-md); }
+  .avpick__title .bi { align-items: center; }
+  .avpick__jumps { grid-area: 1 / 2; display: flex; }
+  .avpick .avpick__scroll { grid-area: 2 / 2 / 4 / 3; }
+  .avpick__done { grid-area: 3 / 1; }
 }
 
 /* ---------- Motion ---------- */

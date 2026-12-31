@@ -1,5 +1,4 @@
-// Who is exploring? The profile picker shown on every launch, the round letter avatars,
-// and the Welcome form (new profile) that is also used to edit one later.
+// Who is exploring? The profile picker shown on every launch, and the Welcome form (new profile) that is also used to edit one later.
 import { h, mount } from './dom.js';
 import { tx, label, getMode, setMode } from './i18n.js';
 import { state, parentTemplate, currentAge, onChange, watching } from './store.js';
@@ -9,17 +8,7 @@ import { grownUpCheck } from './components.js';
 import { cmFromFtIn, ftInFromCm, kgFromLb, lbFromKg } from './units.js';
 import { RANGES } from './cloud/merge.js';
 import { icon } from './icons.js';
-
-export function initial(name) {
-  const s = (name ?? '').trim();
-  const first = typeof Intl.Segmenter === 'function'
-    ? [...new Intl.Segmenter().segment(s)][0]?.segment
-    : [...s][0];
-  return (first ?? '?').toLocaleUpperCase();
-}
-
-export const avatar = (p, cls = '') =>
-  h('span', { class: ['avatar', cls], 'data-avatar': p.avatar, 'aria-hidden': 'true' }, initial(p.name));
+import { avatar, choosePicture } from './avatars.js';
 
 // Full-screen picker. Resolves with { pick: id } or { add: true }. Explorers coming in
 // from the family account (or deleted there) while it is open show up straight away.
@@ -35,7 +24,15 @@ export function showPicker() {
       ...state.profiles.map(p => h('li', null,
         h('button', { class: 'picker__item', type: 'button', onclick: () => done({ pick: p.id }) },
           avatar(p, 'avatar--big'),
-          h('span', { class: 'picker__name' }, p.name)))),
+          h('span', { class: 'picker__name' }, p.name)),
+        // Their own to change, so no sum: the sheet changes the picture and nothing else.
+        h('button', {
+          class: 'picker__edit', type: 'button', 'data-picture': p.id, 'aria-label': label('avatar.change', { name: p.name }),
+          onclick: async () => {
+            await choosePicture(p.id);
+            [...list.querySelectorAll('[data-picture]')].find(b => b.dataset.picture === p.id)?.focus(); // redrawn since
+          },
+        }, h('span', { class: 'picker__pencil' }, icon('pencil'))))),
       h('li', null,
         // A new explorer starts a timeline and is given a pack: for grown-ups.
         h('button', {
@@ -45,8 +42,11 @@ export function showPicker() {
           h('span', { class: 'avatar avatar--big avatar--add', 'aria-hidden': 'true' }, '+'),
           h('span', { class: 'picker__name' }, tx('profile.add')))),
     ];
-    const list = h('ul', { class: 'picker__list' }, items());
-    const stop = onChange('profiles', () => mount(list, items()));
+    const list = h('ul', { class: 'picker__list is-new' }, items());
+    const stop = onChange('profiles', () => {
+      list.classList.remove('is-new'); // they pop in once, not at every change
+      mount(list, items());
+    });
     const el = h('div', { class: 'picker', role: 'dialog', 'aria-modal': 'true', 'aria-label': label('profile.who') },
       h('img', { class: 'picker__logo', src: 'icons/icon-192.png', alt: '', width: 96, height: 96 }),
       h('h1', { class: 'picker__title' }, tx(watching() ? 'profile.whoWatch' : 'profile.who')),

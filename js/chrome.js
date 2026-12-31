@@ -2,7 +2,7 @@
 import { h, mount } from './dom.js';
 import { t, tx, label, getMode } from './i18n.js';
 import { state, watching } from './store.js';
-import { avatar } from './profiles.js';
+import { avatar } from './avatars.js';
 import { icon } from './icons.js';
 
 const NAV = [

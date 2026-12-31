@@ -10,7 +10,7 @@ import { icon } from './icons.js';
 import { auth, AuthError } from './cloud/auth.js';
 import { sync, statusKey } from './cloud/sync.js';
 import { family, REASONS } from './cloud/family.js';
-import { avatar } from './profiles.js';
+import { avatar } from './avatars.js';
 import { grownUpGate } from './components.js';
 import { state as appState, loadRole } from './store.js';
 import { removeFiles } from './notes-store.js';

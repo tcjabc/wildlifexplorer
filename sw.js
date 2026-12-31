@@ -92,6 +92,7 @@ const SHELL = [
   'js/views/notes.js',
   'js/schedule.js',
   'js/profiles.js',
+  'js/avatars.js',
   'js/packs.js',
   'js/post.js',
   'js/units.js',

@@ -1,5 +1,5 @@
 // The app's own icons, drawn in ink (js/icon-art.js), for buttons, menus and headings. Emoji are only
-// for profile pictures and for things shown as content (foods, stamps, medals).
+// for things shown as content (foods, stamps, medals). Profile pictures are these icons too (js/avatars.js).
 import { svg } from './dom.js';
 import { ICON_ART } from './icon-art.js';
 
