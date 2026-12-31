@@ -70,5 +70,26 @@ New Chinese text in the app's buttons and labels (`lang/zh-TW.json`), written in
 | `explorers.tully` in `data/post.json` | Captain Tully | 塔利船長 | Packs: an explorer's name |
 | `explorers.slate` in `data/post.json` | Dr. Slate | 史雷特博士 | Packs: an explorer's name |
 | `explorers.pip` in `data/post.json` | Pip | 皮皮 | Packs: an explorer's name |
+| `avatar.title` | Choose your picture | 選一個你的圖案 | Choose your picture (the pencil on "Who’s exploring today?"): the title |
+| `avatar.change` | Change {name}’s picture | 換{name}的圖案 | Who’s exploring today?: the pencil on an explorer’s picture (read out) |
+| `avatar.letter` | My letter | 我名字的第一個字 | Choose your picture: the choice that goes back to the first letter of the name |
+| `avatar.jump` | Jump to | 跳到 | Choose your picture, on a phone: the row of heading buttons (read out) |
+| `avatar.group.animals` | Animals | 動物 | Choose your picture: a heading |
+| `avatar.group.explorers` | Explorers | 探險家 | Choose your picture: a heading |
+| `avatar.group.nature` | Nature | 大自然 | Choose your picture: a heading |
+| `avatar.group.kit` | Explorer’s kit | 探險裝備 | Choose your picture: a heading |
+| `avatar.chick` | Chick | 小雞 | Choose your picture: a picture’s name (read out) |
+| `avatar.paw` | Paw print | 腳印 | Choose your picture: a picture’s name (read out) |
+| `avatar.explorer` | Explorer | 探險家 | Choose your picture: a picture’s name (read out) |
+| `avatar.sun` | Sun | 太陽 | Choose your picture: a picture’s name (read out) |
+| `avatar.star` | Star | 星星 | Choose your picture: a picture’s name (read out) |
+| `avatar.ice` | Ice | 冰塊 | Choose your picture: a picture’s name (read out) |
+| `avatar.cloud` | Cloud | 雲 | Choose your picture: a picture’s name (read out) |
+| `avatar.camera` | Camera | 相機 | Choose your picture: a picture’s name (read out) |
+| `avatar.palette` | Paint palette | 調色盤 | Choose your picture: a picture’s name (read out) |
+| `avatar.hourglass` | Hourglass | 沙漏 | Choose your picture: a picture’s name (read out) |
+| `avatar.home` | House | 房子 | Choose your picture: a picture’s name (read out) |
+| `avatar.bulb` | Light bulb | 燈泡 | Choose your picture: a picture’s name (read out) |
+| `avatar.heart` | Heart | 愛心 | Choose your picture: a picture’s name (read out) |
 
 Month names in the Day & night clock (Nov, 11月) and the time (14:00) come from the browser (`Intl`), not from this file.
