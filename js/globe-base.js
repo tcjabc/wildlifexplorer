@@ -59,6 +59,7 @@ uniform vec4 uChA, uChB;  // which channel holds each month
 uniform vec2 uRange;      // a month's byte to the scale: scale = byte * x + y
 uniform vec3 uOcean, uLand, uClass0, uClass1, uClass2;
 uniform vec4 uGlow;
+uniform float uBare;      // 0 to 1: how much of the land is gone, leaving plain sea (the continents moving)
 uniform float uNight;     // 1: day and night
 uniform vec3 uSun, uNightC, uTwilightC;
 uniform float uDetailOn;
@@ -145,6 +146,7 @@ void main() {
     col = mix(plain, r.rgb, r.a * uAppear * (uLandOnly > 0.5 ? land : uSeaOnly > 0.5 ? 1.0 - land : 1.0));
   }
   col *= 1.0 + uHill * (hill - 0.5) * 2.0;
+  col = mix(col, uOcean, uBare);
   if (uIceOn > 0.5) {
     // The Ice Age's ice sheets, as far as the sea has gone down (each place's need, m): flat, over
     // the relief and the land the sea left, with a soft edge; nothing at 0 m.
@@ -162,7 +164,7 @@ void main() {
 
 const NAMES = ['uCentre', 'uR', 'uDpr', 'uH', 'uE', 'uN', 'uC', 'uLayer', 'uShade', 'uRamp', 'uLayerB', 'uDetail', 'uKind', 'uBands', 'uHill', 'uSeaOnly',
   'uMix', 'uAppear', 'uChA', 'uChB', 'uRange', 'uOcean', 'uLand', 'uClass0', 'uClass1', 'uClass2', 'uGlow', 'uNight', 'uSun', 'uNightC', 'uTwilightC', 'uDetailOn', 'uWin', 'uGrid', 'uTileHill', 'uTileSoft', 'uCoast',
-  'uFloor', 'uFloorOn', 'uLevel', 'uDry', 'uSeaOn', 'uSeaC', 'uSeaHill', 'uIce', 'uIceOn', 'uIceC', 'uLandOnly'];
+  'uFloor', 'uFloorOn', 'uLevel', 'uDry', 'uSeaOn', 'uSeaC', 'uSeaHill', 'uIce', 'uIceOn', 'uIceC', 'uLandOnly', 'uBare'];
 
 // The colour scale as n RGBA pixels, evenly from its first value to its last.
 //   stops: [{ v, colour: '#rrggbb' or '#rrggbbaa' }] (aa: how much it covers the map; plain is opaque)
@@ -240,6 +242,7 @@ export function createBase(canvas, { colours, shade, onChange, onDraw, still = f
   let shadeTex = null, rampTex = null, rampOf = null;
   let detail = null;              // the zoom tiles' atlas: { tex, w, h, zeros, win, grid, tile }
   let level = 0;                  // the sea level (m)
+  let bare = 0;                   // how much of today's land is gone (Plates & volcanoes, long ago)
   // A picture's textures that come after it shows (one channel each): its floor and its ice sheets,
   // { now: { url, tex }, want: the url coming }.
   const late = { floor: { now: null, want: null }, ice: { now: null, want: null } };
@@ -401,6 +404,8 @@ export function createBase(canvas, { colours, shade, onChange, onDraw, still = f
     },
     // Topography's sea level, m: below 0 the sea that lower is dry (a picture's floor).
     seaLevel(m) { level = m; },
+    // Plates & volcanoes: today's land and relief faded away, 0 to 1 (the moving land is js/globe.js's).
+    bare(x) { bare = x; },
     // Fetch a layer's months now (idle time), starting with this one; not while another's are showing.
     loadMonths(first, files = MONTH_FILES) {
       if (layer?.kind === 'months' && (layer.files ?? MONTH_FILES).join() !== files.join()) return;
@@ -513,6 +518,7 @@ export function createBase(canvas, { colours, shade, onChange, onDraw, still = f
       const floor = late.floor.now, ice = late.ice.now;
       const floorOn = kind === KINDS.picture && floor && level < 0, iceOn = kind === KINDS.picture && ice && level < 0;
       gl.uniform1f(loc.uLevel, level);
+      gl.uniform1f(loc.uBare, bare);
       gl.uniform1f(loc.uFloorOn, floorOn ? 1 : 0);
       if (floorOn) gl.uniform3f(loc.uDry, ...rgb3(layer.floor.dry));
       gl.uniform1f(loc.uIceOn, iceOn ? 1 : 0);

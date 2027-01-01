@@ -13,6 +13,7 @@ import { track, tween, clamp } from './gesture.js';
 import { createTiles, RELIEF_TILES } from './globe-tiles.js';
 import { createBase } from './globe-base.js';
 import { decodeTopo } from './topo.js';
+import { landAt, driftFade } from './drift.js';
 
 const DEG = Math.PI / 180;
 const MIN_K = 1, MAX_K = 40;
@@ -409,6 +410,16 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
     sphere?.seaLevel(seaLevel);
     dirty = true;
   }
+  // Plates & volcanoes' moving continents: how long ago (million years), the land there was then, and
+  // how much of each map shows (js/drift.js).
+  let driftAge = 0, driftLand = [], fade = driftFade(0);
+  function setDrift(age) {
+    driftAge = layer?.drift ? Math.max(0, age) : 0;
+    driftLand = driftAge ? landAt(layer.drift, driftAge) : [];
+    fade = driftFade(driftAge);
+    base?.bare(fade.bare);
+    dirty = true;
+  }
   const getHome = () => loadHome(homeCountry || DEFAULT_HOME).then(p => { home = p; dirty = true; }).catch(() => {});
 
   const view = { lon: saved.lon, lat: saved.lat, k: saved.k, dx: 0, dy: 0 };
@@ -572,6 +583,7 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
 
+    if (driftAge && gl) drawDrift(gl);
     if (!layer?.raster) fillAll(layer?.sea); // with a picture, above it (below)
 
     // Graticule (near side only). A picture covers it, on either renderer.
@@ -583,7 +595,10 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
       ctx.globalAlpha = 1;
     }
 
+    ctx.globalAlpha = 1 - fade.bare;
     if (polys && !gl) fillPolys(view.k >= NEAR_K ? polys.near : polys.far, col.land);
+    ctx.globalAlpha = 1;
+    if (driftAge && !gl) drawDrift(gl);
     fillAll(layer?.land);
     if (layer?.currents) drawCurrents(layer.currents); else currentsShown = [];
     if (layer?.night) drawNight(gl || !layer.night.lightsOnly ? layer.night : { ...layer.night, lightsOnly: false });
@@ -603,25 +618,27 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
     // A picture layer's own shapes on the sea stay on top of its picture (Coral reefs over its warm
     // water, without the base renderer).
     if (layer?.raster && layer.sea) fillAll(layer.sea);
+    // Long ago (Plates & volcanoes), everything here is today's, and fades away.
+    ctx.globalAlpha = fade.lines;
     if (layer?.outlines) drawOutlines(layer.outlines);
     if (polys?.coast) drawCoast(view.k >= NEAR_K ? polys.coast.near : polys.coast.far);
-    if (layer?.plates) drawPlates(layer.plates);
-    if (layer?.volcanoes) drawVolcanoes(layer.volcanoes); else volcShown = [];
+    if (layer?.plates && fade.lines) drawPlates(layer.plates);
+    if (layer?.volcanoes && fade.lines) drawVolcanoes(layer.volcanoes); else volcShown = [];
 
-    if (range) {
-      ctx.globalAlpha = 0.5;
+    if (range && fade.lines) {
+      ctx.globalAlpha = 0.5 * fade.lines;
       ctx.strokeStyle = range.colour; ctx.lineWidth = 2; ctx.lineJoin = 'round';
       fillPolys(range.polys, range.colour);
-      ctx.globalAlpha = 0.9;
+      ctx.globalAlpha = 0.9 * fade.lines;
       for (const p of range.polys) {
         if (!inSight(p)) continue;
         ctx.beginPath();
         for (const ring of p.rings) trace(ring);
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = fade.lines;
     }
-    if (home) {
+    if (home && fade.lines) {
       tracedLines(home);
       ctx.strokeStyle = col.coastHalo; ctx.lineWidth = HOME_GLOW;
       ctx.stroke();
@@ -638,14 +655,44 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
   // don't sink into a hot sea. Lines stop at the horizon. With the sea lower than today it is where
   // the coast is now: faint and dashed, over what used to be land.
   function drawCoast(lines) {
+    if (!fade.lines) return;
     const past = seaLevel < 0;
     tracedLines(lines, past ? [col.coastPastDash, col.coastPastDash] : null);
     if (past) ctx.globalAlpha = col.coastPastOpacity;
+    const was = past ? 1 : ctx.globalAlpha;
     // One path, stroked twice: the halo, then the line.
     ctx.strokeStyle = col.coastHalo; ctx.lineWidth = COAST_GLOW;
     ctx.stroke();
     ctx.strokeStyle = col.coast; ctx.lineWidth = COAST_LINE;
     ctx.stroke();
+    ctx.globalAlpha = was;
+  }
+  // The land as it lay driftAge million years ago: flat, in the map's land green, with the
+  // coastline's line and halo. Pieces that lie together read as one continent: the lines are drawn
+  // first, twice as wide, and all the land over them as one shape, so a line is left only where the
+  // land ends; a thin edge of its own colour (DRIFT_SEAM) closes the hairlines between pieces. Under
+  // the grid, on the canvas that is still clear over the base, so the whole of it can be faded in.
+  const DRIFT_SEAM = 1;
+  function drawDrift(gl) {
+    const shown = driftLand.filter(inSight);
+    const lines = shown.flatMap(s => s.now.map(line => ({ line, c: s.c, r: s.r })));
+    if (!gl) ctx.globalAlpha = fade.land;
+    tracedLines(lines);
+    ctx.strokeStyle = col.coastHalo; ctx.lineWidth = COAST_LINE + COAST_GLOW + DRIFT_SEAM;
+    ctx.stroke();
+    ctx.strokeStyle = col.coast; ctx.lineWidth = COAST_LINE * 2 + DRIFT_SEAM;
+    ctx.stroke();
+    ctx.strokeStyle = ctx.fillStyle = col.land; ctx.lineWidth = DRIFT_SEAM;
+    ctx.stroke();
+    ctx.beginPath();
+    for (const l of lines) trace(l.line.subarray(0, l.line.length - 3)); // the last point is the first again
+    ctx.fill();
+    if (gl && fade.land < 1) {
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.fillStyle = `rgb(0 0 0 / ${fade.land})`;
+      ctx.fillRect(0, 0, B.w, B.h);
+      ctx.globalCompositeOperation = 'source-over';
+    }
     ctx.globalAlpha = 1;
   }
   // A layer's outlines (Forests' three kinds): [{ lines: { far, near }, colour, halo }], each a thin
@@ -1168,6 +1215,8 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
       sun: () => layer?.night?.sun ?? null,
       // Topography's sea level just now, m.
       level: () => seaLevel,
+      // Plates & volcanoes: how long ago, and how many pieces of moving land there are then.
+      driftNow: () => ({ age: driftAge, pieces: driftLand.length }),
       // Forests' outlines: how many of their lines were in sight in the last frame.
       outlines: () => (layer?.outlines ? outlinesShown : null),
       // Ocean depth's currents: where their dashes are (phase, px) and how many pieces were drawn.
@@ -1193,6 +1242,7 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
     //   land:   [{ polys, near?, fill }] drawn on the land
     //   night:  { sun, lights, shade, twilight, light }: day & night (drawNight)
     //   plates: { far, near, motion, colour, halo, gap, arrow, arrowEdge }: plate boundaries (drawPlates)
+    //   drift:  js/drift.js's land, for drift(): the continents long ago (drawDrift)
     //   outlines: [{ lines: { far, near }, colour, halo }]: thin lines above everything but the coast,
     //           home outline and pins (drawOutlines; Forests' three kinds)
     //   raster: a js/globegl.js spec, drawn above sea and land; with tiles (js/globe-tiles.js
@@ -1203,7 +1253,7 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
     async setLayer(next) {
       layer = next;
       setSea(0);
-      dirty = true;
+      setDrift(0);
       await base?.set(next?.base ?? PLAIN_BASE);
       if (next?.raster && !sphere) {
         const { createSphere } = await import('./globegl.js');
@@ -1218,6 +1268,8 @@ export function createGlobe(stage, { onFrame, onTap, onInteract, onLand, onBase,
     },
     // Topography: the sea level, m (0 today; below 0 the sea it leaves is land, and the coast dashed).
     seaLevel: m => setSea(m),
+    // Plates & volcanoes: the land as it lay age million years ago; 0 is today's map, as it always is.
+    drift: age => setDrift(age),
     // Temperature: to this place in the year (js/globe-months.js), morphing over ms, or at once.
     month(pos, ms = 0) { base?.month(pos, ms); dirty = true; },
     // Fetch the months in idle time, this one first.
