@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Makes the Globe's map layers and the home outlines (assets/layers/) from big public datasets.
-// Run: node scripts/make-layers.mjs [relief tiles night temp depth forests reefs plates volcanoes
+// Run: node scripts/make-layers.mjs [relief tiles night temp depth forests reefs plates drift volcanoes
 // home base elevation seafloor icesheets plants warmwater rain] (no names = all).
 //
 // Raw downloads go into data-raw/ (git-ignored) and are reused. Only the small processed
@@ -10,12 +10,15 @@ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { gunzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import mapshaper from 'mapshaper';
 import { DEPTHS } from '../js/layers.js';
 import { decodeTopo } from '../js/topo.js';
 import { toByte, PLANT_MIN, PLANT_MAX, WARM_MIN, WARM_MAX, RAIN_MIN, RAIN_MAX } from '../js/globe-months.js';
 import { CODES } from '../js/countries.js';
+import { DRIFT_MAX } from '../js/drift.js';
+import { parseRot, absolute } from './lib/rotations.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = path.join(ROOT, 'data-raw');
@@ -1201,6 +1204,122 @@ async function plates() {
   console.log(`  plates.json ${await near}, plates-far.json ${await far}, plates-motion.json ${await kb(mfile)}, ${runs.length} runs`);
 }
 
+// ---------- drift (Merdith et al. 2021) ----------
+//
+// The continents from 250 million years ago to today, for the Plates & volcanoes clock: Merdith
+// et al.'s plate model v1.2.4 (CC BY 4.0). Its coastlines are today's land cut into some 2,000 pieces
+// of old rock, each on a plate and from an age; its rotation file says how every plate has turned
+// (scripts/lib/rotations.mjs). Here plates that always move as one (within DRIFT_SAME) become one,
+// their pieces are joined and simplified, and tiny islands are dropped. One frame throughout: the
+// model's own (palaeomagnetic, root 000), the one the GPlates Web Service answers in.
+// drift.json: { unit, step, q, plates, turns: [per plate: x, y, z of its quaternion × q at 0, step,
+// 2 × step …, with w ≥ 0 worked out from them], shapes: [plate, from age, ring, ring…] }, a ring as
+// [lon, lat, then steps from the point before] in unit°. A plate's turns may stop early: its land is
+// no older than that.
+const DRIFT_ZIP = 'https://zenodo.org/api/records/13635864/files/Merdith_etal_2021_ESR_v1.2.4.zip/content';
+const DRIFT_STEP = 5, DRIFT_Q = 10000, DRIFT_UNIT = 0.02;
+const DRIFT_SAME = 0.6;     // degrees: plates never further apart than this are one
+const DRIFT_KEEP = '9%';    // of the points
+const DRIFT_MIN = 9000;     // km²: smaller pieces are left out
+async function drift() {
+  const dir = path.join(RAW, 'merdith2021');
+  if (!existsSync(dir)) {
+    const zip = await download(DRIFT_ZIP, path.join(RAW, 'Merdith_etal_2021_ESR_v1.2.4.zip'));
+    await mkdir(dir, { recursive: true });
+    execFileSync('tar', ['-xf', zip, '-C', dir]);
+  }
+  const rot = parseRot(await readFile(await find(dir, /^1000_0_rotfile.*\.rot$/), 'latin1'));
+  const xml = gunzipSync(await readFile(await find(dir, /^shapes_coastlines.*\.gpmlz$/))).toString('utf8');
+  const ages = Array.from({ length: DRIFT_MAX / DRIFT_STEP + 1 }, (_, i) => i * DRIFT_STEP);
+
+  // The pieces there are today, each ring kept whole (longitudes run on past 180°).
+  const pieces = [];
+  for (const f of xml.split('<gml:featureMember>').slice(1)) {
+    const [from, to] = [...f.matchAll(/<gml:timePosition[^>]*>([^<]*)</g)].map(m => (/Past/.test(m[1]) ? Infinity : /Future/.test(m[1]) ? 0 : Number(m[1])));
+    if (to > 0 || from < DRIFT_STEP) continue;
+    const plate = Number(f.match(/reconstructionPlateId>[\s\S]*?<gpml:value>(\d+)/)[1]);
+    // A feature may have several polygons, each its own outline and holes.
+    for (const poly of f.split('<gml:Polygon>').slice(1)) {
+      const rings = [...poly.matchAll(/<gml:posList[^>]*>([^<]*)</g)].map(m => {
+        const n = m[1].trim().split(/\s+/).map(Number), out = [];
+        for (let i = 0; i < n.length; i += 2) {
+          const lon = i ? n[i + 1] - 360 * Math.round((n[i + 1] - out.at(-1)[0]) / 360) : n[i + 1];
+          out.push([lon, n[i]]);
+        }
+        return out;
+      }).filter(r => r.length > 3);
+      if (rings.length) pieces.push({ plate, from, rings, area: ringKm2(rings[0]) });
+    }
+  }
+
+  // Each plate's turns, as far back as the file goes; then the plates that move as one.
+  const size = new Map();
+  for (const p of pieces) size.set(p.plate, (size.get(p.plate) ?? 0) + p.area);
+  const apart = (a, b) => (2 * Math.acos(Math.min(1, Math.abs(a.reduce((s, x, i) => s + x * b[i], 0)))) * 180) / Math.PI;
+  const groups = [], groupOf = new Map();
+  for (const [plate] of [...size].sort((a, b) => b[1] - a[1])) {
+    const turns = [];
+    for (const age of ages) { const q = absolute(rot, plate, age); if (!q) break; turns.push(q); }
+    if (!turns.length) throw new Error(`drift: no rotations for plate ${plate}`);
+    let g = groups.find(x => x.turns.length >= turns.length && turns.every((q, i) => apart(q, x.turns[i]) <= DRIFT_SAME));
+    if (!g) { g = { id: plate, turns }; groups.push(g); }
+    groupOf.set(plate, { i: groups.indexOf(g), oldest: (turns.length - 1) * DRIFT_STEP });
+  }
+
+  // Joined by plate and age, then simplified. Antarctica is joined on a map seen from the South
+  // Pole, where longitudes meet; the rest on longitude and latitude, cut at no piece.
+  const features = { north: [], south: [] };
+  const polar = ([lon, lat]) => { const r = 90 + lat, a = (lon * Math.PI) / 180; return [r * Math.sin(a), r * Math.cos(a)]; };
+  const unpolar = ([x, y]) => [(Math.atan2(x, y) * 180) / Math.PI, Math.hypot(x, y) - 90];
+  const mean = (r, i) => r.reduce((s, q) => s + q[i], 0) / r.length;
+  for (const p of pieces) {
+    const { i, oldest } = groupOf.get(p.plate);
+    const south = mean(p.rings[0], 1) < -60, mid = mean(p.rings[0], 0), shift = mid < -169 ? 360 : mid > 191 ? -360 : 0;
+    features[south ? 'south' : 'north'].push({
+      type: 'Feature', properties: { key: `${i}|${Math.min(DRIFT_MAX, oldest, p.from)}` },
+      geometry: { type: 'Polygon', coordinates: p.rings.map(r => r.map(q => (south ? polar(q) : [q[0] + shift, q[1]]))) },
+    });
+  }
+  const shapes = [];
+  for (const [side, list] of Object.entries(features)) {
+    const out = (await mapshaper.applyCommands(`-i in.json snap-interval=0.01 -dissolve2 key -simplify ${side === 'south' ? 'planar ' : ''}${DRIFT_KEEP} keep-shapes -clean -explode -o out.json format=geojson`,
+      { 'in.json': JSON.stringify({ type: 'FeatureCollection', features: list }) }))['out.json'];
+    for (const { geometry, properties } of JSON.parse(out).features) {
+      if (!geometry) continue;
+      const all = geometry.coordinates.map(r => r.slice(0, -1).map(q => (side === 'south' ? unpolar(q) : q)));
+      if (ringKm2(all[0]) < DRIFT_MIN) continue;
+      const [group, from] = properties.key.split('|').map(Number);
+      // Every outline the same way round and its holes the other, so overlapping pieces fill as one.
+      shapes.push({ group, from, rings: all.filter(r => ringKm2(r) >= DRIFT_MIN).map((r, i) => (signedKm2(r) > 0 === (i === 0) ? r : r.reverse())) });
+    }
+  }
+
+  // Only the plates still carrying something, biggest first.
+  const used = [...new Set(shapes.map(s => s.group))].sort((a, b) => a - b);
+  const turns = used.map(i => groups[i].turns.flatMap(q => { const s = q[0] < 0 ? -DRIFT_Q : DRIFT_Q; return q.slice(1).map(x => Math.round(x * s) || 0); }));
+  const flat = r => {
+    const q = r.map(([x, y]) => [Math.round(x / DRIFT_UNIT), Math.round(y / DRIFT_UNIT)]).filter((p, i, all) => !i || p[0] !== all[i - 1][0] || p[1] !== all[i - 1][1]);
+    return q.flatMap(([x, y], i) => (i ? [x - q[i - 1][0], y - q[i - 1][1]] : [x, y]));
+  };
+  const file = path.join(OUT, 'drift.json');
+  await writeFile(file, JSON.stringify({
+    source: 'Merdith et al. (2021) plate model v1.2.4, doi:10.5281/zenodo.13635864 (CC BY 4.0): coastlines joined and simplified, rotations every 5 million years',
+    unit: DRIFT_UNIT, q: DRIFT_Q, step: DRIFT_STEP, plates: used.map(i => groups[i].id), turns,
+    shapes: shapes.sort((a, b) => a.group - b.group).map(s => [used.indexOf(s.group), s.from, ...s.rings.map(flat)]),
+  }) + '\n');
+  console.log(`  drift.json ${await kb(file)}: ${shapes.length} shapes, ${shapes.reduce((n, s) => n + s.rings.reduce((m, r) => m + r.length, 0), 0)} points, ${used.length} plates (of ${groups.length})`);
+}
+// A ring's area on the globe, km² (signed: positive clockwise).
+const ringKm2 = r => Math.abs(signedKm2(r));
+function signedKm2(r) {
+  let s = 0;
+  for (let i = 0; i < r.length; i++) {
+    const [x0, y0] = r[i], [x1, y1] = r[(i + 1) % r.length], d = x1 - x0 - 360 * Math.round((x1 - x0) / 360);
+    s += ((d * Math.PI) / 180) * (2 + Math.sin((y0 * Math.PI) / 180) + Math.sin((y1 * Math.PI) / 180));
+  }
+  return (s / 2) * 6371 ** 2;
+}
+
 // ---------- volcanoes (NOAA NCEI) ----------
 
 // NOAA NCEI's Volcano Locations Database (public domain in the US; obtained from the
@@ -1297,7 +1416,7 @@ async function home() {
 
 // ---------- main ----------
 
-const STEPS = { relief, tiles, night, temp, depth, forests, reefs, plates, volcanoes, home, base, elevation, seafloor, icesheets, plants, warmwater, rain };
+const STEPS = { relief, tiles, night, temp, depth, forests, reefs, plates, drift, volcanoes, home, base, elevation, seafloor, icesheets, plants, warmwater, rain };
 const wanted = process.argv.slice(2);
 for (const w of wanted) if (!STEPS[w]) throw new Error(`Unknown layer "${w}" (have: ${Object.keys(STEPS).join(', ')})`);
 await mkdir(RAW, { recursive: true });
