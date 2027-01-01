@@ -453,6 +453,7 @@
   --gclock-pad: 4px;    /* room left of ▶/⏸ inside the bar */
   --gclock-label: 3.5em; /* the label (April, 14:00) never narrower than this */
   --gclock-label-sea: 4.5em; /* Topography's (Today, −120 m, Ice Age): as wide as the widest */
+  --gclock-label-drift: 10.5em; /* Plates & volcanoes' (250 million years ago): likewise */
   --gclock-slider: 32px; /* the slim slider */
   --gclock-max: 560px;  /* the bar no wider than this, in the middle of the globe's space */
   --gsheet-pic: min(calc(38 * var(--dvh)), 320px); /* photo in the Globe card sheet */

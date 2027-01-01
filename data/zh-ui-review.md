@@ -91,5 +91,13 @@ New Chinese text in the app's buttons and labels (`lang/zh-TW.json`), written in
 | `avatar.home` | House | 房子 | Choose your picture: a picture’s name (read out) |
 | `avatar.bulb` | Light bulb | 燈泡 | Choose your picture: a picture’s name (read out) |
 | `avatar.heart` | Heart | 愛心 | Choose your picture: a picture’s name (read out) |
+| `layer.plates.ago` | {n} million years ago | {n}年前 | Globe, Plates & volcanoes: the clock’s label ({n}: 250 is 2億5000萬) |
+| `layer.plates.pangaea` | Pangaea | 盤古大陸 | Globe, Plates & volcanoes: the clock’s label at 250 million years ago |
+| `layer.plates.dinosaurs` | Last dinosaurs | 最後的恐龍 | Globe, Plates & volcanoes: the clock’s label at 66 million years ago |
+| `layer.plates.when` | How long ago | 多久以前 | Globe, Plates & volcanoes: the slider (read out) |
+| `layer.plates.play` | Play the moving continents | 播放大陸的移動 | Globe, Plates & volcanoes: ▶ (read out) |
+| `layer.plates.pause` | Pause | 暫停 | Globe, Plates & volcanoes: ⏸ (read out) |
+| `info.plates.what.3` | Press play to go back 250 million years. All the land was joined in one giant continent called Pangaea. Then the plates slowly pulled it apart. | 按下播放，回到2億5000萬年前。那時候陸地連成一整塊超級大陸，叫做盤古大陸，後來板塊慢慢把它拉開。 | Globe, Plates & volcanoes: "What am I looking at?", the third line |
+| `info.plates.more.drift` | The moving land has today's shapes, so you can follow each piece. The real coasts looked different long ago. | 移動的陸地用的是今天的形狀，方便你跟著每一塊看。很久以前，真正的海岸線長得不一樣。 | Globe, Plates & volcanoes: "Did you know?" |
 
 Month names in the Day & night clock (Nov, 11月) and the time (14:00) come from the browser (`Intl`), not from this file.

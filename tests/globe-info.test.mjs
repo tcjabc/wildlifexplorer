@@ -21,7 +21,7 @@ test('every layer, and Everywhere, has a panel: a key, "What am I looking at?" w
   assert.deepEqual(Object.keys(INFO).sort(), ['everywhere', ...LAYERS.map(L => L.id)].sort());
   for (const [id, info] of Object.entries(INFO)) {
     assert.ok(info.key === 'temp' || (Array.isArray(info.key) && info.key.length > 0), `${id}: a key`);
-    assert.ok(info.what.length >= 1 && info.what.length <= 2, `${id}: one or two lines`);
+    assert.ok(info.what.length >= 1 && info.what.length <= (id === 'plates' ? 3 : 2), `${id}: one or two lines (plates: and its clock's)`);
     assert.ok(info.more.length >= 1, `${id}: something for older children`);
     assert.ok(ART[info.art], `${id}: drawing ${info.art} exists`);
   }

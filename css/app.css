@@ -733,6 +733,8 @@ a.gzone__animal { text-decoration: underline; }
 .gclock__name .bi { gap: 0; }
 /* Topography's label changes as the sea moves (Today, −60 m, Ice Age): one width for all, so the slider keeps still. */
 .gclock--sea .gclock__name { min-width: var(--gclock-label-sea); text-align: center; }
+/* Plates & volcanoes' has up to three short lines: how long ago, and Pangaea or the last dinosaurs under it. */
+.gclock--drift .gclock__name { display: grid; justify-items: center; min-width: var(--gclock-label-drift); text-align: center; }
 /* Day & night's label is a button: the time, the month under it, and a small ▴ for its months. */
 .gclock__name--btn {
   display: grid; grid-template-columns: auto auto; align-items: center; column-gap: var(--s-1);

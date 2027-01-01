@@ -11,7 +11,7 @@
 //   what:  "What am I looking at?": one or two short lines for young children, and a drawing
 //          (art, js/globe-art.js).
 //   clock: the layer's clock bar along the bottom of the globe: 'year' (Temperature, Forests, Coral reefs, Rain), 'day'
-//          (Day & night), 'sea-level' (Topography: Today to the Ice Age) or 'loop' (Ocean depth:
+//          (Day & night), 'sea-level' (Topography: Today to the Ice Age), 'drift' (Plates & volcanoes: Pangaea to Today) or 'loop' (Ocean depth:
 //          ▶/⏸ only, the currents flowing). None: no bar.
 //   more:  extra lines for older children (a "Did you know?", scientific names), shown when the
 //          panel is open.
@@ -109,8 +109,9 @@ export const INFO = {
       { line: 'arrow', label: 'info.plates.key.arrow' },
       { line: 'volcano', label: 'info.plates.key.volcano' },
     ],
-    what: ['info.plates.what.1', 'info.plates.what.2'], art: 'plates',
-    more: ['info.plates.more.speed', 'info.plates.more.ring'],
+    clock: 'drift', // its clock bar: the continents moving (js/views/globe.js driftBar)
+    what: ['info.plates.what.1', 'info.plates.what.2', 'info.plates.what.3'], art: 'plates',
+    more: ['info.plates.more.speed', 'info.plates.more.ring', 'info.plates.more.drift'],
     // Open: what happens at each kind of boundary, a drawing each, with the school term.
     bounds: [
       { art: 'sectionApart', name: 'info.plates.key.apart', term: 'info.plates.term.apart', text: 'info.plates.bound.apart' },

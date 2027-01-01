@@ -32,9 +32,10 @@ import { nameBi } from '../zhuyin.js';
 import { LAYERS, tempStops, sunAt, sunVector } from '../layers.js';
 import { rampBytes } from '../globe-base.js';
 import { TEMP_BANDS, MORPH_MS, PLAY_MS, bandSteps, nearestMonth, wrapPos, sliderPos } from '../globe-months.js';
-import { clockLoop, clockBar, SEA_ICE, SEA_MS, seaDepthAt, seaPhaseOf } from '../globe-clock.js';
+import { clockLoop, clockBar, SEA_ICE, SEA_MS, seaDepthAt, seaPhaseOf, DRIFT_MS, DRIFT_REST, DRIFT_DINOS, driftAgeAt, driftTimeOf } from '../globe-clock.js';
+import { DRIFT_MAX, driftFade, plateAt, placeAt } from '../drift.js';
 import { pinShown, pinHint, noFilters, filterCount, optionCount, onGlobe } from '../globe-filter.js';
-import { tempText, seaText } from '../units.js';
+import { tempText, seaText, millionsText } from '../units.js';
 import { countryName } from '../countries.js';
 import { icon } from '../icons.js';
 
@@ -48,6 +49,9 @@ const DAY_STEP_MS = DAY_MS / 24; // without WebGL a redraw costs too much to pla
 const CLOCK_FPS = 30;     // a layer clock's changes (the sun, the sea level) sent to the globe at most this often
 const SEA_STEP = 10;      // Topography's sea level: m a key press, and a step at a time without WebGL
 const SEA_STEP_MS = SEA_MS / 24;
+const DRIFT_STEP = 10;     // Plates & volcanoes' moving continents: million years a key press, and a step at a time without WebGL
+const DRIFT_STEP_MS = ((DRIFT_MS - 2 * DRIFT_REST) * DRIFT_STEP) / DRIFT_MAX;
+const TREX = { card: 'tyrannosaurus-rex', from: 72, to: 62 }; // the one pin shown long ago, and when
 const FLOW_PX_S = 18;      // Ocean depth: how fast the currents' dashes move, px a second
 const FLOW_STEP_MS = 250;  // and without WebGL, a step this often (under half a dash each, so it reads as forward)
 const whenIdle = fn => (window.requestIdleCallback ?? (f => setTimeout(f, 300)))(fn, { timeout: 4000 });
@@ -215,7 +219,7 @@ export function render(main, [cardId] = []) {
   const volcCard = h('div', { class: 'gvolc', role: 'status', hidden: true });
   let volcOpen = null;
   function tapVolcano(at) {
-    const v = at && globe?.volcanoAt(at.x, at.y);
+    const v = at && !driftAge && globe?.volcanoAt(at.x, at.y);
     if (!v) { closeVolcano(); return; }
     volcOpen = v;
     const place = v.place.startsWith('sea:') ? t(`volcano.sea.${v.place.slice(4)}`) : countryName(v.place);
@@ -271,26 +275,45 @@ export function render(main, [cardId] = []) {
     for (const l of plateLabels) layer.append(l.el);
   }
   function layoutPlateLabels(project, radius) {
+    const { lines } = driftFade(driftAge);
     const shown = pins.filter(p => !p.el.classList.contains('is-off'));
     for (const l of plateLabels) {
       const [x, y, z] = project(l.m.v);
       if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
       const room = radius * (l.m.reach * Math.PI / 180) * z; // px from the name's point to the plate's edge, about
       const clash = shown.some(p => Math.abs(p.x - x) < (l.w + pinSize) / 2 && Math.abs(p.y - y) < (l.h + pinSize) / 2);
-      const on = z > 0.3 && room > l.w / 2 + 8 && !clash;
+      const on = lines > 0 && z > 0.3 && room > l.w / 2 + 8 && !clash;
       l.el.classList.toggle('is-off', !on);
+      l.el.style.setProperty('opacity', lines.toFixed(2));
       if (on) l.el.style.setProperty('transform', `translate3d(${(x - l.w / 2).toFixed(1)}px, ${(y - l.h / 2).toFixed(1)}px, 0)`);
     }
   }
 
+  // Long ago (Plates & volcanoes' clock) the animals' pins go: away, once today's map has faded. Only
+  // T. rex has one then (then), around its own time, where its fossil site lay.
+  let driftAge = 0;        // million years ago: 0 Today
+  let driftLand = null;    // js/drift.js's land, while the layer shows
+  function driftPin(p, left) {
+    p.then = false;
+    const trex = p.card.id === TREX.card && driftLand && driftAge <= TREX.from && driftAge >= TREX.to;
+    if (trex) {
+      p.home ??= { lon: p.lon, lat: p.lat, v: p.v };
+      p.plate ??= plateAt(driftLand, p.home.lon, p.home.lat);
+      const v = placeAt(driftLand, p.plate, p.home.v, driftAge);
+      if (v) { p.then = true; p.v = v; p.lon = (Math.atan2(v[1], v[0]) * 180) / Math.PI; p.lat = (Math.asin(v[2]) * 180) / Math.PI; }
+    } else if (p.home) { Object.assign(p, p.home); p.home = null; }
+    p.away = !p.then && left <= 0;
+  }
+
   // Lay the pins out over the globe: hide the far side, stack the ones that overlap.
   function layout({ project, ctx, radius, k }) {
-    const D = pinSize * TOUCH;
+    const D = pinSize * TOUCH, pinsLeft = driftFade(driftAge).lines;
     const stacks = [];
     for (const p of pins) {
+      driftPin(p, pinsLeft);
       [p.x, p.y, p.z] = project(p.v);
       p.stack = null;
-      if (p.z < NEAR_SIDE || p.off || fan?.members.includes(p)) continue;
+      if (p.z < NEAR_SIDE || p.off || p.away || fan?.members.includes(p)) continue;
       const s = stacks.find(st => (st.x - p.x) ** 2 + (st.y - p.y) ** 2 < D * D);
       if (s) { s.members.push(p); p.stack = s; } else { p.stack = { x: p.x, y: p.y, members: [p] }; stacks.push(p.stack); }
     }
@@ -325,7 +348,7 @@ export function render(main, [cardId] = []) {
     for (const p of pins) {
       const fanned = fan?.members.includes(p);
       const lead = fanned || (p.stack && p.stack.members[0] === p);
-      if (p.off || !lead || (!fanned && p.z < NEAR_SIDE)) { p.el.classList.add('is-off'); continue; }
+      if (p.off || p.away || !lead || (!fanned && p.z < NEAR_SIDE)) { p.el.classList.add('is-off'); continue; }
       const x = fanned ? p.fx : p.x, y = fanned ? p.fy : p.y;
       const depth = fanned ? 1 : Math.min(1, (p.z - NEAR_SIDE) / 0.25);
       const count = fanned ? 1 : p.stack.members.length;
@@ -333,7 +356,7 @@ export function render(main, [cardId] = []) {
       p.el.classList.toggle('is-stack', count > 1);
       p.el.lastChild.textContent = count > 1 ? String(count) : '';
       p.el.style.setProperty('transform', `translate3d(${(x - pinSize / 2).toFixed(1)}px, ${(y - pinSize / 2).toFixed(1)}px, 0) scale(${(0.55 + 0.45 * depth).toFixed(3)})`);
-      p.el.style.setProperty('opacity', depth.toFixed(2));
+      p.el.style.setProperty('opacity', (depth * (p.then ? 1 : pinsLeft)).toFixed(2));
     }
     if (plateLabels.length) layoutPlateLabels(project, radius);
     checkTaiwan(project, k);
@@ -376,6 +399,7 @@ export function render(main, [cardId] = []) {
 
   function tapPin(p) {
     if (!fan?.members.includes(p) && p.stack?.members.length > 1) { openStack(p.stack); return; }
+    driftPlay(false); // the pin stays where it is while its card shows
     select(p);
     openSheet(p);
   }
@@ -989,6 +1013,108 @@ export function render(main, [cardId] = []) {
     seaDepth = 0;
     seaPhase = 0;
   }
+  // ---------- Plates & volcanoes' moving continents ----------
+  // From Pangaea, DRIFT_MAX million years ago, to Today (js/globe-clock.js driftAgeAt); today's map
+  // fades out and the land moves (js/drift.js, js/globe.js drawDrift). It opens on Today, every time.
+  let driftUi = null;      // its clockBar in the clock bar, while it shows
+  let driftLoop = null;    // clockLoop while it plays
+  let driftTime = 0;       // where the loop is, ms
+  let driftSaid = null;    // what the label says, so it is only built again when that changes
+  // The label: Today, or how many million years ago, with Pangaea or the last dinosaurs under it.
+  function drawDriftBar() {
+    if (!driftUi) return;
+    const n = Math.round(driftAge);
+    if (n !== driftSaid) {
+      driftSaid = n;
+      const ago = { n: millionsText(n) }, what = n === DRIFT_MAX ? 'pangaea' : n === DRIFT_DINOS ? 'dinosaurs' : null;
+      mount(driftUi.name, n ? tx('layer.plates.ago', ago) : tx('layer.relief.today'),
+        what && h('span', { class: 'gclock__month' }, tx(`layer.plates.${what}`)));
+      driftUi.slider.setAttribute('aria-valuetext', !n ? label('layer.relief.today')
+        : `${label('layer.plates.ago', ago)}${what ? `, ${label(`layer.plates.${what}`)}` : ''}`);
+    }
+    driftUi.slider.value = String(DRIFT_MAX - driftAge);
+  }
+  // To an age, and the globe with it. Leaving Today: an open volcano or a fan of pins goes.
+  function setAge(age, { push = true } = {}) {
+    if (!driftAge && age > 0) { closeVolcano(); fan = null; }
+    driftAge = age;
+    drawDriftBar();
+    if (push) globe?.drift(driftAge);
+  }
+  // At most CLOCK_FPS times a second (a slider being dragged sends more).
+  let driftFrame = 0, driftLast = -Infinity;
+  function pushDrift() {
+    if (driftFrame || shownLayer !== 'plates' || !globe) return;
+    const go = now => {
+      if (now - driftLast < 1000 / CLOCK_FPS - 2) { driftFrame = requestAnimationFrame(go); return; }
+      driftFrame = 0;
+      driftLast = now;
+      globe?.drift(driftAge);
+    };
+    driftFrame = requestAnimationFrame(go);
+  }
+  function toAge(age, { push = true } = {}) {
+    setAge(Math.max(0, Math.min(DRIFT_MAX, age)), { push: false });
+    driftTime = driftTimeOf(driftAge);
+    if (push) pushDrift();
+  }
+  // 250 million years ago → Today, again and again; from where it is after a scrub, from 250 at
+  // Today. It waits and holds the globe still as the other clocks do. Without WebGL it goes
+  // DRIFT_STEP million years at a time (and rests at the last dinosaurs all the same).
+  function driftPlay(on) {
+    if (on === Boolean(driftLoop?.on)) return;
+    if (on) {
+      const stepped = noBaseNow();
+      if (!driftAge) { driftTime = 0; setAge(DRIFT_MAX); }
+      driftLoop = clockLoop({
+        advance: ms => {
+          driftTime += ms;
+          const age = driftAgeAt(driftTime);
+          setAge(stepped && age !== DRIFT_DINOS ? Math.round(age / DRIFT_STEP) * DRIFT_STEP : age);
+        },
+        fps: CLOCK_FPS, stepMs: stepped ? DRIFT_STEP_MS : 0,
+        held: () => Boolean(globe?.moving),
+        tick: () => globe?.noteTouch(),
+      });
+      driftLoop.start();
+    } else driftLoop?.stop();
+    driftUi?.setPlaying(on);
+  }
+  // Its clock: ▶/⏸, how long ago, and a slider from Pangaea (the dinosaur) to Today (the globe).
+  function driftBar() {
+    driftSaid = null;
+    driftUi = clockBar({
+      cls: 'gclock--drift',
+      slider: {
+        min: 0, max: DRIFT_MAX, step: noBaseNow() ? DRIFT_STEP : 1, value: DRIFT_MAX - driftAge, label: 'layer.plates.when', valuetext: '',
+        // Without WebGL, dragging only moves the slider: the globe is drawn again when it is let go.
+        oninput: v => { driftPlay(false); toAge(DRIFT_MAX - v, { push: !noBaseNow() }); },
+        onchange: v => { if (noBaseNow()) { toAge(DRIFT_MAX - v, { push: false }); globe?.drift(driftAge); } },
+        // The keyboard goes DRIFT_STEP million years at a time, right towards Today.
+        onkeydown: e => {
+          const by = ARROWS[e.key];
+          if (!by) return;
+          e.preventDefault();
+          driftPlay(false);
+          toAge(Math.round(driftAge / DRIFT_STEP) * DRIFT_STEP - by * DRIFT_STEP);
+        },
+      },
+      play: !reducedMotion() && { playing: Boolean(driftLoop?.on), onToggle: () => driftPlay(!driftLoop?.on), labels: ['layer.plates.play', 'layer.plates.pause'] },
+      ends: [icon('prehistoric'), icon('globe')],
+    });
+    drawDriftBar();
+    return driftUi.el;
+  }
+  // Leaving the layer: it stops, and opens on Today next time.
+  function stopDrift() {
+    driftPlay(false);
+    driftUi = null;
+    cancelAnimationFrame(driftFrame);
+    driftFrame = 0;
+    driftAge = 0;
+    driftTime = 0;
+    driftLand = null;
+  }
   // ---------- Ocean depth's currents ----------
   // ▶/⏸ only: playing, the currents' dashes move the way the water flows (js/globe.js drawCurrents).
   // Paused, and with reduced motion (no bar at all), they stand still, their arrowheads showing the way.
@@ -1070,8 +1196,9 @@ export function render(main, [cardId] = []) {
     monthUi = null;
     dayUi = null;
     seaUi = null;
+    driftUi = null;
     flowUi = null;
-    mount(clockEl, kind === 'year' ? yearBar() : kind === 'day' ? dayBar() : kind === 'sea-level' ? seaBar() : kind === 'loop' ? loopBar() : null);
+    mount(clockEl, kind === 'year' ? yearBar() : kind === 'day' ? dayBar() : kind === 'sea-level' ? seaBar() : kind === 'drift' ? driftBar() : kind === 'loop' ? loopBar() : null);
     clockEl.classList.toggle('gclockbar--loop', kind === 'loop');
     clockEl.hidden = !kind;
     view.classList.toggle('has-clock', Boolean(kind));
@@ -1149,6 +1276,8 @@ export function render(main, [cardId] = []) {
       if (wanted !== L || !globe) return;
       await globe.setLayer(spec);
       setPlateLabels(spec.plates?.motion);
+      driftLand = spec.drift ?? null;
+      if (driftAge) globe.drift(driftAge); // scrubbed while it loaded
       // The sun's own place at once (the layer was made for now), then once a minute while it is now.
       if (L.id === 'night') globe.updateLayer({ sun: daySun() });
       if (L.tick && !ticker) {
@@ -1163,6 +1292,7 @@ export function render(main, [cardId] = []) {
       hero.classList.add('is-failed');
       stopDay();
       stopSea();
+      stopDrift();
       stopFlow();
       play(false);
       drawPanel(L, true);
@@ -1177,6 +1307,7 @@ export function render(main, [cardId] = []) {
     play(false);
     stopDay();
     stopSea();
+    stopDrift();
     stopFlow();
     // Day & night opens on now.
     if (id === 'night') dayNow({ push: false });
@@ -1217,6 +1348,7 @@ export function render(main, [cardId] = []) {
     play(false);
     stopDay();
     stopSea();
+    stopDrift();
     stopFlow();
     clearInterval(ticker);
     window.removeEventListener('resize', onResize);
