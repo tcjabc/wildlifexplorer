@@ -7,6 +7,7 @@ import { prepare, toVec, prepareLines, coastRuns } from './globe.js';
 import { RELIEF_TILES } from './globe-tiles.js';
 import { TEMP_BANDS, PLANT_FILES, PLANT_MIN, PLANT_MAX, WARM_FILES, WARM_MIN, WARM_MAX, RAIN_FILES, RAIN_MIN, RAIN_MAX } from './globe-months.js';
 import { decodeTopo } from './topo.js';
+import { decodeDrift } from './drift.js';
 
 const DIR = 'assets/layers/';
 const FLOOR = `${DIR}elevation-2k.webp`;
@@ -113,6 +114,8 @@ export const LAYER_CREDITS = [
   { layer: 'plates', author: 'NOAA National Centers for Environmental Information (NCEI), Volcano Locations Database (from the Smithsonian Global Volcanism Program); Chinese names from Wikidata (CC0)',
     license: 'Public domain (US government work)', licenseUrl: 'https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02135',
     sourceUrl: 'https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/volcanoes' },
+  { layer: 'plates', author: 'Andrew S. Merdith, Simon E. Williams, Alan S. Collins, Michael G. Tetley, Jacob A. Mulder, Morgan L. Blades, Alexander Young, Sheree E. Armistead, John Cannon, Sabin Zahirovic and R. Dietmar Müller (2021), plate model v1.2.4, "Extending full-plate tectonic models into deep time" (doi:10.5281/zenodo.13635864): the moving continents (coastlines joined and simplified, small islands left out)',
+    license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://zenodo.org/records/13635864' },
   { layer: 'home', author: 'Natural Earth, 1:50m Admin 0 countries (home outline)', ...NE,
     sourceUrl: 'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/' },
 ];
@@ -232,12 +235,14 @@ export const LAYERS = [
   {
     id: 'plates',
     // scripts/make-layers.mjs plates: PB2002 boundaries (far and near) and each major plate's
-    // motion; drawn by js/globe.js (drawPlates), the names by js/views/globe.js.
+    // motion; drawn by js/globe.js (drawPlates), the names by js/views/globe.js. Its clock moves the
+    // continents (drift.json, scripts/make-layers.mjs drift; js/drift.js, drawDrift).
     async load({ col }) {
-      const [far, near, motion, volc] = await Promise.all(['plates-far.json', 'plates.json', 'plates-motion.json', 'volcanoes.json'].map(f => getJson(`${DIR}${f}`)));
+      const [far, near, motion, volc, drift] = await Promise.all(['plates-far.json', 'plates.json', 'plates-motion.json', 'volcanoes.json', 'drift.json'].map(f => getJson(`${DIR}${f}`)));
       return {
         plates: { far: plateLines(far), near: plateLines(near), motion: plateMotion(motion), colour: col('--c-plate'), halo: col('--c-plate-halo'), gap: col('--c-plate-gap'), arrow: col('--c-plate-arrow'), arrowEdge: col('--c-plate-arrow-edge') },
         volcanoes: { list: volcanoList(volc), fill: col('--c-volcano'), edge: col('--c-volcano-edge') },
+        drift: decodeDrift(drift),
       };
     },
   },

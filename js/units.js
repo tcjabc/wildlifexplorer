@@ -42,6 +42,13 @@ export function seaText(m) {
   return pair(text, imperial() ? 'ft' : 'm');
 }
 
+// Millions of years as { en, zh }, whole ones: 250 and 2億5000萬 (Chinese counts in 萬, ten
+// thousands, and 億, hundred millions).
+export function millionsText(n) {
+  const v = Math.round(n), yi = Math.floor(v / 100), wan = (v % 100) * 100;
+  return { en: String(v), zh: `${yi ? `${yi}億` : ''}${wan ? `${wan}萬` : ''}` || '0' };
+}
+
 export const tempText = c => (fahrenheit() ? `${Math.round(c * 9 / 5 + 32)}°F` : `${c}°C`);
 
 // The Welcome form takes height in ft + in and weight in lb when imperial.

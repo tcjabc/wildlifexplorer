@@ -1,9 +1,10 @@
-// A layer's clock on the Globe (js/views/globe.js): Temperature's year, Day & night's day and
-// Topography's sea level. Its controls are one bar along the bottom of the globe, clockBar(): ▶/⏸,
+// A layer's clock on the Globe (js/views/globe.js): Temperature's year, Day & night's day,
+// Topography's sea level and Plates & volcanoes' moving continents. Its controls are one bar along the bottom of the globe, clockBar(): ▶/⏸,
 // the clock's label and a slim slider. And the loop that plays it, clockLoop(), plain so it can be
 // tested without a page (tests/globe-clock.test.mjs).
 import { h } from './dom.js';
 import { label } from './i18n.js';
+import { DRIFT_MAX } from './drift.js';
 
 // Playing: advance(ms) moves the clock on by ms of playing time.
 //   fps:    at most this many advances a second (0: one every frame)
@@ -57,6 +58,28 @@ export function seaPhaseOf(depth, was = 0) {
   const p = Math.acos(Math.max(-1, Math.min(1, 1 - (2 * depth) / SEA_ICE))) / (2 * Math.PI);
   const back = ((was % 1) + 1) % 1 > 0.5;
   return back ? 1 - p : p;
+}
+
+// Plates & volcanoes' moving continents: from DRIFT_MAX (250) million years ago to Today in
+// DRIFT_MS, resting DRIFT_REST at 250 (Pangaea) and at DRIFT_DINOS (the last dinosaurs) on the way,
+// then as long at Today, and again. The clock is ms into that loop.
+export const DRIFT_MS = 20000;
+export const DRIFT_REST = 2000;
+export const DRIFT_DINOS = 66;
+export const DRIFT_LOOP = DRIFT_MS + DRIFT_REST;
+const DRIFT_RATE = DRIFT_MAX / (DRIFT_MS - 2 * DRIFT_REST); // million years a ms, moving
+const DINOS_AT = DRIFT_REST + (DRIFT_MAX - DRIFT_DINOS) / DRIFT_RATE;
+export function driftAgeAt(ms) {
+  const t = ((ms % DRIFT_LOOP) + DRIFT_LOOP) % DRIFT_LOOP;
+  if (t <= DRIFT_REST) return DRIFT_MAX;
+  if (t <= DINOS_AT) return DRIFT_MAX - (t - DRIFT_REST) * DRIFT_RATE;
+  if (t <= DINOS_AT + DRIFT_REST) return DRIFT_DINOS;
+  return Math.max(0, DRIFT_DINOS - (t - DINOS_AT - DRIFT_REST) * DRIFT_RATE);
+}
+// Where in the loop an age is, to play on from a scrub. Today is the start: ▶ there goes back to 250.
+export function driftTimeOf(age) {
+  if (age <= 0 || age >= DRIFT_MAX) return 0;
+  return DRIFT_REST + (DRIFT_MAX - age) / DRIFT_RATE + (age < DRIFT_DINOS ? DRIFT_REST : 0);
 }
 
 // The bar's one row: ▶/⏸, the clock's label (the month, the hour), and a slim slider.
