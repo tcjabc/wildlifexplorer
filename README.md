@@ -551,6 +551,21 @@ The hero button at the top of the Globe's toolbar opens a picker that switches o
   (張裂性 / 聚合性 / 錯動性板塊邊界), the Ring of Fire, and Taiwan's note (why it has tall mountains,
   earthquakes and hot springs; the Tatun volcanoes). Zoomed in on Taiwan (zoom 2.5 and closer,
   Taiwan near the middle) the note moves to the top and is marked. Sources: CREDITS.md.
+- Its clock moves the continents, from Pangaea (250 million years ago) to Today: ▶ plays it in 20 s,
+  resting 2 s at 250, at 66 (the last dinosaurs) and at Today, then again (`driftAgeAt` in
+  `js/globe-clock.js`). `node scripts/make-layers.mjs drift` makes `assets/layers/drift.json` from Merdith
+  et al.'s plate model v1.2.4 (CC BY 4.0, see CREDITS.md): its coastlines, each piece joined with the
+  others of its plate, simplified and stored once, where it is today (pieces under 9,000 km² are left
+  out), and how each plate has turned every 5 million years. The turns come from the model's
+  rotation file (`scripts/lib/rotations.mjs`): each plate's chain followed to the root, in the model's own
+  palaeomagnetic frame, as the GPlates Web Service (MERDITH2021) gives them (`tests/globe-drift.test.mjs`
+  compares some places). `js/drift.js` turns the pieces between those steps (slerp).
+  `drawDrift` in `js/globe.js` draws them as flat land in the map's green with the coastline's line: all the
+  lines first, then all the land over them, so pieces lying together read as one. Over the first 4
+  million years (`driftFade`) today's coast, plates, names, volcanoes, home outline and pins fade out, and
+  the base renderer's land and relief (`bare`); at Today nothing of this is drawn. Long ago a tap on a
+  volcano does nothing, and no pin shows but T. rex, from 72 to 62 million years ago, at its fossil
+  site moved with its plate. `tests/globe-drift-touch.test.mjs`.
 - 🏔️ Topography's clock is the sea level, from Today (0 m) to the Ice Age (−120 m, about 20,000
   years ago): ▶ plays Today → Ice Age → Today in 12 s. The sea it leaves dry is land in the green
   lowlands colour (the shaders' floor: `assets/layers/elevation-2k.webp`, the sea's depth today a
